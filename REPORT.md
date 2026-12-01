@@ -17,7 +17,7 @@
 | 工作簿 | 13 Sheet，800+ 项结构检查，0 失败 0 警告 |
 | 测试 | 36 个 unittest 全绿 |
 | 治理 | 已登记私有 registry（44 项）；契约自检 15/15；治理校验器 valid=true |
-| CI | GitHub Actions run `46597361293` 成功；`audit` 退出码即构建结果，门禁不可跳过 |
+| CI | GitHub Actions 最新 run `46602976211` 成功；`audit` 退出码即构建结果；三级矩阵（T2/T1/T0/降级）在 CI 中逐项断言 |
 | 分支保护 | 受计划限制未开启（私有 + 免费，API 403）；脚本与证据已就绪（A-003） |
 
 ## 二、门禁真的会阻断：一次完整闭环
@@ -71,7 +71,7 @@ vibe-delivery/
 | 契约自检 | `reports/governance-conformance.json`（15/15） |
 | 治理校验 | `reports/governance-validator.json`（valid=true） |
 | 治理注册 | `reports/governance-registration.json` |
-| CI 运行 | [run 46597361293](https://github.com/SwainLeung/ai-coding/actions/runs/46597361293)（success） |
+| CI 运行 | [run 46602976211](https://github.com/SwainLeung/ai-coding/actions/runs/46602976211)（success，含 Tier matrix） |
 | 分支保护尝试 | `reports/branch-protection.json`（status=blocked，403 计划限制） |
 | 启动上下文 | `reports/evidence/startup-context.json`（ready） |
 | 控制面路由 | `reports/manager-route.json`（ok，规则 `profile-correction-resource-safety`） |
