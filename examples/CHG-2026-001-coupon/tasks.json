@@ -1,0 +1,46 @@
+{
+  "schema_version": "vibe-delivery-tasks@1.0.0",
+  "change_id": "CHG-2026-001",
+  "tasks": [
+    {
+      "id": "TASK-01",
+      "req": "REQ-001",
+      "title": "实现新用户首单满减报价",
+      "files": ["src/coupon_rules.py"],
+      "test": "test_new_user_gets_2000_off",
+      "depends_on": []
+    },
+    {
+      "id": "TASK-02",
+      "req": "REQ-002",
+      "title": "老用户与超窗口用户不发放",
+      "files": ["src/coupon_rules.py"],
+      "test": "test_non_new_user_gets_nothing",
+      "depends_on": ["TASK-01"]
+    },
+    {
+      "id": "TASK-03",
+      "req": "REQ-003",
+      "title": "门槛边界判定",
+      "files": ["src/coupon_rules.py"],
+      "test": "test_below_threshold_gets_nothing",
+      "depends_on": ["TASK-01"]
+    },
+    {
+      "id": "TASK-04",
+      "req": "REQ-004",
+      "title": "每用户累计上限",
+      "files": ["src/coupon_rules.py"],
+      "test": "test_cap_per_user_is_enforced",
+      "depends_on": ["TASK-01"]
+    },
+    {
+      "id": "TASK-05",
+      "req": "REQ-001",
+      "title": "注册时间换算为天数（领域时钟适配器）",
+      "files": ["src/coupon_clock.py"],
+      "test": "test_days_between_whole_days",
+      "depends_on": ["TASK-01"]
+    }
+  ]
+}

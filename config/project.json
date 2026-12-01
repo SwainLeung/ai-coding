@@ -1,0 +1,18 @@
+{
+  "schema_version": "vibe-delivery-project@1.0.0",
+  "project_id": "vibe-delivery",
+  "name": "VibeDelivery 分层方法论门禁与交付盘点",
+  "owner": "vibe-delivery-maintainer",
+  "role": "governance_toolkit",
+  "risk_tier": "L2",
+  "execution_scope": "project_root_execution",
+  "source_spec": "data/source/vibecoding-method-stack.md",
+  "workbook": "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx",
+  "builder": "scripts/build_workbook.py",
+  "audit_package": "src/vibe_delivery",
+  "audit_entrypoint": "python -m vibe_delivery audit",
+  "ledger": "reports/audit/latest.json",
+  "state_ledger": "STATUS.json",
+  "governance_binding": "config/binding.local.json",
+  "privacy": "private-local"
+}

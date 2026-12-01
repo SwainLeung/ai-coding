@@ -1,0 +1,21 @@
+{
+  "schema_version": "vibe-delivery-api-contract@1.0.0",
+  "contract_id": "API-COUPON-QUOTE-v1",
+  "owner": "api-owner",
+  "immutable_for_agents": true,
+  "endpoint": "POST /internal/coupon/quote",
+  "request": {
+    "order_cents": {"type": "integer", "minimum": 0},
+    "registered_days_ago": {"type": "integer", "minimum": 0},
+    "has_paid_order": {"type": "boolean"},
+    "used_discount_cents": {"type": "integer", "minimum": 0, "default": 0}
+  },
+  "response": {
+    "discount_cents": {"type": "integer", "minimum": 0, "maximum": 2000},
+    "reason_code": {"type": "string", "enum": ["NEW_USER_FIRST_ORDER", "NOT_NEW_USER", "BELOW_THRESHOLD", "CAP_REACHED"]}
+  },
+  "errors": [
+    {"code": "INVALID_AMOUNT", "when": "order_cents < 0 或 used_discount_cents < 0"},
+    {"code": "CLOCK_SKEW", "when": "registered_at 在未来"}
+  ]
+}

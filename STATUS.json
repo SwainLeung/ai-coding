@@ -1,0 +1,54 @@
+{
+  "schema_version": "governed-project-state@1.1.0",
+  "project_id": "vibe-delivery",
+  "stage": "verify",
+  "status": "pass",
+  "owner": "vibe-delivery-maintainer",
+  "generated_at": "2026-12-01T07:08:49Z",
+  "last_verified_at": "2026-12-01T07:08:49Z",
+  "freshness_ttl_hours": 24,
+  "run_id": "20261201T070848Z-0b3ed3",
+  "execution_scope": "project_root_execution",
+  "startup_context_ref": "reports/evidence/startup-context.json",
+  "source_refs": [
+    "README.md",
+    "AGENTS.md",
+    "config/project.json",
+    "config/gates.json",
+    "config/sheets.json"
+  ],
+  "evidence": [
+    "reports/audit/20261201T070848Z-0b3ed3/ledger.json",
+    "reports/audit/20261201T070848Z-0b3ed3/ledger.md",
+    "reports/reconciliation.json",
+    "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx"
+  ],
+  "next_action": "保持 24h 内重跑审计；按 08_落地路线图 推进 A-001（CI 接入）与 A-002（真实项目试点）。",
+  "dependencies": [
+    "AI Agent Governance (policy plane, read-only binding)",
+    "AI Agent Manager (control plane, optional routing)"
+  ],
+  "failure": null,
+  "reconciliation": {
+    "status": "matched",
+    "checked_at": "2026-12-01T07:08:49Z",
+    "evidence_ref": "reports/reconciliation.json"
+  },
+  "metrics": {
+    "sheets": 13,
+    "checks": 816,
+    "check_fail": 0,
+    "check_warn": 0,
+    "gates": 14,
+    "gate_pass": 14,
+    "gate_warn": 0,
+    "gate_fail": 0,
+    "issues": 2,
+    "adoption_gaps": 2,
+    "mutation_score": 1.0,
+    "trace_coverage": 1.0,
+    "pass_rate": 1.0
+  },
+  "decision": null,
+  "rollback_ref": "rollback/ROLLBACK-MANIFEST.json"
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": "vibe-delivery-truth@1.0.0",
+  "rule_set_id": "BR-COUPON-2026-12",
+  "owner": "product-owner",
+  "immutable_for_agents": true,
+  "source": "产品决策会 2026-12-01 纪要 + RFC-2026-014",
+  "decisions": [
+    {
+      "id": "BR-001",
+      "condition": "registered_days_ago <= 7 AND has_paid_order = false",
+      "conclusion": "新用户",
+      "note": "不是“从未下过单”，注册第 7 天仍算新用户"
+    },
+    {
+      "id": "BR-002",
+      "condition": "order_cents >= 10000",
+      "conclusion": "达到满减门槛"
+    },
+    {
+      "id": "BR-003",
+      "condition": "新用户 AND 达到门槛",
+      "conclusion": "优惠 2000 分"
+    },
+    {
+      "id": "BR-004",
+      "condition": "累计已用优惠 + 本次优惠 > 5000",
+      "conclusion": "本次 = max(0, 5000 - 累计已用)，且不超过 2000 分"
+    }
+  ],
+  "forbidden_changes": [
+    "把新用户窗口改成 14 天",
+    "把门槛改成 8000 分",
+    "把累计上限改成不限",
+    "把首单解释成“从未注册”"
+  ]
+}

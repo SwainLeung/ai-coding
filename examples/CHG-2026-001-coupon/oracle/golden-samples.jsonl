@@ -1,0 +1,6 @@
+{"id":"GS-001","order_cents":12000,"registered_days_ago":3,"has_paid_order":false,"used_discount_cents":0,"expected_discount_cents":2000}
+{"id":"GS-002","order_cents":9999,"registered_days_ago":3,"has_paid_order":false,"used_discount_cents":0,"expected_discount_cents":0}
+{"id":"GS-003","order_cents":12000,"registered_days_ago":7,"has_paid_order":false,"used_discount_cents":0,"expected_discount_cents":2000}
+{"id":"GS-004","order_cents":12000,"registered_days_ago":8,"has_paid_order":false,"used_discount_cents":0,"expected_discount_cents":0}
+{"id":"GS-005","order_cents":12000,"registered_days_ago":3,"has_paid_order":false,"used_discount_cents":4500,"expected_discount_cents":500}
+{"id":"GS-006","order_cents":12000,"registered_days_ago":3,"has_paid_order":false,"used_discount_cents":5000,"expected_discount_cents":0}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "vibe-delivery-manager-route@1.0.0",
+  "project_id": "vibe-delivery",
+  "generated_at": "2026-12-01T06:07:34Z",
+  "task": "gate audit layered SDD DDD BDD TDD delivery workbook",
+  "adapter": "D:\\AI Agent Manager\\scripts\\agent-manager.py",
+  "exit_code": 0,
+  "decisions": [],
+  "active_rule_ids": [
+    "profile-correction-resource-safety"
+  ],
+  "status": "ok",
+  "raw_excerpt": "{\n  \"task\": \"gate audit layered SDD DDD BDD TDD delivery workbook\",\n  \"decisions\": [],\n  \"active_rules\": [\n    {\n      \"rule_id\": \"profile-correction-resource-safety\",\n      \"scope\": \"profile\",\n      \"subject\": \"resource-safety\",\n      \"signal\": \"correction\",\n      \"action\": \"adapt-response\",\n      \"evidence_count\": 2,\n      \"confidence\": 1.0,\n      \"status\": \"approved\",\n      \"injection\": \"enabled\",\n      \"review_note\": \"User-approved P0 resource policy: up to three concurrent Codex sub-agents or tasks are allowed when useful, as long as aggregate Codex and PowerShell RAM remains below 4 GB.\",\n      \"revision\": 4\n    }\n  ]\n}\n",
+  "note": "read-only adapter prepare; traces/checkpoints stay in ignored .agent-manager/"
+}

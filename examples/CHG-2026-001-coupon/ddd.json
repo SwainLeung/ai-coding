@@ -1,0 +1,21 @@
+{
+  "schema_version": "vibe-delivery-ddd@1.0.0",
+  "bounded_context": "pricing.coupon",
+  "contexts": [
+    {"name": "pricing.coupon", "responsibility": "券规则判定与报价"},
+    {"name": "identity.user", "responsibility": "注册时间与首单状态，只读引用"}
+  ],
+  "language": {
+    "新用户": "注册 7 天内且无已支付订单的用户；不是“从未下过单”",
+    "首单": "该用户的第一笔已支付订单",
+    "满减门槛": "订单金额（分）达到 10000 分",
+    "累计上限": "同一用户历史已用优惠总额不超过 5000 分"
+  },
+  "invariants": [
+    "优惠金额不得为负，且不得超过订单金额",
+    "任何用户累计优惠不得超过 5000 分",
+    "报价函数不得写订单或用户状态",
+    "新用户窗口以注册天数整数比较，边界含第 7 天"
+  ],
+  "anti_corruption": "identity.user 只暴露 registered_days_ago 与 has_paid_order，不暴露用户实体"
+}

@@ -1,0 +1,87 @@
+{
+  "schema_version": "vibe-delivery-tdd-evidence@1.0.0",
+  "change_id": "CHG-2026-001",
+  "policy": "RED 先于 GREEN；测试哈希两阶段一致；同一轮次不得同时写测试与实现",
+  "entries": [
+    {
+      "task": "TASK-01",
+      "test": "test_new_user_gets_2000_off",
+      "red": {
+        "at": "2026-12-01T08:20:00Z",
+        "exit_code": 1,
+        "test_sha256": "5875244631d18078b0ee50db94ca7900e28f0c173cf8d472a50c0d954088f859",
+        "output_sha256": "28359f346cc3a2e87faa6b40da0733cdc4b0729720d87f566d4284cb0a2de309"
+      },
+      "green": {
+        "at": "2026-12-01T08:32:00Z",
+        "exit_code": 0,
+        "test_sha256": "5875244631d18078b0ee50db94ca7900e28f0c173cf8d472a50c0d954088f859",
+        "output_sha256": "9c839fa29a4aefb46157e1675be0cfc48ececa6ab72dbcd1af566fe2bc138620"
+      }
+    },
+    {
+      "task": "TASK-02",
+      "test": "test_paid_user_within_window_gets_nothing",
+      "red": {
+        "at": "2026-12-01T08:36:00Z",
+        "exit_code": 1,
+        "test_sha256": "5875244631d18078b0ee50db94ca7900e28f0c173cf8d472a50c0d954088f859",
+        "output_sha256": "515a9d59b4ed00a747a7e86f20935b5f1f708ee8ec37c27a0ec88b3fdfe7fd7d"
+      },
+      "green": {
+        "at": "2026-12-01T08:44:00Z",
+        "exit_code": 0,
+        "test_sha256": "5875244631d18078b0ee50db94ca7900e28f0c173cf8d472a50c0d954088f859",
+        "output_sha256": "738388b33385646d5b12d87c18eb0270a6ae91b2d37c184f929ff55e9976cbdd"
+      }
+    },
+    {
+      "task": "TASK-03",
+      "test": "test_below_threshold_gets_nothing",
+      "red": {
+        "at": "2026-12-01T08:48:00Z",
+        "exit_code": 1,
+        "test_sha256": "5875244631d18078b0ee50db94ca7900e28f0c173cf8d472a50c0d954088f859",
+        "output_sha256": "57f167cba0e9e9ec407c9ac90c5d50b90faa983f48dde3bd342b6814e8984a24"
+      },
+      "green": {
+        "at": "2026-12-01T08:55:00Z",
+        "exit_code": 0,
+        "test_sha256": "5875244631d18078b0ee50db94ca7900e28f0c173cf8d472a50c0d954088f859",
+        "output_sha256": "421607a488671c6a4436f2a5b12621693074ac86cb4d15f8c9e8baccf3fa1739"
+      }
+    },
+    {
+      "task": "TASK-04",
+      "test": "test_cap_per_user_is_enforced",
+      "red": {
+        "at": "2026-12-01T09:02:00Z",
+        "exit_code": 1,
+        "test_sha256": "5875244631d18078b0ee50db94ca7900e28f0c173cf8d472a50c0d954088f859",
+        "output_sha256": "8e197130b92841a011f10ea6e294dba722835805f7bfb81964d1b00f9713f0b3"
+      },
+      "green": {
+        "at": "2026-12-01T09:18:00Z",
+        "exit_code": 0,
+        "test_sha256": "5875244631d18078b0ee50db94ca7900e28f0c173cf8d472a50c0d954088f859",
+        "output_sha256": "5c36cf7200219076a0a5c0ac4dd14c84803017afae772ffd94ba133e2e85eb6d"
+      }
+    },
+    {
+      "task": "TASK-05",
+      "test": "test_days_between_whole_days",
+      "red": {
+        "at": "2026-12-01T09:24:00Z",
+        "exit_code": 1,
+        "test_sha256": "5875244631d18078b0ee50db94ca7900e28f0c173cf8d472a50c0d954088f859",
+        "output_sha256": "9b4ea2d04eaa65813d159e474ed2f7ab7845c6c47180adbce7bf89f32325470c"
+      },
+      "green": {
+        "at": "2026-12-01T09:34:00Z",
+        "exit_code": 0,
+        "test_sha256": "5875244631d18078b0ee50db94ca7900e28f0c173cf8d472a50c0d954088f859",
+        "output_sha256": "094933e20a6e74e8f36ad5c5dfabfc2ffd8e5de759391a01484cb0def8a04c92"
+      }
+    }
+  ]
+}

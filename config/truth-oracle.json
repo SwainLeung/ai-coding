@@ -1,0 +1,32 @@
+{
+  "schema_version": "vibe-delivery-truth-oracle@1.0.0",
+  "change_id": "CHG-2026-001",
+  "agent_writable": false,
+  "owner": "product-owner",
+  "files": [
+    {
+      "id": "ORC-01",
+      "path": "oracle/business-rules.json",
+      "sha256": "a9d3413be4a1e30a8cb661ce435a5bfef7946b09bb11187bde2a1d32c5779f6e"
+    },
+    {
+      "id": "ORC-02",
+      "path": "oracle/api-contract.json",
+      "sha256": "a613f92b679ad9db4e23d3c8880c6f0a59cdee4523eabdda79e5d3cf7136bb4c"
+    },
+    {
+      "id": "ORC-03",
+      "path": "oracle/golden-samples.jsonl",
+      "sha256": "19941609f837d62b9843990007e241ca2c0428f6a8d32111d98c1480dd2988a7"
+    },
+    {
+      "id": "ORC-04",
+      "path": "oracle/protected-rules.md",
+      "sha256": "1bb689e0aabf89c72818b071bc4e2764d783b9559479249e6af54d30c448fef7"
+    }
+  ],
+  "forbidden_writes": [
+    "examples/*/oracle/",
+    "config/truth-oracle.json"
+  ]
+}

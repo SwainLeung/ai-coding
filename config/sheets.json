@@ -1,0 +1,154 @@
+{
+  "schema_version": "vibe-delivery-sheets@1.0.0",
+  "workbook_title": "VibeDelivery 分层方法论门禁与交付盘点",
+  "audit_policy": {
+    "fail_on": ["blocking gate fail", "sheet structure mismatch", "cross-sheet number mismatch"],
+    "warn_on": ["non-blocking finding", "stale freshness", "open adoption gap"],
+    "ledger_dir": "reports/audit"
+  },
+  "sheets": [
+    {
+      "id": "00_总览",
+      "name": "总览",
+      "owner": "delivery-lead",
+      "tab": "1F3864",
+      "kind": "kpi",
+      "auditor": "overview",
+      "columns": [],
+      "widths": [16, 26, 16, 16, 16, 16],
+      "purpose": "一页看清：方法栈覆盖、门禁数量、未关闭问题、变异分数与下一步"
+    },
+    {
+      "id": "01_方法栈",
+      "name": "方法栈",
+      "owner": "delivery-lead",
+      "tab": "2F5597",
+      "kind": "table",
+      "auditor": "method_stack",
+      "columns": ["层ID", "层", "回答的问题", "输入", "产出物", "门禁", "负责人", "成本(s)", "不能做什么"],
+      "widths": [9, 26, 24, 24, 34, 34, 14, 9, 46],
+      "purpose": "五层各自守哪一段、交什么产物、由谁负责、越界禁止项"
+    },
+    {
+      "id": "02_门禁矩阵",
+      "name": "门禁矩阵",
+      "owner": "delivery-lead",
+      "tab": "2E75B6",
+      "kind": "table",
+      "auditor": "gate_matrix",
+      "columns": ["门禁ID", "层", "适用分级", "检查内容", "证据", "实现模块", "成本(s)", "阻断", "防止的真实失败", "本次结果"],
+      "widths": [12, 8, 12, 46, 30, 15, 9, 8, 46, 10],
+      "purpose": "每道门禁检查什么、花多少成本、阻断与否、防止哪一次真实失败"
+    },
+    {
+      "id": "03_分级规则",
+      "name": "分级规则",
+      "owner": "delivery-lead",
+      "tab": "1F6F8B",
+      "kind": "table",
+      "auditor": "tiers",
+      "columns": ["分级", "判定信号", "文件/行数上限", "必需门禁", "人工批准", "预算(s)", "示例"],
+      "widths": [8, 40, 22, 62, 11, 9, 40],
+      "purpose": "blast radius 分级：什么变更走什么档，预算与签核要求"
+    },
+    {
+      "id": "04_变更包盘点",
+      "name": "变更包盘点",
+      "owner": "spec-owner",
+      "tab": "1F7A5C",
+      "kind": "table",
+      "auditor": "change_packages",
+      "columns": ["变更ID", "标题", "声明分级", "计算分级", "状态", "规范级别", "上下文", "场景数", "任务数", "追踪完整率", "变异分数", "负责人"],
+      "widths": [16, 30, 10, 10, 10, 10, 16, 9, 9, 12, 10, 14],
+      "purpose": "每个变更包的声明分级与计算分级是否一致，执行到什么程度"
+    },
+    {
+      "id": "05_追踪链",
+      "name": "追踪链",
+      "owner": "spec-owner",
+      "tab": "6B4C9A",
+      "kind": "table",
+      "auditor": "traceability",
+      "columns": ["需求ID", "决策", "任务", "代码文件", "测试", "状态", "缺口"],
+      "widths": [11, 16, 12, 38, 34, 10, 40],
+      "purpose": "需求→决策→任务→代码→测试的可追溯链，回答“这段代码为什么存在”"
+    },
+    {
+      "id": "06_真值Oracle与变异",
+      "name": "真值Oracle与变异",
+      "owner": "oracle-owner",
+      "tab": "B45309",
+      "kind": "table",
+      "auditor": "oracle_mutation",
+      "columns": ["对象ID", "类别", "对象/文件", "证据", "判定角色/阈值", "结果", "说明", "负责人"],
+      "widths": [13, 12, 34, 40, 20, 10, 40, 14],
+      "purpose": "Agent 不可写的真值包，以及变异测试是否真正杀死错误实现"
+    },
+    {
+      "id": "07_成本与风险",
+      "name": "成本与风险",
+      "owner": "delivery-lead",
+      "tab": "C00000",
+      "kind": "table",
+      "auditor": "cost_risk",
+      "columns": ["项目", "度量", "当前", "预算/阈值", "余量", "风险", "缓解", "负责人"],
+      "widths": [16, 30, 14, 14, 10, 12, 44, 14],
+      "purpose": "门禁成本、等待时间、误报与“方法论剧场”风险"
+    },
+    {
+      "id": "08_落地路线图",
+      "name": "落地路线图",
+      "owner": "delivery-lead",
+      "tab": "7F1D1D",
+      "kind": "table",
+      "auditor": "roadmap",
+      "columns": ["阶段", "时间", "目标", "门禁上线", "退出标准", "负责人"],
+      "widths": [16, 16, 44, 40, 46, 14],
+      "purpose": "先低风险跳过、再逐步加码的 90 天落地路径"
+    },
+    {
+      "id": "09_问题台账",
+      "name": "问题台账",
+      "owner": "delivery-lead",
+      "tab": "9C0006",
+      "kind": "table",
+      "auditor": "issues",
+      "columns": ["问题ID", "来源", "检查项ID", "发现", "风险", "整改建议", "负责人", "截止", "状态", "证据"],
+      "widths": [11, 14, 13, 50, 10, 46, 14, 12, 10, 34],
+      "purpose": "只收 fail/warn 与采纳缺口；每条有负责人、截止与关闭证据"
+    },
+    {
+      "id": "10_角色与权限",
+      "name": "角色与权限",
+      "owner": "delivery-lead",
+      "tab": "404040",
+      "kind": "table",
+      "auditor": "roles",
+      "columns": ["角色", "职责", "可写路径", "禁止路径", "签核范围", "Agent可代行"],
+      "widths": [16, 34, 30, 34, 30, 26],
+      "purpose": "人机分工：哪些路径 Agent 可写，哪些必须人类签核"
+    },
+    {
+      "id": "11_指标与证据",
+      "name": "指标与证据",
+      "owner": "delivery-lead",
+      "tab": "1F3864",
+      "kind": "table",
+      "auditor": "metrics",
+      "columns": ["指标", "当前", "目标", "差距", "证据", "负责人"],
+      "widths": [30, 16, 16, 12, 44, 14],
+      "purpose": "当前值均来自本次审计账本，目标值不是已达成结果"
+    },
+    {
+      "id": "12_字典与规则",
+      "name": "字典与规则",
+      "owner": "delivery-lead",
+      "tab": "595959",
+      "kind": "dictionary",
+      "auditor": "dictionary",
+      "columns": ["组", "取值", "定义/判定", "量化锚点"],
+      "widths": [14, 22, 62, 52],
+      "purpose": "下拉选项、分级定义、风险等级与量化阈值"
+    }
+  ]
+}

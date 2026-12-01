@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vibe-delivery"
+version = "1.0.0"
+description = "Layered Vibe/SDD/DDD/BDD/TDD gates, truth oracle and delivery inventory"
+requires-python = ">=3.10"
+dependencies = ["openpyxl>=3.1"]
+
+[project.scripts]
+vibe-delivery = "vibe_delivery.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vibe_delivery = ["**/*.json"]

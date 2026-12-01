@@ -1,0 +1,44 @@
+{
+  "schema_version": "vibe-delivery-tiers@1.0.0",
+  "description": "按 blast radius 分层的变更分级。声明分级不得低于计算分级；受保护路径一律 T2。",
+  "tiers": [
+    {
+      "id": "T0",
+      "name": "trivial",
+      "label": "轻变更",
+      "signals": ["仅文档/格式/注释", "无行为变更", "单文件优先"],
+      "max_files": 2,
+      "max_diff_lines": 30,
+      "required_gates": ["G-META-01", "G-TIER-01", "G-SPEC-L1", "G-COST-01", "G-COST-02"],
+      "human_approval": false,
+      "budget_seconds": 60,
+      "example": "修订 README、补注释、格式调整"
+    },
+    {
+      "id": "T1",
+      "name": "scoped",
+      "label": "范围内变更",
+      "signals": ["单一限界上下文", "行为变更", "可独立验证"],
+      "max_files": 10,
+      "max_diff_lines": 300,
+      "required_gates": ["G-META-01", "G-TIER-01", "G-SPEC-L1", "G-SPEC-L2", "G-DDD-01", "G-BDD-01", "G-TDD-01", "G-TRACE-01", "G-COST-01", "G-COST-02"],
+      "human_approval": false,
+      "budget_seconds": 300,
+      "example": "给优惠券模块加一条校验并补测试"
+    },
+    {
+      "id": "T2",
+      "name": "critical",
+      "label": "关键变更",
+      "signals": ["资金/权限/隐私/迁移", "跨上下文", "API 契约变更", "触及受保护真值"],
+      "max_files": 999,
+      "max_diff_lines": 999999,
+      "required_gates": ["G-META-01", "G-TIER-01", "G-SPEC-L1", "G-SPEC-L2", "G-SPEC-L3", "G-DDD-01", "G-BDD-01", "G-TDD-01", "G-TRACE-01", "G-ORACLE-01", "G-MUT-01", "G-COST-01", "G-COST-02", "G-REVIEW-01"],
+      "human_approval": true,
+      "budget_seconds": 900,
+      "example": "优惠券资金规则/退款上限/权限范围变更"
+    }
+  ],
+  "protected_paths": ["oracle/", "config/truth-oracle.json", "decisions/"],
+  "protected_signals": ["money", "auth", "pii", "migration", "api_contract", "schema", "oracle"]
+}

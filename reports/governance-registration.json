@@ -1,0 +1,19 @@
+{
+  "schema_version": "vibe-delivery-governance-registration@1.0.0",
+  "generated_at": "2026-12-01T06:03:25Z",
+  "binding_source": "binding.local.json",
+  "registry": "D:\\AI Agent Governance\\config\\project-roots.local.json",
+  "project": {
+    "id": "vibe-delivery",
+    "path": "D:/AI coding/vibe-delivery",
+    "role": "governance_toolkit",
+    "risk_tier": "L2",
+    "execution_scope": "project_root_execution"
+  },
+  "already_present": false,
+  "changed": true,
+  "applied": true,
+  "backup": "project-roots.local.json.bak-20261201T060325Z",
+  "project_count": 44,
+  "note": "Dry-run unless --write; governance source files are not modified."
+}

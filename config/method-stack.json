@@ -1,0 +1,78 @@
+{
+  "schema_version": "vibe-delivery-method-stack@1.0.0",
+  "description": "五层方法论栈：Vibe 提供速度，SDD/DDD/BDD/TDD 提供控制面。层与层之间不竞争同一位置。",
+  "layers": [
+    {
+      "id": "VIBE",
+      "name": "Vibe Coding",
+      "question": "多快能跑起来",
+      "input": "意图描述 / RFC 草稿",
+      "artifact": "变更清单（manifest）",
+      "gates": ["G-META-01", "G-TIER-01"],
+      "owner": "delivery-lead",
+      "cost_seconds": 3,
+      "must_not": "不得直接写入受保护真值、资金/权限路径；不得跳过分级"
+    },
+    {
+      "id": "SDD",
+      "name": "Spec-Driven Development",
+      "question": "做什么、为什么、算不算完成",
+      "input": "RFC / PRD",
+      "artifact": "spec.json（可版本化事实源）+ trace.json",
+      "gates": ["G-SPEC-L1", "G-SPEC-L2", "G-SPEC-L3", "G-TRACE-01"],
+      "owner": "spec-owner",
+      "cost_seconds": 31,
+      "must_not": "不得由 Agent 为适配实现而单方面改写规范；规范变更必须走变更入口"
+    },
+    {
+      "id": "DDD",
+      "name": "Domain-Driven Design",
+      "question": "边界在哪、语言是否统一",
+      "input": "spec + 领域模型",
+      "artifact": "ddd.json（限界上下文 / 统一语言 / 不变量）",
+      "gates": ["G-DDD-01"],
+      "owner": "domain-owner",
+      "cost_seconds": 8,
+      "must_not": "不得跨限界上下文共享可变模型；不变量不得只存在于代码注释"
+    },
+    {
+      "id": "BDD",
+      "name": "Behavior-Driven Development",
+      "question": "系统行为是否符合共识",
+      "input": "spec 验收标准 + DDD 语言",
+      "artifact": "features/*.feature + step definitions（代码）",
+      "gates": ["G-BDD-01"],
+      "owner": "qa-owner",
+      "cost_seconds": 12,
+      "must_not": "不得用 prompt 代替 step definitions；不得让 Agent 在对话里总结掉多步场景"
+    },
+    {
+      "id": "TDD",
+      "name": "Test-Driven Development",
+      "question": "这一小步写得对不对",
+      "input": "BDD 场景 + 任务拆解",
+      "artifact": "tests/ + evidence/tdd.json（RED→GREEN）",
+      "gates": ["G-TDD-01", "G-MUT-01"],
+      "owner": "impl-owner",
+      "cost_seconds": 135,
+      "must_not": "不得删除或弱化测试；不得在同一轮次同时写测试与实现；RED 未确认不得写实现"
+    }
+  ],
+  "fusion_risks": [
+    {
+      "id": "R-SAME-ORACLE",
+      "risk": "同源共错",
+      "control": "真值包（决策表/契约/黄金样本）置于 Agent 可读不可写路径，哈希登记；关键变更跑变异测试"
+    },
+    {
+      "id": "R-METHOD-THEATER",
+      "risk": "方法论剧场",
+      "control": "G-COST-01 预算 + G-COST-02 价值审计；无 prevents 的门禁不得上线"
+    },
+    {
+      "id": "R-CONTEXT-ROT",
+      "risk": "上下文腐烂",
+      "control": "规范是独立于对话的存档点；每次 Reroll 以 spec 版本为种子"
+    }
+  ]
+}

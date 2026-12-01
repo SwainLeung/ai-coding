@@ -1,0 +1,33 @@
+{
+  "schema_version": "vibe-delivery-decision@1.0.0",
+  "project_id": "vibe-delivery",
+  "status": "accepted",
+  "reviewer": "product-owner",
+  "decided_at": "2026-12-01T09:40:00Z",
+  "change_id": "CHG-2026-001",
+  "execution_scope": "project_root_execution",
+  "artifact_sha256": {
+    "manifest": "d3c45f824e689289491eec71e0e24d534797df16352e3dae61090ea86df144da",
+    "tdd_evidence": "da229d7d729efdee0719388e1bbb46d8ba09513df07f8e639ac42bff4ae030cd"
+  },
+  "rollback_ref": "rollback/ROLLBACK-MANIFEST.json",
+  "decision_id": "DECISION-2026-12-01-001",
+  "title": "Approve CHG-2026-001 as a T2 change with full method stack",
+  "scope": [
+    "pricing.coupon",
+    "oracle/",
+    "src/",
+    "tests/",
+    "features/",
+    "pricing.coupon"
+  ],
+  "rationale": [
+    "资金规则属于关键变更，必须走 DDD 边界 + SDD 规范链 + BDD 验收 + TDD 强制。",
+    "真值包由 product-owner 维护，Agent 只读。",
+    "签核绑定 manifest 哈希，变更范围外不得合入。"
+  ],
+  "evidence": [
+    "examples/CHG-2026-001-coupon/evidence/tdd.json",
+    "config/truth-oracle.json"
+  ]
+}

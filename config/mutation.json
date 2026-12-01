@@ -1,0 +1,58 @@
+{
+  "schema_version": "vibe-delivery-mutation@1.0.0",
+  "description": "对示例变更包做源码级变异：把实现改坏，跑同一套测试，测试失败才算杀死变异体。",
+  "target_module": "examples/CHG-2026-001-coupon/src/coupon_rules.py",
+  "module_name": "coupon_rules",
+  "test_module": "examples/CHG-2026-001-coupon/tests/test_coupon.py",
+  "threshold": 0.9,
+  "mutants": [
+    {
+      "id": "MUT-01",
+      "description": "新用户窗口 7 天放宽到 14 天",
+      "old": "NEW_USER_WINDOW_DAYS = 7",
+      "new": "NEW_USER_WINDOW_DAYS = 14",
+      "equivalent": false,
+      "waiver": null
+    },
+    {
+      "id": "MUT-02",
+      "description": "满减门槛 100 元降到 80 元",
+      "old": "MIN_ORDER_CENTS = 10000",
+      "new": "MIN_ORDER_CENTS = 8000",
+      "equivalent": false,
+      "waiver": null
+    },
+    {
+      "id": "MUT-03",
+      "description": "优惠金额 20 元改成 15 元",
+      "old": "DISCOUNT_CENTS = 2000",
+      "new": "DISCOUNT_CENTS = 1500",
+      "equivalent": false,
+      "waiver": null
+    },
+    {
+      "id": "MUT-04",
+      "description": "新用户年龄比较 <= 改成 <（边界 7 天被排除）",
+      "old": "registered_days_ago <= NEW_USER_WINDOW_DAYS",
+      "new": "registered_days_ago < NEW_USER_WINDOW_DAYS",
+      "equivalent": false,
+      "waiver": null
+    },
+    {
+      "id": "MUT-05",
+      "description": "每用户累计上限被忽略",
+      "old": "remaining = max(0, MAX_DISCOUNT_PER_USER_CENTS - used_discount_cents)",
+      "new": "remaining = MAX_DISCOUNT_PER_USER_CENTS",
+      "equivalent": false,
+      "waiver": null
+    },
+    {
+      "id": "MUT-06",
+      "description": "移除“已支付订单”校验（只测了超窗口老用户，窗口内已支付用户未测）",
+      "old": "    if has_paid_order:\n        return False",
+      "new": "    if False:\n        return False",
+      "equivalent": false,
+      "waiver": null
+    }
+  ]
+}

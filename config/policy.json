@@ -1,0 +1,23 @@
+{
+  "schema_version": "vibe-delivery-policy@1.0.0",
+  "execution_scope": "project_root_execution",
+  "risk_tier": "L2",
+  "mutation_score_threshold": 0.9,
+  "spec_levels": {
+    "L1": ["intent", "scope", "non_goals", "acceptance"],
+    "L2": ["stories", "edge_cases"],
+    "L3": ["nfr", "spec_version", "change_entry"]
+  },
+  "freshness_ttl_hours": 24,
+  "gate_budgets_seconds": {"T0": 60, "T1": 300, "T2": 900},
+  "blocked_hours_budget_per_week": 4.0,
+  "forbidden_shortcuts": [
+    "在 manifest 里把关键变更声明为 T0",
+    "用 prompt 文件代替 step definitions",
+    "同一轮次写测试与实现",
+    "修改 oracle/ 让测试通过",
+    "复制 prevents 文本充当门禁理由"
+  ],
+  "agent_write_allow": ["examples/", "src/", "tests/", "docs/", "scripts/", "config/", "artifacts/", "reports/"],
+  "agent_write_deny": ["examples/*/oracle/", "config/truth-oracle.json", "decisions/"]
+}

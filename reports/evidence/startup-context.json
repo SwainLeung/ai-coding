@@ -1,0 +1,28 @@
+{
+  "schema_version": "project-start-context@1.0.0",
+  "run_id": "startup-vibe-delivery-20261201T060654Z",
+  "prepared_at": "2026-12-01T06:06:54.840244+00:00",
+  "project_id": "vibe-delivery",
+  "reason": "build layered method-stack gate audit workbook and Excel inventory",
+  "execution_scope": "project_root_execution",
+  "status": "ready",
+  "governance_root": "D:\\AI Agent Governance",
+  "project_root": "D:\\AI coding\\vibe-delivery",
+  "registry": "D:\\AI Agent Governance\\config\\project-roots.local.json",
+  "registry_mode": "private-local",
+  "root_files_checked": [
+    "D:\\AI Agent Governance\\AGENTS.md",
+    "D:\\AI Agent Governance\\README.md",
+    "D:\\AI Agent Governance\\CHECKLIST.md",
+    "D:\\AI Agent Governance\\STATUS.local.json",
+    "D:\\AI Agent Governance\\config\\project-operation-policy.json"
+  ],
+  "project_files_checked": [
+    "D:\\AI coding\\vibe-delivery\\AGENTS.md",
+    "D:\\AI coding\\vibe-delivery\\README.md",
+    "D:\\AI coding\\vibe-delivery\\CHECKLIST.md",
+    "D:\\AI coding\\vibe-delivery\\STATUS.json"
+  ],
+  "missing": [],
+  "next_action": "Enter the project root and follow its nearest AGENTS.md before running commands."
+}

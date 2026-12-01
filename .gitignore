@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# local-only runtime and binding
+config/*.local.json
+.agent-manager/
+reports/local/
+reports/evidence/startup-vibe-delivery-*.json
+reports/preview/
+
+# OS / editor
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# generated but tracked intentionally:
+# artifacts/*.xlsx, reports/audit/**, STATUS.json, dashboard.html

@@ -1,0 +1,103 @@
+---
+project_id: vibe-delivery
+version: 1.0.0
+last_modified: 2026-12-01
+cycle: per-change
+owner: vibe-delivery-maintainer
+---
+
+# VibeDelivery · 分层方法论门禁与交付盘点
+
+把 `idea/VibeCoding：驱动开发方法汇总.pdf` 里“Vibe Coding + SDD/DDD/BDD/TDD 叠一套”的思路，落成一个**可执行、可审计、会阻断**的项目：不是再写一份方法论文档，而是把每一层约束变成流水线上跑得起来、且 Agent 无法自己松绑的门禁。
+
+## 一句话结论
+
+- **工具链与示例变更均已通过**：13 张工作表、14 道门禁、800+ 项结构检查、27 个单元测试。
+- **门禁先阻断、后修复闭环已验证**：首轮 `CHG-2026-001` 因 MUT-06 存活被判 `blocked`；补“注册 7 天内但已支付”测试后变异分数 6/6 = 1.0，14/14 门禁通过，`STATUS.status=pass`。阻断记录保留在 `CHANGELOG.md` 与历史账本中。
+- 剩余 2 项为**采纳缺口**（非缺陷）：门禁未接入 CI、真实项目未扩面，按路线图 P3 推进。
+
+## 这个项目回答什么
+
+| 来源问题（PDF） | 本项目的落地物 |
+|---|---|
+| SDD 如何不沦为一次性文档？ | `spec.json` 四级字段 + `G-SPEC-L1/L2/L3` + `G-TRACE-01` 追踪链 |
+| 五层如何叠加而不互相拆台？ | `config/method-stack.json` 五层职责与“不能做什么”，每层绑定门禁 |
+| 轻量标准如何下放到各 pipeline？ | `blast radius` 分级 T0/T1/T2，按变更影响决定门禁强度与预算 |
+| 同源共错怎么破？ | `oracle/` 真值包哈希登记 + `G-ORACLE-01` 写边界 + `G-MUT-01` 变异测试 |
+| 如何避免“方法论剧场”？ | `G-COST-01` 成本预算 + `G-COST-02` 价值审计（无 `prevents` 不得上线） |
+| AI 会不会偷偷弱化测试？ | `evidence/tdd.json` 的 RED→GREEN 时序与测试哈希一致性 |
+| 怎么汇报？ | 13 Sheet Excel 盘点（`00_总览` 一页看清）+ `STATUS.json` + `dashboard.html` |
+
+## 快速开始
+
+```powershell
+cd "D:\AI coding\vibe-delivery"
+
+# 1) 只看当前状态与门禁
+python scripts\show_status.py          # 或 python -m vibe_delivery show（先 pip install -e .）
+
+# 2) 重建 Excel 盘点（13 Sheet）
+python scripts\build_workbook.py
+
+# 3) 跑门禁 + 审计工作簿 + 写账本/STATUS/dashboard
+python scripts\audit.py                # 退出码：0 PASS / 1 WARN / 2 FAIL
+
+# 4) 提交前全检（build + audit + 27 tests）
+python scripts\check_project.py
+
+# 5) 变更分级（不改任何文件）
+python scripts\classify.py
+
+# 6) 治理契约自查（15 项：registry/schema/证据/新鲜度/回滚/路由）
+python scripts\governance_check.py
+```
+
+`audit` 当前返回 **0（PASS）**：14 道门禁全部通过。若未来回归到阻断状态，退出码为 `2`，`STATUS.status=blocked`，并在 `09_问题台账` 给出修复项。
+
+## 目录
+
+```text
+config/                 机器可读契约（门禁/分级/方法栈/工作表/真值登记/策略）
+data/source/            PDF 拆解后的方法栈底稿（带页码出处）
+examples/
+  CHG-2026-001-coupon/  示例 T2 变更包：RFC/spec/ddd/feature/tasks/trace/tdd 证据/真值包
+src/vibe_delivery/
+  gates.py              14 道门禁实现
+  mutation.py           源码级变异测试运行器
+  package.py            变更包加载与门禁编排
+  inventory.py          13 Sheet 数据装配（builder 与 auditor 共用）
+  auditors/             一 Sheet 一 auditor（00–12）+ base 结构检查
+  ledger.py             汇总账目、跨表对账、ledger.json/md
+  status.py             STATUS.json / dashboard.json / dashboard.html 投影
+  workbook.py           openpyxl 生成器（样式对齐 AI SEO 工作簿规范）
+scripts/                build / audit / check / classify / seal / register
+tests/                  27 个 unittest（分级、门禁、变异、工作簿、账本）
+artifacts/              VIBE_DELIVERY_方法栈门禁盘点.xlsx
+reports/audit/<run-id>/ 不可变账本（JSON + Markdown + 每 Sheet 结果）
+decisions/              T2 变更签核、领域语言、真值固定三份决策记录
+rollback/               基线包与回滚清单
+docs/                   架构、方法栈、门禁策略、真值、Excel 规范、治理绑定、路线图
+```
+
+## 治理与控制面
+
+- **策略面**：`D:\AI Agent Governance`（只读）。项目已登记到 `config/project-roots.local.json`，`execution_scope=project_root_execution`，`risk_tier=L2`。
+- **控制面**：`D:\AI Agent Manager`（可选路由）。`reports/manager-route.json` 记录本次 `adapter prepare` 的路由证据。
+- 启动上下文：`reports/evidence/startup-context.json`，由治理脚本生成，缺失 README/AGENTS/CHECKLIST 时 preflight 会 blocked。
+- 契约自查：`reports/governance-conformance.json`（15/15 通过），覆盖 registry 一致性、状态 schema、证据可解析、新鲜度、回滚哈希、启动上下文与路由证据。
+
+## 边界
+
+- 本仓库不含任何真实客户数据、凭据或生产日志；示例优惠券规则为演示用途。
+- 不修改 Governance / Manager 源码；注册只写私有 registry，且自动备份。
+- Excel 是投影，`reports/audit/<run-id>/ledger.json` 才是事实源；手工改 xlsx 会被 `audit` 判为漂移。
+- 门禁不替代人的判断：T2 变更仍需 `product-owner` 签核，且签核绑定 manifest 哈希。
+
+## 当前未关闭项
+
+| ID | 问题 | 风险 | 负责人 | 截止 |
+|---|---|---|---|---|
+| A-001 | 门禁尚未接入 CI 与分支保护（跳过门禁不会导致构建失败） | 中 | delivery-lead | 2026-12-15 |
+| A-002 | 仅示例包接入，真实项目未扩面（误报率/等待时间未知） | 中 | delivery-lead | 2026-12-31 |
+
+已关闭：F-001（MUT-06 存活）、F-002（REQ-004 无场景）、F-003（`coupon_clock.py` 未追踪）。详见 `CHECKLIST.md`、`CHANGELOG.md` 与 Excel `09_问题台账`。

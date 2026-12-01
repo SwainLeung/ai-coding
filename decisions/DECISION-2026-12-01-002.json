@@ -1,0 +1,29 @@
+{
+  "schema_version": "vibe-delivery-decision@1.0.0",
+  "project_id": "vibe-delivery",
+  "status": "accepted",
+  "reviewer": "product-owner",
+  "decided_at": "2026-12-01T09:40:00Z",
+  "change_id": "CHG-2026-001",
+  "execution_scope": "project_root_execution",
+  "artifact_sha256": {
+    "manifest": "d3c45f824e689289491eec71e0e24d534797df16352e3dae61090ea86df144da",
+    "tdd_evidence": "da229d7d729efdee0719388e1bbb46d8ba09513df07f8e639ac42bff4ae030cd"
+  },
+  "rollback_ref": "rollback/ROLLBACK-MANIFEST.json",
+  "decision_id": "DECISION-2026-12-01-002",
+  "title": "Adopt pricing.coupon bounded context and ubiquitous language",
+  "scope": [
+    "ddd.json",
+    "spec.json",
+    "pricing.coupon"
+  ],
+  "rationale": [
+    "“新用户”按统一语言定义为注册 7 天内且无支付订单，避免同名异义。",
+    "identity.user 只暴露只读字段，防止跨上下文共享可变模型。"
+  ],
+  "evidence": [
+    "examples/CHG-2026-001-coupon/evidence/tdd.json",
+    "config/truth-oracle.json"
+  ]
+}

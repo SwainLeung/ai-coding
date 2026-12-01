@@ -1,0 +1,20 @@
+{
+  "schema_version": "vibe-delivery-change@1.0.0",
+  "id": "CHG-2026-001",
+  "title": "新用户首单满减券规则落地",
+  "owner": "impl-owner",
+  "declared_tier": "T2",
+  "tier_reason": "触及资金规则与对外报价契约，受保护真值被引用",
+  "signals": ["money", "api_contract"],
+  "diff_lines": 186,
+  "files": [
+    "src/coupon_rules.py",
+    "src/coupon_clock.py",
+    "tests/test_coupon.py",
+    "features/steps.py"
+  ],
+  "approvals": [
+    {"reviewer": "product-owner", "scope": "coupon rule + cap", "decision_ref": "decisions/DECISION-2026-12-01-001.json"}
+  ],
+  "created_at": "2026-12-01T08:10:00Z"
+}

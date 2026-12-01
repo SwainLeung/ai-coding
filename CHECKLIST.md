@@ -1,0 +1,37 @@
+# Checklist
+
+项目工作队列。`done` 必须有可解析的证据路径；`pending/in_progress` 必须写下一动作。例行 `audit` 不新增条目。
+
+| ID | 任务 | 负责人 | 状态 | 依赖 | 退出标准 | 证据 | 下一动作 |
+|---|---|---|---|---|---|---|---|
+| VD-000 | 从 PDF 拆出五层方法栈与门禁清单 | delivery-lead | done | - | 5 层职责/产物/越界项 + 14 道门禁 + 3 级 blast radius | `data/source/vibecoding-method-stack.md`, `config/method-stack.json`, `config/gates.json`, `config/tiers.json` | - |
+| VD-001 | 建立治理骨架（README/AGENTS/CHECKLIST/STATUS/CHANGELOG/SECURITY） | delivery-lead | done | VD-000 | 四件套职责分离，STATUS 合 schema | `README.md`, `AGENTS.md`, `STATUS.json` | - |
+| VD-002 | 实现 14 道门禁引擎 | impl-owner | done | VD-000 | 每道门禁可独立运行，findings 带 owner/证据 | `src/vibe_delivery/gates.py` | - |
+| VD-003 | 实现源码级变异测试运行器 | impl-owner | done | VD-002 | 6 个变异体逐个跑测试，区分 killed/survived/error | `src/vibe_delivery/mutation.py`, `config/mutation.json` | - |
+| VD-004 | 装配示例 T2 变更包（含真值包与 TDD 证据） | impl-owner | done | VD-002 | spec/ddd/feature/tasks/trace/tdd/oracle 齐全，哈希封存 | `examples/CHG-2026-001-coupon/`, `config/truth-oracle.json` | - |
+| VD-005 | 13 Sheet Excel 盘点 + 一 Sheet 一 auditor | delivery-lead | done | VD-002, VD-004 | builder 可重建 13 Sheet；840 项结构检查 0 失败 | `artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx`, `src/vibe_delivery/auditors/` | - |
+| VD-006 | 账本/STATUS/dashboard/reconciliation 联动 | delivery-lead | done | VD-005 | ledger.json/md、STATUS、dashboard.html、reconciliation 同步生成 | `reports/audit/latest.json`, `STATUS.json`, `dashboard.html` | - |
+| VD-007 | 确定性测试 27 项 | impl-owner | done | VD-006 | `python -m unittest discover -s tests` 全绿 | `tests/` | - |
+| VD-008 | 登记治理私有 registry | delivery-lead | done | VD-006 | `vibe-delivery` 出现在 project-roots.local.json（44 项） | `reports/governance-registration.json` | - |
+| VD-009 | 治理启动上下文 + Manager 路由证据 | delivery-lead | done | VD-008 | preflight ready；adapter prepare 记录 task/decisions | `reports/evidence/startup-context.json`, `reports/manager-route.json` | - |
+| VD-010 | 回滚基线包 + manifest | delivery-lead | done | VD-007 | 基线 zip 与 manifest 哈希可验证 | `rollback/ROLLBACK-MANIFEST.json` | - |
+| VD-016 | 治理契约自检 15 项 | delivery-lead | done | VD-009, VD-010 | registry/schema/证据/新鲜度/回滚/路由全部 pass | `reports/governance-conformance.json` | - |
+| VD-011 | 杀死 MUT-06：补“注册 7 天内但有支付订单”测试 | impl-owner | done | VD-007 | 变异分数 6/6 = 1.0，`G-MUT-01` 通过 | `examples/CHG-2026-001-coupon/tests/test_coupon.py`, 新账本 run | - |
+| VD-012 | 为 REQ-004 补 Gherkin 场景与 step 映射 | qa-owner | done | VD-011 | 4/4 REQ 有场景，`G-BDD-01` 通过 | `features/coupon.feature`, `features/steps.py` | - |
+| VD-013 | 把 `coupon_clock.py` 挂到任务 | impl-owner | done | VD-011 | TASK-05 追踪时钟适配器，`G-TRACE-01` 无孤儿 | `tasks.json`, `trace.json` | - |
+| VD-017 | 重封 TDD/真值证据并复跑门禁 | impl-owner | done | VD-011, VD-012, VD-013 | 14/14 门禁通过，`STATUS.status=pass` | `config/truth-oracle.json`, `examples/CHG-2026-001-coupon/evidence/tdd.json`, `reports/audit/latest.json` | - |
+| VD-014 | 门禁接入 CI 与分支保护 | delivery-lead | pending | VD-011 | CI 中 audit 不可被跳过；T2 绑定 Code Owner | `.github/workflows/` | 新增 workflow：build → audit → tests，按 tier 调用 |
+| VD-015 | 真实项目试点并记录误报/等待时间 | delivery-lead | pending | VD-014 | 1 个真实中等风险变更试点，误报率 ≤5% | `reports/pilot/` | 选一个资金/权限仓库，跑 P0–P1 门禁 |
+
+## 当前阻断/风险
+
+- **无阻断**：14/14 门禁通过，`STATUS.status=pass`，`stage=verify`。
+- **采纳缺口（非缺陷）**：A-001 CI 未强制、A-002 真实项目未扩面；已在路线图 P3 与 `09_问题台账` 登记。
+- 历史：首轮 MUT-06 存活导致 `blocked`（0.833 < 0.90），已通过补测试关闭；完整记录见 `CHANGELOG.md` 与历史 run 账本。
+- 工具链：800+ 项结构检查 0 失败，27 个测试全绿，治理契约自检 15/15。
+
+## 下一动作
+
+1. **VD-014**：把 `audit` 接入 CI，按 tier 调用；T2 绑定分支保护与 Code Owner（对应 Greenbar 的 `gate <tier>`）。
+2. **VD-015**：选 1 个真实中等风险变更试点，记录门禁耗时、误报、人工接管与回滚；验证 209s 的 T2 成本。
+3. 治理状态超过 24h 后重跑 `python scripts\check_project.py` 与 `python scripts\governance_check.py`。

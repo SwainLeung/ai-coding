@@ -1,0 +1,87 @@
+{
+  "schema_version": "vibe-delivery-governance-conformance@1.0.0",
+  "project_id": "vibe-delivery",
+  "generated_at": "2026-12-01T07:08:55Z",
+  "status": "pass",
+  "checks": [
+    {
+      "id": "X-001",
+      "status": "pass",
+      "detail": "vibe-delivery 已在治理私有 registry 中"
+    },
+    {
+      "id": "X-002",
+      "status": "pass",
+      "detail": "registry 条目与 binding 一致：{'id': 'vibe-delivery', 'path': 'D:/AI coding/vibe-delivery', 'role': 'governance_toolkit', 'risk_tier': 'L2', 'execution_scope': 'project_root_execution'}"
+    },
+    {
+      "id": "X-003",
+      "status": "pass",
+      "detail": "STATUS.json 通过 governed-project-state schema 校验"
+    },
+    {
+      "id": "X-004-README.md",
+      "status": "pass",
+      "detail": "README.md 存在"
+    },
+    {
+      "id": "X-004-AGENTS.md",
+      "status": "pass",
+      "detail": "AGENTS.md 存在"
+    },
+    {
+      "id": "X-004-CHECKLIST.md",
+      "status": "pass",
+      "detail": "CHECKLIST.md 存在"
+    },
+    {
+      "id": "X-004-CHANGELOG.md",
+      "status": "pass",
+      "detail": "CHANGELOG.md 存在"
+    },
+    {
+      "id": "X-004-SECURITY.md",
+      "status": "pass",
+      "detail": "SECURITY.md 存在"
+    },
+    {
+      "id": "X-004-dashboard.html",
+      "status": "pass",
+      "detail": "dashboard.html 存在"
+    },
+    {
+      "id": "X-005",
+      "status": "pass",
+      "detail": "STATUS.run_id 与最新账本一致"
+    },
+    {
+      "id": "X-006",
+      "status": "pass",
+      "detail": "证据路径可解析；缺失：[]"
+    },
+    {
+      "id": "X-007",
+      "status": "pass",
+      "detail": "状态新鲜度 0.0h ≤ 24h"
+    },
+    {
+      "id": "X-008",
+      "status": "pass",
+      "detail": "回滚包哈希与清单一致"
+    },
+    {
+      "id": "X-009",
+      "status": "pass",
+      "detail": "启动上下文 ready：startup-vibe-delivery-20261201T060654Z"
+    },
+    {
+      "id": "X-010",
+      "status": "pass",
+      "detail": "Manager 路由证据 ok：gate audit layered SDD DDD BDD TDD delivery workbook"
+    }
+  ],
+  "passed": 15,
+  "failed": 0,
+  "registry": "D:\\AI Agent Governance\\config\\project-roots.local.json",
+  "ledger_run_id": "20261201T070848Z-0b3ed3"
+}

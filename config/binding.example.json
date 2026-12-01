@@ -1,0 +1,22 @@
+{
+  "schema_version": "vibe-delivery-governance-binding@1.0.0",
+  "_comment": "Copy to config/binding.local.json and replace the two roots with local checkouts. binding.local.json is ignored by Git.",
+  "project": {
+    "id": "vibe-delivery",
+    "role": "governance_toolkit",
+    "risk_tier": "L2",
+    "execution_scope": "project_root_execution"
+  },
+  "governance": {
+    "root": "D:/path/to/AI Agent Governance",
+    "contract": "AGENTS.md",
+    "state_schema": "config/project-governance.schema.json",
+    "registry": "config/project-roots.local.json"
+  },
+  "manager": {
+    "root": "D:/path/to/AI Agent Manager",
+    "contract": "AGENTS.md",
+    "adapter": "scripts/agent-manager.py"
+  },
+  "execution_scope": "project_root_execution"
+}

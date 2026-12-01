@@ -1,0 +1,74 @@
+{
+  "schema_version": "vibe-delivery-spec@1.0.0",
+  "spec_version": "1.0.0",
+  "level": "L3",
+  "change_id": "CHG-2026-001",
+  "intent": "新注册用户首单满 100 元减 20 元，且每用户累计优惠不超过 50 元。",
+  "scope": [
+    "报价函数 quote_coupon 的判定与金额计算",
+    "新用户判定 is_new_user",
+    "每用户累计上限"
+  ],
+  "non_goals": [
+    "券的发放、核销、过期",
+    "多币种与税费",
+    "订单系统改造"
+  ],
+  "acceptance": [
+    "注册 7 天内且无支付订单、订单满 100 元时优惠 20 元",
+    "非新用户或订单未满 100 元时优惠 0 元",
+    "累计已用优惠达到 50 元后不再产生新优惠"
+  ],
+  "nfr": [
+    "报价函数为纯函数，无 IO、无时钟副作用，便于复算",
+    "金额单位统一为分，禁止浮点",
+    "决策表变更必须走真值包登记，不得由实现直接改写"
+  ],
+  "change_entry": "specs/coupon@1.0.0 -> changes/CHG-2026-001；规范变更只在此入口发生",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "story": "作为新用户，我首单满 100 元时希望减 20 元",
+      "acceptance": [
+        "registered_days_ago=3, has_paid_order=false, order=12000 分 -> 优惠 2000 分"
+      ],
+      "edge_cases": [
+        "注册第 7 天（窗口边界）仍算新用户",
+        "订单恰好 10000 分（门槛边界）可享优惠"
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "story": "作为老用户，我不应享受新用户首单券",
+      "acceptance": [
+        "has_paid_order=true -> 优惠 0 分",
+        "registered_days_ago=8 -> 优惠 0 分"
+      ],
+      "edge_cases": [
+        "注册第 7 天且有支付订单 -> 0 分"
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "story": "作为业务方，订单未达门槛时不发放优惠",
+      "acceptance": [
+        "order=9999 分 -> 优惠 0 分"
+      ],
+      "edge_cases": [
+        "订单 9999 分与 10000 分是两个不同结果"
+      ]
+    },
+    {
+      "id": "REQ-004",
+      "story": "作为风控方，每用户累计优惠不超过 50 元",
+      "acceptance": [
+        "used_discount_cents=4500 -> 本次最多 500 分",
+        "used_discount_cents=5000 -> 本次 0 分"
+      ],
+      "edge_cases": [
+        "已用 4900 分时本次只补 100 分",
+        "已超上限（6000 分）时不得倒扣，返回 0 分"
+      ]
+    }
+  ]
+}

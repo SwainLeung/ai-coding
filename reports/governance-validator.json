@@ -1,0 +1,48 @@
+{
+  "schema_version": "governance-validation@1.0.0",
+  "generated_at": "2026-12-01T06:15:35.438533+00:00",
+  "project_id": "local-governance-runtime",
+  "valid": true,
+  "errors": [],
+  "warnings": [
+    "STATUS.local.json: state is stale (120.5h > 24h)"
+  ],
+  "freshness": {
+    "stale": true,
+    "freshness_ttl_hours": 24
+  },
+  "checklist": {
+    "total": 17,
+    "completed": 12,
+    "in_progress": 4,
+    "pending": 1
+  },
+  "execution_contract": {
+    "stage_count": 11,
+    "failure_class_count": 8
+  },
+  "operation_policy": {
+    "scope_count": 3
+  },
+  "checklist_loop": {
+    "enabled": true
+  },
+  "status_refresh": {
+    "interval_hours": 24,
+    "preferred_private_status": "STATUS.local.json",
+    "write_failure_action": "blocked"
+  },
+  "ledger_refresh": {
+    "trigger_type": "central_governance_runner",
+    "default_interval_hours": 24
+  },
+  "skill_routing": {
+    "enabled": true
+  },
+  "temporary_file_lifecycle": {
+    "enabled": true
+  },
+  "site_soul_governance": {
+    "enabled": true
+  }
+}
