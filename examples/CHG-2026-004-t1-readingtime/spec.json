@@ -1,0 +1,24 @@
+{
+  "schema_version": "vibe-delivery-spec@1.0.0",
+  "spec_version": "1.0.0",
+  "level": "L2",
+  "change_id": "CHG-2026-004",
+  "intent": "为文章页给出可复算的阅读时长，替代人工填写的“约 X 分钟”。",
+  "scope": ["阅读时长估算函数与展示用整数分钟"],
+  "non_goals": ["不做国际化", "不改前端样式", "不引入真实阅读行为数据"],
+  "acceptance": ["按 200 字/分钟估算，最少 1 分钟", "每个代码块额外计 15 秒"],
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "story": "作为读者，我希望看到与实际篇幅相符的阅读时长",
+      "acceptance": ["400 字无代码块 -> 2 分钟", "200 字 -> 1 分钟"],
+      "edge_cases": ["0 字仍显示 1 分钟", "负数字数抛 ValueError"]
+    },
+    {
+      "id": "REQ-002",
+      "story": "作为读者，代码块应计入阅读成本",
+      "acceptance": ["200 字 + 4 个代码块 -> 2 分钟"],
+      "edge_cases": ["代码块为 0 时不影响结果", "负代码块数抛 ValueError"]
+    }
+  ]
+}

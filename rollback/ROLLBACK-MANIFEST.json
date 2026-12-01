@@ -1,10 +1,10 @@
 {
   "schema_version": "vibe-delivery-rollback@1.0.0",
   "project_id": "vibe-delivery",
-  "created_at": "2026-12-01T07:52:25Z",
+  "created_at": "2026-12-01T07:59:10Z",
   "baseline": "VIBE_DELIVERY-baseline-20261201.zip",
-  "baseline_sha256": "0adc92666210c15162d29b7b2072103cb96a05dc62fab77509a05e42daba1552",
-  "file_count": 95,
+  "baseline_sha256": "bb3421f6821310de5997cda678c3c4b5d6831bc8eb76d4e2fc8e7a18c9369f32",
+  "file_count": 108,
   "excluded": [
     "config/*.local.json",
     "reports/audit/**",
@@ -129,6 +129,10 @@
       "sha256": "220e210e611adb3959b71199afac5e01319a3ed229fde2a3af1743cd5e07ed3e"
     },
     {
+      "path": "scripts/audit_fixtures.py",
+      "sha256": "5a3b9f266e189343c627ccc8fdd27072e10eb6a166d0e79a2ac5847191958c69"
+    },
+    {
       "path": "scripts/branch_protection.py",
       "sha256": "477f06195862942bf2f53cce1e17f28b28249b6cca7d8ed128fab2be13bfff3b"
     },
@@ -165,12 +169,16 @@
       "sha256": "db14ced6ea35073e90cb4dc6b1720a28dbd84859548ecf8c5d54281d6c34edff"
     },
     {
+      "path": "scripts/seal_tdd.py",
+      "sha256": "1da71aac83902dfc4ca98443cc7c069a13aa2ab4a2b0639b0a451d4d93bb2b73"
+    },
+    {
       "path": "scripts/show_status.py",
       "sha256": "97875732ff64e6fb52982c84d13daf33e829db68236d94b46f18d52040cb9cf0"
     },
     {
       "path": "tests/test_fixtures.py",
-      "sha256": "dbc1a47f69e31fe75e51de3bad791159a0006f006583267a1558cb0e351cd726"
+      "sha256": "5a4d061fe7bcaa9b1cec7df1a508f3c7c5786e2427295f13441abfc5b0b897d2"
     },
     {
       "path": "tests/test_gates.py",
@@ -194,7 +202,7 @@
     },
     {
       "path": "docs/CI.md",
-      "sha256": "6208178ea41717b311b34c440c4ab36a49d4d770b2c080613455cb214de0bf6e"
+      "sha256": "24a21fe740d4529c4f37b62a2732cd36d9a0b259f30550434c5dee8b10546135"
     },
     {
       "path": "docs/EXCEL-STANDARD.md",
@@ -341,12 +349,56 @@
       "sha256": "a852e071413b312214aa67e17079f2754de856ea51481fd7db775b572ce3ac12"
     },
     {
+      "path": "examples/CHG-2026-004-t1-readingtime/ddd.json",
+      "sha256": "6d356bf17b9fa3007f4e641b545b03532d09d22e7938bdbd1a3a61110b910c6b"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/evidence/tdd.json",
+      "sha256": "b8689201b99cdef40a67f39cd679328e4daf8865f2fd2b8cf1b573963eb46c8c"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/evidence/timeline.json",
+      "sha256": "12bc5f33e916838358ca29e3b2d45453bcb86c2cc03e2d034370bc4e8e19ea14"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/features/reading_time.feature",
+      "sha256": "fbbb6ca60bfc98634862ac4310238bd1541d88796cc0d69c90c50f9f3f06f6c7"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/features/steps.py",
+      "sha256": "2e9ee002345c420f4802d5dabb5053c0f704bc630e9a7820d01f0c51b4f6a811"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/manifest.json",
+      "sha256": "7985c19951c5f32bed2c7b0e914abcb49cc9e18efb85d0ac688a0147c037a062"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/spec.json",
+      "sha256": "7f15c4b54a3718434ddcc8c675717b1ca4681065f3001a1196bd61ef119d5bbd"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/src/reading_time.py",
+      "sha256": "e5ea37325c1ca2d0685e5a04ff3d32c64ca0da97df8524f76ec301131459d1df"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/tasks.json",
+      "sha256": "9c10d514dcdfec4ad2ba66bf51749006c869e6265200abbcc6672bac11379339"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/tests/test_reading_time.py",
+      "sha256": "f1596a471354c5ec2a8435e93cd3ec59bffe2cf1d8841323375ae6017ec7f9e0"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/trace.json",
+      "sha256": "69d3c484b9091cb650b4f1112529fe7c812c0f4ae73167d69b99d964854fca41"
+    },
+    {
       "path": "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx",
-      "sha256": "7254076328f73ff64fd0a5d111c3814cb0b8b5a23e693077883568655f5352cb"
+      "sha256": "667b372421b629ff0521a1883babba5f9ae3cfc2235b87470050441ccff1c318"
     },
     {
       "path": "README.md",
-      "sha256": "25add3da226270ad5bfed45328206b0a03efa625d8d05bbee2cb343f3f3cfccd"
+      "sha256": "784039fb292420c3cad1a8dcecf3c637268c843f49fd8eaadcf4765f88115442"
     },
     {
       "path": "AGENTS.md",
@@ -354,11 +406,11 @@
     },
     {
       "path": "CHECKLIST.md",
-      "sha256": "f6b9ac10f487bc377e41110c227c357e330852c46cf4b000cc15e2261ca7295c"
+      "sha256": "0d5008f8641a6fc6ad8ef015868f9093f7d4fce7972dcc71f6b95553cff26123"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "b9660326f65794fbd7d3679b98d4d301f545b80c8a2dc87b1b2e11923cddcd42"
+      "sha256": "98b939df6503f0209c0f69a0f991ae5f22bd6bc64f46b31aa73bfc543b4a630a"
     },
     {
       "path": "SECURITY.md",
@@ -366,19 +418,19 @@
     },
     {
       "path": "REPORT.md",
-      "sha256": "5c4c8a86462b0670ffa1885e3f64cb99d21bc80879d158a7ef159c8c4b5d35b0"
+      "sha256": "5e1509ff67bedeb9ec6cb70fc354536427b1b4db6e51f674419664ce74966267"
     },
     {
       "path": "STATUS.json",
-      "sha256": "78d6c38cd9cba5fb5acc11b39984e5c81cbf1c0a66ef0d67cdc67d5981f40352"
+      "sha256": "fae3cd13469177bcbbfd709eae19a037c73e49d30d9c0ff6ac586366b7399176"
     },
     {
       "path": "dashboard.html",
-      "sha256": "42825c9df66fb81eff6d63c8719cccacec64b108aaaa60a7b8cbedcad4236619"
+      "sha256": "785715e09f4526dec68eb765201ebb522a807f265266808d67c408b4bc47ff42"
     },
     {
       "path": "dashboard.json",
-      "sha256": "3dd1e4844a748cb2f09eecc899732772392f3fe89253337e1c0235b2d72569ca"
+      "sha256": "1000eeb180ea99a65d0b71bc70540fbd0f188f4f66e57fb525485ad394612e5b"
     },
     {
       "path": "pyproject.toml",

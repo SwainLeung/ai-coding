@@ -13,7 +13,8 @@
 | Classify | `python scripts/classify.py` | 分级不可计算 |
 | Build | `python scripts/build_workbook.py` | 工作簿无法重建 |
 | Gates | `python scripts/audit.py` | **退出码非 0：门禁阻断** |
-| Tests | `python -m unittest discover -s tests -v` | 33 个测试失败 |
+| Tests | `python -m unittest discover -s tests -v` | 36 个测试失败 |
+| Tier matrix | `python scripts/audit_fixtures.py` | 分级矩阵不符（门禁数/成本/跳过项） |
 | Upload evidence | `actions/upload-artifact@v7`（即使失败也上传） | 证据缺失 |
 
 `audit` 的退出码直接决定 job 结果：`0=PASS`、`1=WARN`、`2=FAIL/BLOCKED`；**禁止**加 `continue-on-error`，否则门禁形同虚设。
@@ -28,7 +29,16 @@ CI 每次只审计当前接入的变更包（`CHG-2026-001`，T2）。分级差�
 | T1 | 10 | 70s | SPEC-L3、ORACLE、MUT、REVIEW |
 | T2 | 14 | 209s | 无 |
 
-`skip` 不计入通过率，也不会被隐藏。T0 示例见 `examples/CHG-2026-002-docs`；降级反例见 `examples/CHG-2026-003-downgrade`（声明 T0、命中 money，`G-TIER-01` 判失败）。
+`skip` 不计入通过率，也不会被隐藏。三个正例 + 一个反例由 `audit_fixtures.py` 在 CI 中断言：
+
+| 变更包 | 分级 | 状态 | 启用门禁 | 成本 |
+|---|---|---|---|---|
+| `CHG-2026-001-coupon` | T2 | pass | 14 | 209s |
+| `CHG-2026-004-t1-readingtime` | T1 | pass | 10 | 70s |
+| `CHG-2026-002-docs` | T0 | pass | 5 | 10s |
+| `CHG-2026-003-downgrade` | 声明 T0 / 计算 T2 | **fail**（`G-TIER-01`） | 5 | 10s |
+
+矩阵结果写入 `reports/fixture-matrix.json`；任一行数/成本/跳过项不符即 CI 失败。
 
 ## 本地等价命令
 
@@ -37,6 +47,7 @@ python scripts\classify.py
 python scripts\build_workbook.py
 python scripts\audit.py
 python -m unittest discover -s tests -v
+python scripts\audit_fixtures.py
 ```
 
 `python scripts\check_project.py` 是上述三步的封装，返回 0 表示工具链通过（示例包被阻断时仍为 0，但会列出阻塞项）。

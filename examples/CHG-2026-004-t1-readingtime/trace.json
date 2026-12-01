@@ -1,0 +1,20 @@
+{
+  "schema_version": "vibe-delivery-trace@1.0.0",
+  "change_id": "CHG-2026-004",
+  "links": [
+    {
+      "req": "REQ-001",
+      "decision": "DEC-2026-12-01-004",
+      "task": "TASK-01",
+      "files": ["src/reading_time.py"],
+      "tests": ["test_400_words_is_two_minutes", "test_200_words_is_one_minute", "test_zero_words_still_one_minute"]
+    },
+    {
+      "req": "REQ-002",
+      "decision": "DEC-2026-12-01-004",
+      "task": "TASK-02",
+      "files": ["src/reading_time.py"],
+      "tests": ["test_code_blocks_add_time", "test_negative_code_blocks_raises"]
+    }
+  ]
+}

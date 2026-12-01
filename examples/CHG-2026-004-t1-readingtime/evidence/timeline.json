@@ -1,0 +1,8 @@
+{
+  "change_id": "CHG-2026-004",
+  "policy": "RED 先于 GREEN；测试哈希两阶段一致；同一轮次不得同时写测试与实现",
+  "timeline": [
+    {"task": "TASK-01", "test": "test_400_words_is_two_minutes", "red": "10:00:00", "green": "10:12:00"},
+    {"task": "TASK-02", "test": "test_code_blocks_add_time", "red": "10:16:00", "green": "10:24:00"}
+  ]
+}

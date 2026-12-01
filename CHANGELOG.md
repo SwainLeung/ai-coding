@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-01 · v1.5.0 · T1 夹具与三级矩阵
+
+- 新增 T1 夹具 `CHG-2026-004-t1-readingtime`：阅读时长估算，10 道门禁、70s，跳过 SPEC-L3/ORACLE/MUT/REVIEW。
+- 新增 `scripts/seal_tdd.py`：按包的 `evidence/timeline.json` 封存 TDD 证据（夹具用）。
+- 新增 `scripts/audit_fixtures.py`：对 T2/T0/T1/降级反例逐个跑门禁，断言状态、分级、启用门禁数、成本与跳过项；结果写 `reports/fixture-matrix.json`。
+- CI 新增 `Tier matrix` 步骤，分级行为从单元测试升级为流水线检查。
+- 测试 33 → 36（T1 通过/门禁数/预算）。
+
 ## 2026-12-01 · v1.4.0 · 分级夹具与 CI 加固
 
 - CI 升级 `actions/checkout@v7`、`setup-python@v7`、`upload-artifact@v7`，消除 Node 20 弃用告警；新增 `main` 直推 warning（A-003 可见化）。首次 v7 运行 [run 46601988211](https://github.com/SwainLeung/ai-coding/actions/runs/46601988211) 成功。

@@ -1,0 +1,22 @@
+{
+  "schema_version": "vibe-delivery-tasks@1.0.0",
+  "change_id": "CHG-2026-004",
+  "tasks": [
+    {
+      "id": "TASK-01",
+      "req": "REQ-001",
+      "title": "按字数估算阅读时长",
+      "files": ["src/reading_time.py"],
+      "test": "test_400_words_is_two_minutes",
+      "depends_on": []
+    },
+    {
+      "id": "TASK-02",
+      "req": "REQ-002",
+      "title": "代码块计入阅读成本",
+      "files": ["src/reading_time.py"],
+      "test": "test_code_blocks_add_time",
+      "depends_on": ["TASK-01"]
+    }
+  ]
+}

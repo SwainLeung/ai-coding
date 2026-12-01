@@ -1,0 +1,39 @@
+{
+  "schema_version": "vibe-delivery-tdd-evidence@1.0.0",
+  "change_id": "CHG-2026-004",
+  "policy": "RED 先于 GREEN；测试哈希两阶段一致；同一轮次不得同时写测试与实现",
+  "entries": [
+    {
+      "task": "TASK-01",
+      "test": "test_400_words_is_two_minutes",
+      "red": {
+        "at": "2026-12-01T10:00:00Z",
+        "exit_code": 1,
+        "test_sha256": "f1596a471354c5ec2a8435e93cd3ec59bffe2cf1d8841323375ae6017ec7f9e0",
+        "output_sha256": "c8ca69a1bccc193ffaedad3aef0b38c7dff402e9d01eff51c17fd462d0242a0c"
+      },
+      "green": {
+        "at": "2026-12-01T10:12:00Z",
+        "exit_code": 0,
+        "test_sha256": "f1596a471354c5ec2a8435e93cd3ec59bffe2cf1d8841323375ae6017ec7f9e0",
+        "output_sha256": "0bfb79ccaca99e4e82bf68f94d718eba6e384416faa400e7d432a8f279ade6b2"
+      }
+    },
+    {
+      "task": "TASK-02",
+      "test": "test_code_blocks_add_time",
+      "red": {
+        "at": "2026-12-01T10:16:00Z",
+        "exit_code": 1,
+        "test_sha256": "f1596a471354c5ec2a8435e93cd3ec59bffe2cf1d8841323375ae6017ec7f9e0",
+        "output_sha256": "156613aaa956c2dda7c4e1dcf9bc236bdb15422d6c9ed83a357c73b205cf81b1"
+      },
+      "green": {
+        "at": "2026-12-01T10:24:00Z",
+        "exit_code": 0,
+        "test_sha256": "f1596a471354c5ec2a8435e93cd3ec59bffe2cf1d8841323375ae6017ec7f9e0",
+        "output_sha256": "d3609fc5e1d149e41ac9ad97575282797d69cc30cbbc0b7b4b9c3903ed734699"
+      }
+    }
+  ]
+}

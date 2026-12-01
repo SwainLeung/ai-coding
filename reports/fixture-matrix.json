@@ -1,0 +1,69 @@
+{
+  "schema_version": "vibe-delivery-fixture-matrix@1.0.0",
+  "generated_at": "2026-12-01T07:59:10Z",
+  "status": "pass",
+  "rows": [
+    {
+      "change_id": "CHG-2026-001",
+      "declared_tier": "T2",
+      "computed_tier": "T2",
+      "status": "pass",
+      "executed_gates": 14,
+      "cost_seconds": 209,
+      "skipped": []
+    },
+    {
+      "change_id": "CHG-2026-002",
+      "declared_tier": "T0",
+      "computed_tier": "T0",
+      "status": "pass",
+      "executed_gates": 5,
+      "cost_seconds": 10,
+      "skipped": [
+        "G-BDD-01",
+        "G-DDD-01",
+        "G-MUT-01",
+        "G-ORACLE-01",
+        "G-REVIEW-01",
+        "G-SPEC-L2",
+        "G-SPEC-L3",
+        "G-TDD-01",
+        "G-TRACE-01"
+      ]
+    },
+    {
+      "change_id": "CHG-2026-003",
+      "declared_tier": "T0",
+      "computed_tier": "T2",
+      "status": "fail",
+      "executed_gates": 5,
+      "cost_seconds": 10,
+      "skipped": [
+        "G-BDD-01",
+        "G-DDD-01",
+        "G-MUT-01",
+        "G-ORACLE-01",
+        "G-REVIEW-01",
+        "G-SPEC-L2",
+        "G-SPEC-L3",
+        "G-TDD-01",
+        "G-TRACE-01"
+      ]
+    },
+    {
+      "change_id": "CHG-2026-004",
+      "declared_tier": "T1",
+      "computed_tier": "T1",
+      "status": "pass",
+      "executed_gates": 10,
+      "cost_seconds": 70,
+      "skipped": [
+        "G-MUT-01",
+        "G-ORACLE-01",
+        "G-REVIEW-01",
+        "G-SPEC-L3"
+      ]
+    }
+  ],
+  "failures": []
+}

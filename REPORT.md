@@ -15,7 +15,7 @@
 | 门禁结果 | **14 通过 / 0 警告 / 0 失败** → `STATUS.status=pass`、`stage=verify` |
 | 变异测试 | **6/6 杀死，分数 1.0**（阈值 0.90） |
 | 工作簿 | 13 Sheet，800+ 项结构检查，0 失败 0 警告 |
-| 测试 | 33 个 unittest 全绿 |
+| 测试 | 36 个 unittest 全绿 |
 | 治理 | 已登记私有 registry（44 项）；契约自检 15/15；治理校验器 valid=true |
 | CI | GitHub Actions run `46597361293` 成功；`audit` 退出码即构建结果，门禁不可跳过 |
 | 分支保护 | 受计划限制未开启（私有 + 免费，API 403）；脚本与证据已就绪（A-003） |
@@ -106,6 +106,6 @@ vibe-delivery/
 cd "D:\AI coding\vibe-delivery"
 python scripts\build_workbook.py
 python scripts\audit.py                 # 退出码 0（PASS）
-python -m unittest discover -s tests -v # 33 tests OK
+python -m unittest discover -s tests -v # 36 tests OK
 python scripts\governance_check.py      # 15/15 pass
 ```

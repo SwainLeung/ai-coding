@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from vibe_delivery.package import run_package  # noqa: E402
 
 T0_CHANGE = "examples/CHG-2026-002-docs"
+T1_CHANGE = "examples/CHG-2026-004-t1-readingtime"
 DOWNGRADE_CHANGE = "examples/CHG-2026-003-downgrade"
 
 
@@ -37,6 +38,29 @@ class T0PackageTests(unittest.TestCase):
         cost = sum(g["cost_seconds"] for g in self.result["gates"] if g["status"] != "skip")
         self.assertEqual(cost, 10)
         self.assertLessEqual(cost, 60)
+
+
+class T1PackageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.result = run_package(ROOT, T1_CHANGE)
+
+    def test_t1_package_passes(self):
+        self.assertEqual(self.result["status"], "pass")
+        self.assertEqual(self.result["declared_tier"], "T1")
+        self.assertEqual(self.result["computed_tier"], "T1")
+
+    def test_ten_gates_run_and_heavy_ones_skip(self):
+        executed = [g for g in self.result["gates"] if g["status"] != "skip"]
+        skipped = {g["gate_id"] for g in self.result["gates"] if g["status"] == "skip"}
+        self.assertEqual(len(executed), 10)
+        for gate_id in ("G-SPEC-L3", "G-ORACLE-01", "G-MUT-01", "G-REVIEW-01"):
+            self.assertIn(gate_id, skipped)
+
+    def test_cost_within_t1_budget(self):
+        cost = sum(g["cost_seconds"] for g in self.result["gates"] if g["status"] != "skip")
+        self.assertEqual(cost, 70)
+        self.assertLessEqual(cost, 300)
 
 
 class DowngradePackageTests(unittest.TestCase):

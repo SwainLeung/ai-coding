@@ -1,0 +1,19 @@
+{
+  "schema_version": "vibe-delivery-ddd@1.0.0",
+  "bounded_context": "content.reading",
+  "contexts": [
+    {"name": "content.reading", "responsibility": "阅读时长估算"},
+    {"name": "content.article", "responsibility": "提供字数与代码块数量，只读"}
+  ],
+  "language": {
+    "阅读时长": "以整数分钟表示的估算值，最少 1 分钟",
+    "字数": "正文字符数，不含代码块",
+    "代码块": "文章中独立的代码片段数量"
+  },
+  "invariants": [
+    "阅读时长必须 >= 1",
+    "估算函数为纯函数，不读时钟、不读数据库",
+    "负数输入必须抛错，不得静默返回 1"
+  ],
+  "anti_corruption": "content.article 只暴露 words 与 code_blocks 两个整数字段"
+}

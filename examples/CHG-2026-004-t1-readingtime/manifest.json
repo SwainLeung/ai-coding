@@ -1,0 +1,13 @@
+{
+  "schema_version": "vibe-delivery-change@1.0.0",
+  "id": "CHG-2026-004",
+  "title": "文章阅读时长估算（T1 范围内变更）",
+  "owner": "impl-owner",
+  "declared_tier": "T1",
+  "tier_reason": "单一限界上下文、无资金/权限/真值写入",
+  "signals": [],
+  "diff_lines": 96,
+  "files": ["src/reading_time.py", "tests/test_reading_time.py", "features/steps.py"],
+  "approvals": [],
+  "created_at": "2026-12-01T11:00:00Z"
+}
