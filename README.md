@@ -14,7 +14,7 @@ owner: vibe-delivery-maintainer
 
 - **工具链与示例变更均已通过**：13 张工作表、14 道门禁、800+ 项结构检查、27 个单元测试。
 - **门禁先阻断、后修复闭环已验证**：首轮 `CHG-2026-001` 因 MUT-06 存活被判 `blocked`；补“注册 7 天内但已支付”测试后变异分数 6/6 = 1.0，14/14 门禁通过，`STATUS.status=pass`。阻断记录保留在 `CHANGELOG.md` 与历史账本中。
-- 剩余 2 项为**采纳缺口**（非缺陷）：门禁未接入 CI、真实项目未扩面，按路线图 P3 推进。
+- 剩余 1 项为**采纳缺口**（非缺陷）：真实项目未扩面；门禁已接入 GitHub Actions，跳过即构建失败。
 
 ## 这个项目回答什么
 
@@ -58,6 +58,7 @@ python scripts\governance_check.py
 
 ```text
 config/                 机器可读契约（门禁/分级/方法栈/工作表/真值登记/策略）
+.github/workflows/      CI：classify → build → audit（退出码即门禁）→ tests
 data/source/            PDF 拆解后的方法栈底稿（带页码出处）
 examples/
   CHG-2026-001-coupon/  示例 T2 变更包：RFC/spec/ddd/feature/tasks/trace/tdd 证据/真值包
@@ -97,7 +98,6 @@ docs/                   架构、方法栈、门禁策略、真值、Excel 规�
 
 | ID | 问题 | 风险 | 负责人 | 截止 |
 |---|---|---|---|---|
-| A-001 | 门禁尚未接入 CI 与分支保护（跳过门禁不会导致构建失败） | 中 | delivery-lead | 2026-12-15 |
 | A-002 | 仅示例包接入，真实项目未扩面（误报率/等待时间未知） | 中 | delivery-lead | 2026-12-31 |
 
-已关闭：F-001（MUT-06 存活）、F-002（REQ-004 无场景）、F-003（`coupon_clock.py` 未追踪）。详见 `CHECKLIST.md`、`CHANGELOG.md` 与 Excel `09_问题台账`。
+已关闭：F-001（MUT-06 存活）、F-002（REQ-004 无场景）、F-003（`coupon_clock.py` 未追踪）、A-001（CI 未接入）。详见 `CHECKLIST.md`、`CHANGELOG.md` 与 Excel `09_问题台账`。

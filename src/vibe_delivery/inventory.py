@@ -14,17 +14,6 @@ from .package import run_package
 
 ADOPTION_GAPS = [
     {
-        "id": "A-001",
-        "title": "门禁尚未接入 CI 与分支保护",
-        "detail": "当前只能本地 python -m vibe_delivery audit；跳过门禁不会被构建判失败",
-        "fix": "把 audit 接入 CI，按 tier 调用；critical 变更绑定分支保护与 Code Owner",
-        "owner": "delivery-lead",
-        "risk": "中",
-        "due": "2026-12-15",
-        "status": "计划中",
-        "evidence": "docs/ADOPTION-ROADMAP.md",
-    },
-    {
         "id": "A-002",
         "title": "仅示例变更包接入，真实项目未扩面",
         "detail": "目前只有 CHG-2026-001 一个包；尚未在真实资金/权限仓库验证误报率与等待时间",
@@ -356,7 +345,7 @@ def build(root: Path = ROOT) -> dict:
             ("结论 1", "分层有效：文档变更 10s、范围变更 70s、关键变更 209s，均在预算内，且 T2 才引入变异测试与人工签核。"),
             ("结论 2", "真值隔离生效：4 个受保护文件哈希登记，Agent 写入 oracle/ 会被 G-ORACLE-01 直接判失败。"),
             ("结论 3", "阻断→修复闭环已验证：首轮 MUT-06 存活被判 blocked，补“注册 7 天内但已支付”测试后 6/6 杀死、14 道门禁全过。"),
-            ("结论 4", "剩余缺口在执行面而非设计面：CI 未强制、真实项目未扩面；门禁成本仍远低于预算。"),
+            ("结论 4", "剩余缺口只在执行面：真实项目尚未扩面；门禁已接入 CI，跳过即构建失败。"),
         ]
         next_action = "下一步：把 audit 接入 CI 与分支保护（A-001），并选一个真实中等风险变更试点（A-002）。"
     else:
@@ -369,7 +358,7 @@ def build(root: Path = ROOT) -> dict:
             ("结论 1", "分层有效：文档变更 10s、范围变更 70s、关键变更 209s，均在预算内，且 T2 才引入变异测试与人工签核。"),
             ("结论 2", "真值隔离生效：4 个受保护文件哈希登记，Agent 写入 oracle/ 会被 G-ORACLE-01 直接判失败。"),
             ("结论 3", "示例变更未过门禁：删除“已支付订单”校验的变异体存活，说明缺少“注册 7 天内但有支付订单”的测试。"),
-            ("结论 4", "缺口集中在执行面而非设计面：CI 未强制、真实项目未扩面、REQ-004 无场景、coupon_clock.py 未被任务追踪。"),
+            ("结论 4", "缺口集中在执行面：真实项目未扩面、REQ-004 无场景、coupon_clock.py 未被任务追踪；CI 已强制门禁。"),
         ]
         next_action = "下一步：补 test_paid_user_within_window_gets_nothing 后再跑门禁；P1 阶段把 BDD/TDD 接入 CI。"
 

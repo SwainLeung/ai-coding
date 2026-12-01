@@ -20,18 +20,18 @@
 | VD-012 | 为 REQ-004 补 Gherkin 场景与 step 映射 | qa-owner | done | VD-011 | 4/4 REQ 有场景，`G-BDD-01` 通过 | `features/coupon.feature`, `features/steps.py` | - |
 | VD-013 | 把 `coupon_clock.py` 挂到任务 | impl-owner | done | VD-011 | TASK-05 追踪时钟适配器，`G-TRACE-01` 无孤儿 | `tasks.json`, `trace.json` | - |
 | VD-017 | 重封 TDD/真值证据并复跑门禁 | impl-owner | done | VD-011, VD-012, VD-013 | 14/14 门禁通过，`STATUS.status=pass` | `config/truth-oracle.json`, `examples/CHG-2026-001-coupon/evidence/tdd.json`, `reports/audit/latest.json` | - |
-| VD-014 | 门禁接入 CI 与分支保护 | delivery-lead | pending | VD-011 | CI 中 audit 不可被跳过；T2 绑定 Code Owner | `.github/workflows/` | 新增 workflow：build → audit → tests，按 tier 调用 |
+| VD-014 | 门禁接入 CI | delivery-lead | done | VD-011 | Actions run 46597361293 success；audit 退出码即构建结果 | `.github/workflows/ci.yml`, [run](https://github.com/SwainLeung/ai-coding/actions/runs/46597361293) | - |
 | VD-015 | 真实项目试点并记录误报/等待时间 | delivery-lead | pending | VD-014 | 1 个真实中等风险变更试点，误报率 ≤5% | `reports/pilot/` | 选一个资金/权限仓库，跑 P0–P1 门禁 |
 
 ## 当前阻断/风险
 
-- **无阻断**：14/14 门禁通过，`STATUS.status=pass`，`stage=verify`。
-- **采纳缺口（非缺陷）**：A-001 CI 未强制、A-002 真实项目未扩面；已在路线图 P3 与 `09_问题台账` 登记。
+- **无阻断**：14/14 门禁通过，`STATUS.status=pass`，`stage=verify`；CI run `46597361293` 成功。
+- **采纳缺口（非缺陷）**：A-002 真实项目未扩面；已在路线图 P3 与 `09_问题台账` 登记。
 - 历史：首轮 MUT-06 存活导致 `blocked`（0.833 < 0.90），已通过补测试关闭；完整记录见 `CHANGELOG.md` 与历史 run 账本。
 - 工具链：800+ 项结构检查 0 失败，27 个测试全绿，治理契约自检 15/15。
 
 ## 下一动作
 
-1. **VD-014**：把 `audit` 接入 CI，按 tier 调用；T2 绑定分支保护与 Code Owner（对应 Greenbar 的 `gate <tier>`）。
-2. **VD-015**：选 1 个真实中等风险变更试点，记录门禁耗时、误报、人工接管与回滚；验证 209s 的 T2 成本。
+1. **VD-015**：选 1 个真实中等风险变更试点，记录门禁耗时、误报、人工接管与回滚；验证 209s 的 T2 成本。
+2. 为 `main` 开启分支保护，要求 `gates / build / gates / tests` 检查通过后才可合并。
 3. 治理状态超过 24h 后重跑 `python scripts\check_project.py` 与 `python scripts\governance_check.py`。

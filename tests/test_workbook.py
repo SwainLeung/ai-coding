@@ -69,7 +69,7 @@ class WorkbookTests(unittest.TestCase):
         self.assertEqual(doc["status"], "pass")
         self.assertEqual(doc["stage"], "verify")
         self.assertIsNone(doc["failure"])
-        self.assertIn("A-001", doc["next_action"])
+        self.assertIn("A-002", doc["next_action"])
 
     def test_dictionary_covers_validation_names(self):
         rows = self.inv["sheets"]["12_字典与规则"]
