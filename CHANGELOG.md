@@ -4,7 +4,7 @@
 
 ## 2026-12-01 · v1.4.0 · 分级夹具与 CI 加固
 
-- CI 升级 `actions/checkout@v7`、`setup-python@v7`、`upload-artifact@v7`，消除 Node 20 弃用告警；新增 `main` 直推 warning（A-003 可见化）。
+- CI 升级 `actions/checkout@v7`、`setup-python@v7`、`upload-artifact@v7`，消除 Node 20 弃用告警；新增 `main` 直推 warning（A-003 可见化）。首次 v7 运行 [run 46601988211](https://github.com/SwainLeung/ai-coding/actions/runs/46601988211) 成功。
 - `package.load_context` 支持轻量变更包：spec/ddd/tasks/trace/tdd/features/tests 均可选，不再强制 `test_coupon.py`。
 - 新增 T0 夹具 `CHG-2026-002-docs`：只跑 5 道门禁、成本 10s，BDD/TDD/MUT 等 9 道 skip，用于验证“低风险跳过”。
 - 新增降级反例 `CHG-2026-003-downgrade`：声明 T0 但命中 money，`G-TIER-01` 判失败，验证不可降级。
