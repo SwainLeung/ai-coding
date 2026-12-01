@@ -39,6 +39,7 @@
 - 变更包：所有必需门禁中最差状态。T2 的 fail 意味着 `blocked`。
 - 审计：`overall = worst(toolkit, package)`；CLI 退出码 `0=PASS`、`1=WARN`、`2=FAIL`。
 - CI 直接使用该退出码（`.github/workflows/ci.yml`）：非 0 即构建失败，且禁止 `continue-on-error`。
+- `main` 的 Ruleset 由 `scripts/branch_protection.py` 管理（PR + 必需检查 + 禁强推/删除）。私有免费账户暂不支持，见 `reports/branch-protection.json` 与 A-003。
 - `skip` 只出现在“该分级未启用”的门禁，不计入通过率，也不隐藏。
 
 ## 成本与价值

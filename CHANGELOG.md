@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-01 · v1.3.0 · 分支保护评估（受计划限制）
+
+- 新增 `scripts/branch_protection.py`：检查/创建 `main` Ruleset（PR + `build / gates / tests` 必过 + 禁删除/禁强推），默认 dry-run。
+- 尝试启用时 GitHub 返回 403：`Upgrade to GitHub Pro or make this repository public to enable this feature.`；证据写入 `reports/branch-protection.json`，登记为 A-003。
+- 决策：保持私有、暂不升级；A-003 作为治理执行缺口跟踪，升级或转公开后运行 `--apply` 即可启用。
+- 盘点随之刷新：采纳缺口 1 → 2，工作表检查项 810。
+
 ## 2026-12-01 · v1.2.0 · 门禁接入 CI
 
 - 新增 `.github/workflows/ci.yml`：push/PR 触发 `classify → build_workbook → audit → unittest`，上传账本、工作簿与 STATUS 作为证据。

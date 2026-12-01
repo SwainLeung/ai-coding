@@ -14,7 +14,7 @@ owner: vibe-delivery-maintainer
 
 - **工具链与示例变更均已通过**：13 张工作表、14 道门禁、800+ 项结构检查、27 个单元测试。
 - **门禁先阻断、后修复闭环已验证**：首轮 `CHG-2026-001` 因 MUT-06 存活被判 `blocked`；补“注册 7 天内但已支付”测试后变异分数 6/6 = 1.0，14/14 门禁通过，`STATUS.status=pass`。阻断记录保留在 `CHANGELOG.md` 与历史账本中。
-- 剩余 1 项为**采纳缺口**（非缺陷）：真实项目未扩面；门禁已接入 GitHub Actions，跳过即构建失败。
+- 剩余 2 项为**治理执行缺口**（非门禁缺陷）：真实项目未扩面（A-002）；私有免费仓库无法启用分支保护，`main` 仍可直接 push（A-003）。
 
 ## 这个项目回答什么
 
@@ -99,5 +99,8 @@ docs/                   架构、方法栈、门禁策略、真值、Excel 规�
 | ID | 问题 | 风险 | 负责人 | 截止 |
 |---|---|---|---|---|
 | A-002 | 仅示例包接入，真实项目未扩面（误报率/等待时间未知） | 中 | delivery-lead | 2026-12-31 |
+| A-003 | `main` 分支保护受计划限制未开启（私有 + 免费账户，API 403） | 中 | delivery-lead | 2026-12-31 |
 
 已关闭：F-001（MUT-06 存活）、F-002（REQ-004 无场景）、F-003（`coupon_clock.py` 未追踪）、A-001（CI 未接入）。详见 `CHECKLIST.md`、`CHANGELOG.md` 与 Excel `09_问题台账`。
+
+分支保护已备好一键脚本：`python scripts\branch_protection.py`（检查）、`--apply`（创建）。当前证据见 `reports/branch-protection.json`（status=blocked，原因：Upgrade to GitHub Pro or make public）。

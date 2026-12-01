@@ -18,6 +18,7 @@
 | 测试 | 27 个 unittest 全绿 |
 | 治理 | 已登记私有 registry（44 项）；契约自检 15/15；治理校验器 valid=true |
 | CI | GitHub Actions run `46597361293` 成功；`audit` 退出码即构建结果，门禁不可跳过 |
+| 分支保护 | 受计划限制未开启（私有 + 免费，API 403）；脚本与证据已就绪（A-003） |
 
 ## 二、门禁真的会阻断：一次完整闭环
 
@@ -71,22 +72,24 @@ vibe-delivery/
 | 治理校验 | `reports/governance-validator.json`（valid=true） |
 | 治理注册 | `reports/governance-registration.json` |
 | CI 运行 | [run 46597361293](https://github.com/SwainLeung/ai-coding/actions/runs/46597361293)（success） |
+| 分支保护尝试 | `reports/branch-protection.json`（status=blocked，403 计划限制） |
 | 启动上下文 | `reports/evidence/startup-context.json`（ready） |
 | 控制面路由 | `reports/manager-route.json`（ok，规则 `profile-correction-resource-safety`） |
 | 回滚 | `rollback/ROLLBACK-MANIFEST.json` + baseline zip |
 | 工作簿 | `artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx` |
 
-## 六、剩余采纳缺口（非缺陷）
+## 六、剩余治理执行缺口（非门禁缺陷）
 
 | ID | 事项 | 风险 | 负责人 | 截止 |
 |---|---|---|---|---|
 | A-002 | 仅示例包接入，真实项目未扩面；误报率/等待时间未知 | 中 | delivery-lead | 2026-12-31 |
+| A-003 | `main` 分支保护受计划限制未开启（私有 + 免费，Ruleset API 403）；仍可直接 push | 中 | delivery-lead | 2026-12-31 |
 
-已在 `08_落地路线图` P3 与 `09_问题台账` 登记，不计为门禁失败。A-001（CI 未接入）已关闭。
+两项均在 `08_落地路线图` P3 与 `09_问题台账` 登记，不计为门禁失败。A-001（CI 未接入）已关闭。
 
 ## 七、下一步
 
-1. **分支保护**：要求 `gates / build / gates / tests` 通过后才可合并 `main`，把 CI 从“会失败”升级为“不可绕过”。
+1. **A-003**：升级 GitHub Pro 或把仓库改为 public 后运行 `python scripts\branch_protection.py --apply`，再用一次 PR 验证检查名 `build / gates / tests` 必须通过。
 2. **VD-015**：选 1 个真实中等风险变更试点，记录门禁耗时、误报、人工接管与回滚，验证 209s 的 T2 成本是否可接受。
 3. 保持 24h 内重跑审计；状态过期即视为观测失败。
 
@@ -94,7 +97,7 @@ vibe-delivery/
 
 - 示例优惠券参数为演示值，不含真实资金规则；真实数据接入前需脱敏并在 CHANGELOG 标注。
 - 变异测试为单文件源码替换，不支持跨文件/结构性变异与等价变异体自动识别。
-- CI 已强制门禁，但分支保护尚未开启（合并前可通过管理员绕过）；真实项目未试点（A-002）。
+- CI 已强制门禁，但 `main` 分支保护受 GitHub 计划限制未开启（A-003）；当前直接 push 不受阻止。
 - 工作簿是投影，账本才是事实源；手工改 xlsx 会被审计判为漂移。
 
 ## 九、复现命令
