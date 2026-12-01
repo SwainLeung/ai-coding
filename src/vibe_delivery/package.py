@@ -90,10 +90,22 @@ def gate_costs_by_tier(gates_cfg: dict, tiers_cfg: dict) -> dict:
     }
 
 
+def _optional_json(path: Path, default):
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else default
+
+
+def _primary_test_file(package_dir: Path) -> Path | None:
+    tests_dir = package_dir / "tests"
+    if not tests_dir.is_dir():
+        return None
+    candidates = sorted(tests_dir.glob("test_*.py"))
+    return candidates[0] if candidates else None
+
+
 def load_context(root: Path = ROOT, change_dir: str = DEFAULT_CHANGE) -> dict:
     package_dir = root / change_dir
     manifest = load_json(package_dir / "manifest.json")
-    test_file = package_dir / "tests" / "test_coupon.py"
+    test_file = _primary_test_file(package_dir)
     steps_path = package_dir / "features" / "steps.py"
     decisions = [
         json.loads(p.read_text(encoding="utf-8"))
@@ -107,11 +119,11 @@ def load_context(root: Path = ROOT, change_dir: str = DEFAULT_CHANGE) -> dict:
         "change_dir": change_dir,
         "manifest": manifest,
         "manifest_sha256": sha256_file(package_dir / "manifest.json"),
-        "spec": load_json(package_dir / "spec.json"),
-        "ddd": load_json(package_dir / "ddd.json"),
-        "tasks": load_json(package_dir / "tasks.json"),
-        "trace": load_json(package_dir / "trace.json"),
-        "tdd": load_json(package_dir / "evidence" / "tdd.json"),
+        "spec": _optional_json(package_dir / "spec.json", {}),
+        "ddd": _optional_json(package_dir / "ddd.json", {}),
+        "tasks": _optional_json(package_dir / "tasks.json", {}),
+        "trace": _optional_json(package_dir / "trace.json", {}),
+        "tdd": _optional_json(package_dir / "evidence" / "tdd.json", {}),
         "decisions": decisions,
         "truth_cfg": load_json(root / "config" / "truth-oracle.json"),
         "mutation_cfg": load_json(root / "config" / "mutation.json"),
@@ -119,8 +131,8 @@ def load_context(root: Path = ROOT, change_dir: str = DEFAULT_CHANGE) -> dict:
         "gates_cfg": gates_cfg,
         "tiers_cfg": tiers_cfg,
         "scenarios": parse_scenarios(package_dir / "features"),
-        "test_names": parse_test_names(test_file),
-        "test_file_sha256": sha256_file(test_file),
+        "test_names": parse_test_names(test_file) if test_file else [],
+        "test_file_sha256": sha256_file(test_file) if test_file else "",
         "steps_source": steps_path.read_text(encoding="utf-8") if steps_path.is_file() else "",
         "gate_costs_by_tier": gate_costs_by_tier(gates_cfg, tiers_cfg),
     }

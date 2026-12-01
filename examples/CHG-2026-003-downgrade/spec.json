@@ -1,0 +1,11 @@
+{
+  "schema_version": "vibe-delivery-spec@1.0.0",
+  "spec_version": "1.0.0",
+  "level": "L1",
+  "change_id": "CHG-2026-003",
+  "intent": "演示：声明 T0 但命中资金信号，应在 G-TIER-01 被拦下。",
+  "scope": ["src/coupon_rules.py"],
+  "non_goals": ["不进入真实流水线"],
+  "acceptance": ["门禁计算分级为 T2，声明 T0 判失败"],
+  "requirements": []
+}

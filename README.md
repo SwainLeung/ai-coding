@@ -12,7 +12,7 @@ owner: vibe-delivery-maintainer
 
 ## 一句话结论
 
-- **工具链与示例变更均已通过**：13 张工作表、14 道门禁、800+ 项结构检查、27 个单元测试。
+- **工具链与示例变更均已通过**：13 张工作表、14 道门禁、800+ 项结构检查、33 个单元测试。
 - **门禁先阻断、后修复闭环已验证**：首轮 `CHG-2026-001` 因 MUT-06 存活被判 `blocked`；补“注册 7 天内但已支付”测试后变异分数 6/6 = 1.0，14/14 门禁通过，`STATUS.status=pass`。阻断记录保留在 `CHANGELOG.md` 与历史账本中。
 - 剩余 2 项为**治理执行缺口**（非门禁缺陷）：真实项目未扩面（A-002）；私有免费仓库无法启用分支保护，`main` 仍可直接 push（A-003）。
 
@@ -42,7 +42,7 @@ python scripts\build_workbook.py
 # 3) 跑门禁 + 审计工作簿 + 写账本/STATUS/dashboard
 python scripts\audit.py                # 退出码：0 PASS / 1 WARN / 2 FAIL
 
-# 4) 提交前全检（build + audit + 27 tests）
+# 4) 提交前全检（build + audit + 33 tests）
 python scripts\check_project.py
 
 # 5) 变更分级（不改任何文件）
@@ -62,6 +62,8 @@ config/                 机器可读契约（门禁/分级/方法栈/工作表/�
 data/source/            PDF 拆解后的方法栈底稿（带页码出处）
 examples/
   CHG-2026-001-coupon/  示例 T2 变更包：RFC/spec/ddd/feature/tasks/trace/tdd 证据/真值包
+  CHG-2026-002-docs/    T0 夹具：5 道门禁、10s、BDD/TDD/MUT 跳过
+  CHG-2026-003-downgrade/ 反例：声明 T0 但命中 money，G-TIER-01 阻断
 src/vibe_delivery/
   gates.py              14 道门禁实现
   mutation.py           源码级变异测试运行器
@@ -72,12 +74,12 @@ src/vibe_delivery/
   status.py             STATUS.json / dashboard.json / dashboard.html 投影
   workbook.py           openpyxl 生成器（样式对齐 AI SEO 工作簿规范）
 scripts/                build / audit / check / classify / seal / register
-tests/                  27 个 unittest（分级、门禁、变异、工作簿、账本）
+tests/                  33 个 unittest（分级、门禁、变异、工作簿、账本）
 artifacts/              VIBE_DELIVERY_方法栈门禁盘点.xlsx
 reports/audit/<run-id>/ 不可变账本（JSON + Markdown + 每 Sheet 结果）
 decisions/              T2 变更签核、领域语言、真值固定三份决策记录
 rollback/               基线包与回滚清单
-docs/                   架构、方法栈、门禁策略、真值、Excel 规范、治理绑定、路线图
+docs/                   架构、方法栈、门禁策略、真值、Excel 规范、CI、试点方案、治理绑定、路线图
 ```
 
 ## 治理与控制面

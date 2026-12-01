@@ -2,6 +2,16 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-01 · v1.4.0 · 分级夹具与 CI 加固
+
+- CI 升级 `actions/checkout@v7`、`setup-python@v7`、`upload-artifact@v7`，消除 Node 20 弃用告警；新增 `main` 直推 warning（A-003 可见化）。
+- `package.load_context` 支持轻量变更包：spec/ddd/tasks/trace/tdd/features/tests 均可选，不再强制 `test_coupon.py`。
+- 新增 T0 夹具 `CHG-2026-002-docs`：只跑 5 道门禁、成本 10s，BDD/TDD/MUT 等 9 道 skip，用于验证“低风险跳过”。
+- 新增降级反例 `CHG-2026-003-downgrade`：声明 T0 但命中 money，`G-TIER-01` 判失败，验证不可降级。
+- 测试 27 → 33（新增 6 项：T0 通过/门禁数/预算、降级计算分级/门禁失败/包阻断）。
+- 新增 `docs/CI.md`（流水线、分级行为、保护限制）与 `docs/PILOT-PLAN.md`（A-002 试点方案与指标）。
+- 文档数字与状态同步：816 项结构检查、33 tests、A-001 已关闭、A-003 为计划限制。
+
 ## 2026-12-01 · v1.3.0 · 分支保护评估（受计划限制）
 
 - 新增 `scripts/branch_protection.py`：检查/创建 `main` Ruleset（PR + `build / gates / tests` 必过 + 禁删除/禁强推），默认 dry-run。

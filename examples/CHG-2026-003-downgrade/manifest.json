@@ -1,0 +1,13 @@
+{
+  "schema_version": "vibe-delivery-change@1.0.0",
+  "id": "CHG-2026-003",
+  "title": "反例：把资金规则变更谎报为 T0",
+  "owner": "impl-owner",
+  "declared_tier": "T0",
+  "tier_reason": "声称只是小改动",
+  "signals": ["money"],
+  "diff_lines": 40,
+  "files": ["src/coupon_rules.py", "src/coupon_clock.py", "tests/test_coupon.py"],
+  "approvals": [],
+  "created_at": "2026-12-01T10:05:00Z"
+}

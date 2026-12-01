@@ -1,0 +1,11 @@
+{
+  "schema_version": "vibe-delivery-spec@1.0.0",
+  "spec_version": "1.0.0",
+  "level": "L1",
+  "change_id": "CHG-2026-002",
+  "intent": "在门禁策略文档中补充“轻量档”示例，降低新人理解成本。",
+  "scope": ["docs/GATE-POLICY-NOTE.md"],
+  "non_goals": ["不修改任何门禁实现", "不改变分级预算"],
+  "acceptance": ["文档含 T0 示例与不适用门禁说明，链接到 GATE-POLICY.md"],
+  "requirements": []
+}

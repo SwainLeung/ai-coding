@@ -9,9 +9,9 @@
 | VD-002 | 实现 14 道门禁引擎 | impl-owner | done | VD-000 | 每道门禁可独立运行，findings 带 owner/证据 | `src/vibe_delivery/gates.py` | - |
 | VD-003 | 实现源码级变异测试运行器 | impl-owner | done | VD-002 | 6 个变异体逐个跑测试，区分 killed/survived/error | `src/vibe_delivery/mutation.py`, `config/mutation.json` | - |
 | VD-004 | 装配示例 T2 变更包（含真值包与 TDD 证据） | impl-owner | done | VD-002 | spec/ddd/feature/tasks/trace/tdd/oracle 齐全，哈希封存 | `examples/CHG-2026-001-coupon/`, `config/truth-oracle.json` | - |
-| VD-005 | 13 Sheet Excel 盘点 + 一 Sheet 一 auditor | delivery-lead | done | VD-002, VD-004 | builder 可重建 13 Sheet；840 项结构检查 0 失败 | `artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx`, `src/vibe_delivery/auditors/` | - |
+| VD-005 | 13 Sheet Excel 盘点 + 一 Sheet 一 auditor | delivery-lead | done | VD-002, VD-004 | builder 可重建 13 Sheet；816 项结构检查 0 失败 | `artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx`, `src/vibe_delivery/auditors/` | - |
 | VD-006 | 账本/STATUS/dashboard/reconciliation 联动 | delivery-lead | done | VD-005 | ledger.json/md、STATUS、dashboard.html、reconciliation 同步生成 | `reports/audit/latest.json`, `STATUS.json`, `dashboard.html` | - |
-| VD-007 | 确定性测试 27 项 | impl-owner | done | VD-006 | `python -m unittest discover -s tests` 全绿 | `tests/` | - |
+| VD-007 | 确定性测试 33 项 | impl-owner | done | VD-006 | `python -m unittest discover -s tests` 全绿 | `tests/` | - |
 | VD-008 | 登记治理私有 registry | delivery-lead | done | VD-006 | `vibe-delivery` 出现在 project-roots.local.json（44 项） | `reports/governance-registration.json` | - |
 | VD-009 | 治理启动上下文 + Manager 路由证据 | delivery-lead | done | VD-008 | preflight ready；adapter prepare 记录 task/decisions | `reports/evidence/startup-context.json`, `reports/manager-route.json` | - |
 | VD-010 | 回滚基线包 + manifest | delivery-lead | done | VD-007 | 基线 zip 与 manifest 哈希可验证 | `rollback/ROLLBACK-MANIFEST.json` | - |
@@ -23,13 +23,14 @@
 | VD-014 | 门禁接入 CI | delivery-lead | done | VD-011 | Actions run 46597361293 success；audit 退出码即构建结果 | `.github/workflows/ci.yml`, [run](https://github.com/SwainLeung/ai-coding/actions/runs/46597361293) | - |
 | VD-015 | 真实项目试点并记录误报/等待时间 | delivery-lead | pending | VD-014 | 1 个真实中等风险变更试点，误报率 ≤5% | `reports/pilot/` | 选一个资金/权限仓库，跑 P0–P1 门禁 |
 | VD-019 | 评估并尝试启用 main 分支保护 | delivery-lead | done | VD-014 | 脚本与证据就绪；私有免费账户 API 403，登记为 A-003 | `scripts/branch_protection.py`, `reports/branch-protection.json` | 升级 Pro 或转 public 后运行 `--apply` 并用 PR 验证 |
+| VD-020 | 分级夹具与 CI 加固 | impl-owner | done | VD-019 | T0 夹具 5 门禁/10s 通过；降级反例被 `G-TIER-01` 阻断；Actions 升 v7；33 项测试 | `examples/CHG-2026-002-docs/`, `examples/CHG-2026-003-downgrade/`, `tests/test_fixtures.py`, `.github/workflows/ci.yml` | - |
 
 ## 当前阻断/风险
 
 - **无阻断**：14/14 门禁通过，`STATUS.status=pass`，`stage=verify`；CI run `46597361293` 成功。
 - **治理执行缺口**：A-002 真实项目未扩面；A-003 `main` 分支保护受计划限制未开启（私有 + 免费，API 403），当前仍可直接 push。
 - 历史：首轮 MUT-06 存活导致 `blocked`（0.833 < 0.90），已通过补测试关闭；完整记录见 `CHANGELOG.md` 与历史 run 账本。
-- 工具链：800+ 项结构检查 0 失败，27 个测试全绿，治理契约自检 15/15。
+- 工具链：800+ 项结构检查 0 失败，33 个测试全绿，治理契约自检 15/15。
 
 ## 下一动作
 
