@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v2.5.1 · 第二试点候选评估（SSOT）
+
+- 只读评估 `D:\SSOT`：23 文件、Python 3.11、9 tests 0.113s 全绿、guard/report clean、已有 GitHub Actions。
+- 最近提交 `aaabd6b` 计算为 **T1**（10 道门禁）；结构化产物 0/9；无 STATUS.json。
+- 脚手架 dry-run 生成 `PILOT-SSOT-001` 计划（7 文件，未写入）；建议首个变更：wildcard 不得逃逸 root。
+- 评估报告与 readiness 证据入库；等待写入授权。
+
 ## 2026-12-02 · v2.5.0 · 第二项目上架脚手架
 
 - 新增 `scripts/onboard_project.py`：为任意项目生成 `governance/changes/<id>/` 骨架（7 个文件），默认 dry-run，仅 `--write` 落盘；拒绝覆盖已有包、不碰业务代码。

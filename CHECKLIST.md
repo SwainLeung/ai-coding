@@ -39,6 +39,7 @@
 | VD-033 | GAP-002 例外与回滚演练 | delivery-lead | done | VD-032 | 决策接受 6 项 retrofit；演练：旧实现 1 fail+1 error，恢复后 8 pass | `decisions/DECISION-2026-12-02-RETROFIT-EXCEPTION.json`, `ROLLBACK-DRILL.md` | 2027-01-31 复核 |
 | VD-034 | 关闭试点 A-002 | delivery-lead | done | VD-033 | 指标齐全、误报 0、回滚 1s、Ruleset 生效 | `reports/pilot/ai-novel/PILOT-REPORT.md` | 按需扩面 |
 | VD-035 | 第二项目上架脚手架 | delivery-lead | done | VD-034 | dry-run/写入/拒绝覆盖/不碰业务文件；4 项测试；文档 ONBOARDING.md | `scripts/onboard_project.py`, `docs/ONBOARDING.md`, `tests/test_onboard.py` | 选目标项目 |
+| VD-036 | 第二试点候选评估（SSOT） | delivery-lead | done | VD-035 | T1；9 tests 0.113s；guard/report clean；0/9 产物；dry-run 未写入 | `reports/pilot/ssot/ASSESSMENT.md`, `readiness.json` | 授权后写 PILOT-SSOT-001 |
 
 ## 当前阻断/风险
 
