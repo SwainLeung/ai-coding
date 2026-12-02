@@ -1,0 +1,42 @@
+{
+  "schema_version": "vibe-delivery-estimates@1.0.0",
+  "note": "样本极小（T1/T2 各 1 个真实试点），只用于数量级估算；区间而非点值。",
+  "baselines": [
+    {
+      "id": "SSOT-T1",
+      "project": "SSOT",
+      "tier": "T1",
+      "human_hours": 1.0,
+      "test_seconds": 0.125,
+      "files": 2,
+      "diff_lines": 24,
+      "scenarios": 1,
+      "tests": 10,
+      "sample_size": 1,
+      "source": "reports/pilot/ssot/transplant.json"
+    },
+    {
+      "id": "AINOVEL-T2",
+      "project": "AI novel",
+      "tier": "T2",
+      "human_hours": 3.5,
+      "test_seconds": 0.25,
+      "files": 17,
+      "diff_lines": 714,
+      "scenarios": 5,
+      "tests": 8,
+      "sample_size": 1,
+      "source": "reports/pilot/ai-novel/transplant.json"
+    }
+  ],
+  "model": {
+    "base_hours": {"T0": 0.2, "T1": 0.5, "T2": 1.0},
+    "per_file_hours": 0.05,
+    "per_100_diff_lines_hours": 0.1,
+    "per_scenario_hours": 0.15,
+    "per_test_hours": 0.01,
+    "test_seconds_per_test": 0.02,
+    "range_pct": 0.35,
+    "min_hours": 0.2
+  }
+}

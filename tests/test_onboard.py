@@ -29,6 +29,8 @@ class OnboardTests(unittest.TestCase):
         self.assertFalse(result["written"])
         self.assertFalse((self.root / "governance").exists())
         self.assertEqual(len(result["files"]), 7)
+        self.assertEqual(result["estimate"]["tier"], "T2")
+        self.assertGreater(result["estimate"]["human_hours"]["expected"], 0)
 
     def test_write_creates_governance_package(self):
         scaffold(self.root, "PILOT-TEST-001", "T2", write=True)
