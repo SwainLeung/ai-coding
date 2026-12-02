@@ -1,0 +1,9 @@
+{
+  "change_id": "PILOT-AINOVEL-001",
+  "policy": "RED 先于 GREEN；测试哈希两阶段一致；同一轮次不得同时写测试与实现",
+  "timeline": [
+    {"task": "TASK-01", "test": "test_next_version_after_three", "red": "07:10:00", "green": "07:22:00"},
+    {"task": "TASK-02", "test": "test_restore_baseline_is_rejected", "red": "07:28:00", "green": "07:40:00"},
+    {"task": "TASK-03", "test": "test_compare_added_removed_changed", "red": "07:46:00", "green": "08:02:00"}
+  ]
+}

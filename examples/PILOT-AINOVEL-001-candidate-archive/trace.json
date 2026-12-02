@@ -1,0 +1,27 @@
+{
+  "schema_version": "vibe-delivery-trace@1.0.0",
+  "change_id": "PILOT-AINOVEL-001",
+  "links": [
+    {
+      "req": "REQ-001",
+      "decision": "DEC-2026-12-02-PILOT-001",
+      "task": "TASK-01",
+      "files": ["src/archive_rules.py"],
+      "tests": ["test_next_version_after_three", "test_next_version_on_empty_chapter", "test_invalid_chapter_raises"]
+    },
+    {
+      "req": "REQ-002",
+      "decision": "DEC-2026-12-02-PILOT-001",
+      "task": "TASK-02",
+      "files": ["src/archive_rules.py"],
+      "tests": ["test_restore_baseline_is_rejected", "test_restore_manual_version_succeeds"]
+    },
+    {
+      "req": "REQ-003",
+      "decision": "DEC-2026-12-02-PILOT-001",
+      "task": "TASK-03",
+      "files": ["src/archive_rules.py"],
+      "tests": ["test_compare_added_removed_changed", "test_compare_identical_returns_empty"]
+    }
+  ]
+}

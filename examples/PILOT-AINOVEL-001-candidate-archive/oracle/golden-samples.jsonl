@@ -1,0 +1,5 @@
+{"id":"GS-001","call":"next_version_number","args":[[],7],"expected":1}
+{"id":"GS-002","call":"next_version_number","args":[[{"chapter":7,"version":1},{"chapter":7,"version":3}],7],"expected":4}
+{"id":"GS-003","call":"select_restore_target","args":[[{"chapter":7,"version":1,"kind":"manual","sha256":"aa"}],7,1],"expected":"ok"}
+{"id":"GS-004","call":"select_restore_target","args":[[{"chapter":7,"version":1,"kind":"baseline","sha256":"aa"}],7,1],"expected":"PermissionError"}
+{"id":"GS-005","call":"compare_versions","args":[[{"chapter":1,"version":1,"sha256":"a"},{"chapter":2,"version":1,"sha256":"b"}],[{"chapter":2,"version":1,"sha256":"c"},{"chapter":3,"version":1,"sha256":"d"}]],"expected":{"added":[3],"removed":[1],"changed":[2]}}

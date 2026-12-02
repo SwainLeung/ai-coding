@@ -1,0 +1,89 @@
+{
+  "schema_version": "vibe-delivery-gate-run@1.0.0",
+  "generated_at": "2026-12-02T08:02:35Z",
+  "change": "examples/PILOT-AINOVEL-001-candidate-archive",
+  "change_id": "PILOT-AINOVEL-001",
+  "tier": "T2",
+  "status": "pass",
+  "audit_seconds": 0.06,
+  "executed_gates": 14,
+  "gate_cost_seconds": 209,
+  "gates": [
+    {
+      "id": "G-META-01",
+      "status": "pass",
+      "cost": 1
+    },
+    {
+      "id": "G-TIER-01",
+      "status": "pass",
+      "cost": 2
+    },
+    {
+      "id": "G-SPEC-L1",
+      "status": "pass",
+      "cost": 2
+    },
+    {
+      "id": "G-SPEC-L2",
+      "status": "pass",
+      "cost": 5
+    },
+    {
+      "id": "G-SPEC-L3",
+      "status": "pass",
+      "cost": 4
+    },
+    {
+      "id": "G-DDD-01",
+      "status": "pass",
+      "cost": 8
+    },
+    {
+      "id": "G-BDD-01",
+      "status": "pass",
+      "cost": 12
+    },
+    {
+      "id": "G-TDD-01",
+      "status": "pass",
+      "cost": 15
+    },
+    {
+      "id": "G-TRACE-01",
+      "status": "pass",
+      "cost": 20
+    },
+    {
+      "id": "G-ORACLE-01",
+      "status": "pass",
+      "cost": 5
+    },
+    {
+      "id": "G-MUT-01",
+      "status": "pass",
+      "cost": 120
+    },
+    {
+      "id": "G-COST-01",
+      "status": "pass",
+      "cost": 3
+    },
+    {
+      "id": "G-COST-02",
+      "status": "pass",
+      "cost": 2
+    },
+    {
+      "id": "G-REVIEW-01",
+      "status": "pass",
+      "cost": 10
+    }
+  ],
+  "mutation": {
+    "score": 1.0,
+    "killed": 6,
+    "total": 6
+  },
+  "findings": []
+}

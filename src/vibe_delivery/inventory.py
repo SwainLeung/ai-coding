@@ -16,8 +16,8 @@ ADOPTION_GAPS = [
     {
         "id": "A-002",
         "title": "真实项目试点：AI novel 已启动",
-        "detail": "D:\\AI novel 只读评估：最近提交 211 文件/+9602 行为 T2，9 类结构化产物 0/9，STATUS 过期 2059.7h，120 Python/244 JS 测试，无 CI",
-        "fix": "选一个真实小变更（如 candidate_version_archive 迭代）按 T2 走完 spec/DDD/BDD/TDD，记录耗时/误报/人工接管",
+        "detail": "目标仓库只读评估 T2/0-9 产物；影子 T2 包 PILOT-AINOVEL-001 已 14/14 通过、变异 6/6、门禁 0.06s，但尚未移植进 AI novel",
+        "fix": "把影子包的 spec/场景/证据移植进 AI novel 真实变更，用真实实现替换影子 src，记录耗时/误报/人工接管",
         "owner": "delivery-lead",
         "risk": "中",
         "due": "2026-12-31",
@@ -339,7 +339,7 @@ def build(root: Path = ROOT) -> dict:
     if passed:
         verdict = (
             f"系统可用且通过：{len(gates_cfg['gates'])} 道门禁全部通过；示例变更 {pkg['change_id']} 通过"
-            f"（变异分数 {pkg['mutation']['killed']}/{pkg['mutation']['total']}）；另有 {len(ADOPTION_GAPS)} 项采纳缺口待推进。"
+            f"（变异分数 {pkg['mutation']['killed']}/{pkg['mutation']['total']}）；另有 {len(ADOPTION_GAPS)} 项试点缺口待推进。"
         )
         conclusions = [
             ("结论 1", "分层有效：文档变更 10s、范围变更 70s、关键变更 209s，均在预算内，且 T2 才引入变异测试与人工签核。"),
@@ -347,7 +347,7 @@ def build(root: Path = ROOT) -> dict:
             ("结论 3", "阻断→修复闭环已验证：首轮 MUT-06 存活被判 blocked，补“注册 7 天内但已支付”测试后 6/6 杀死、14 道门禁全过。"),
             ("结论 4", "剩余缺口在试点执行：AI novel 尚未完成首个真实变更；main 已启用 Ruleset（PR + 必需检查 + 禁强推/删除）。"),
         ]
-        next_action = "下一步：把 audit 接入 CI 与分支保护（A-001），并选一个真实中等风险变更试点（A-002）。"
+        next_action = "下一步：把影子 T2 包移植进 AI novel 真实变更（A-002），持续走 PR + Ruleset 流程。"
     else:
         verdict = (
             f"系统可用：{len(gates_cfg['gates'])} 道门禁已注册并可执行；示例变更 {pkg['change_id']}"

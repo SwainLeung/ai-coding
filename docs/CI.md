@@ -13,7 +13,7 @@
 | Classify | `python scripts/classify.py` | 分级不可计算 |
 | Build | `python scripts/build_workbook.py` | 工作簿无法重建 |
 | Gates | `python scripts/audit.py` | **退出码非 0：门禁阻断** |
-| Tests | `python -m unittest discover -s tests -v` | 36 个测试失败 |
+| Tests | `python -m unittest discover -s tests -v` | 38 个测试失败 |
 | Tier matrix | `python scripts/audit_fixtures.py` | 分级矩阵不符（门禁数/成本/跳过项） |
 | Upload evidence | `actions/upload-artifact@v7`（即使失败也上传） | 证据缺失 |
 
@@ -29,14 +29,17 @@ CI 每次只审计当前接入的变更包（`CHG-2026-001`，T2）。分级差�
 | T1 | 10 | 70s | SPEC-L3、ORACLE、MUT、REVIEW |
 | T2 | 14 | 209s | 无 |
 
-`skip` 不计入通过率，也不会被隐藏。三个正例 + 一个反例由 `audit_fixtures.py` 在 CI 中断言：
+`skip` 不计入通过率，也不会被隐藏。三个正例 + 一个反例 + 一个外部试点包由 `audit_fixtures.py` 在 CI 中断言：
 
 | 变更包 | 分级 | 状态 | 启用门禁 | 成本 |
 |---|---|---|---|---|
 | `CHG-2026-001-coupon` | T2 | pass | 14 | 209s |
+| `PILOT-AINOVEL-001-candidate-archive` | T2 | pass | 14 | 209s |
 | `CHG-2026-004-t1-readingtime` | T1 | pass | 10 | 70s |
 | `CHG-2026-002-docs` | T0 | pass | 5 | 10s |
 | `CHG-2026-003-downgrade` | 声明 T0 / 计算 T2 | **fail**（`G-TIER-01`） | 5 | 10s |
+
+试点包使用**包级** `oracle/truth-oracle.json` 与 `mutants.json`，证明门禁可审计外部变更包，而不必改全局配置。
 
 矩阵结果写入 `reports/fixture-matrix.json`；任一行数/成本/跳过项不符即 CI 失败。
 

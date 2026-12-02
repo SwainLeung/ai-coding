@@ -1,0 +1,67 @@
+{
+  "schema_version": "vibe-delivery-spec@1.0.0",
+  "spec_version": "1.0.0",
+  "level": "L3",
+  "change_id": "PILOT-AINOVEL-001",
+  "intent": "让候选稿版本归档在“编号、恢复、对比”三处有确定行为，避免恢复基线或误算版本号导致稿件丢失。",
+  "scope": [
+    "next_version_number：同一章节的版本号单调递增",
+    "select_restore_target：只允许恢复 manual 版本",
+    "compare_versions：按章节给出 added/removed/changed"
+  ],
+  "non_goals": [
+    "不改 Dashboard 交互",
+    "不改归档文件存储格式",
+    "不改 AI novel 目标仓库（本包为影子实现，待采纳后替换）"
+  ],
+  "acceptance": [
+    "同一章节已有 3 个版本时，下一个版本号为 4",
+    "恢复 baseline 版本被拒绝并给出 PermissionError",
+    "对比结果按章节排序，且 removed/added 不颠倒"
+  ],
+  "nfr": [
+    "纯函数，无文件 IO，可被 CLI 与 Dashboard 共同复用",
+    "输入校验失败抛 ValueError，不得静默返回默认值",
+    "章节号从 1 开始，版本号从 1 开始"
+  ],
+  "change_entry": "specs/candidate-archive@1.0.0 -> changes/PILOT-AINOVEL-001；语义变更必须先改本规范",
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "story": "作为作者，我希望同一章节的新版本号永远不会与历史冲突",
+      "acceptance": [
+        "空章节列表 -> 1",
+        "已有版本 [1,2,3] -> 4"
+      ],
+      "edge_cases": [
+        "chapter 为 0 或负数时抛 ValueError",
+        "其他章节的版本不影响本章节编号"
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "story": "作为作者，我只能恢复手工保存的版本，不能恢复基线快照",
+      "acceptance": [
+        "恢复 manual 版本成功返回该版本",
+        "恢复 baseline 版本抛 PermissionError"
+      ],
+      "edge_cases": [
+        "章节/版本不存在时抛 KeyError",
+        "chapter 非法时抛 ValueError"
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "story": "作为作者，我希望对比两版时清楚哪些章节新增、删除、修改",
+      "acceptance": [
+        "目标多出章节 -> 出现在 added",
+        "基线多出章节 -> 出现在 removed",
+        "同章节哈希不同 -> 出现在 changed"
+      ],
+      "edge_cases": [
+        "两版完全相同 -> 三个列表均为空",
+        "added/removed 必须排序且不得互换"
+      ]
+    }
+  ]
+}

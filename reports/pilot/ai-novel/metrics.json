@@ -1,0 +1,30 @@
+{
+  "schema_version": "vibe-delivery-pilot-metrics@1.0.0",
+  "pilot_id": "ai-novel",
+  "change_id": "PILOT-AINOVEL-001",
+  "tier": "T2",
+  "scope": "影子变更包（最小参考实现，未修改 AI novel 目标仓库）",
+  "audit_seconds": 0.06,
+  "first_run_pass": true,
+  "gate_pass": 14,
+  "gate_total": 14,
+  "mutation_score": 1.0,
+  "mutation_killed": 6,
+  "mutation_total": 6,
+  "failures": 0,
+  "false_positives": 0,
+  "human_takeovers": 0,
+  "blocked_hours": 0,
+  "rollback_minutes": null,
+  "rollback_note": "影子包不触达目标仓库，回滚不适用；真实采纳后需按 ROLLBACK-MANIFEST 演练",
+  "spec_level": "L3",
+  "bdd_scenarios": 3,
+  "requirements": 3,
+  "source_changes": 3,
+  "notes": "门禁本身 0.06s；人类设计 spec/DDD/场景/证据约 1.5h。目标仓库仍为 0/9 结构化产物，需在采纳时移植。",
+  "evidence": [
+    "reports/pilot/ai-novel/gate-run.json",
+    "reports/pilot/ai-novel/PILOT-REPORT.md",
+    "examples/PILOT-AINOVEL-001-candidate-archive/"
+  ]
+}
