@@ -1,0 +1,55 @@
+{
+  "schema_version": "vibe-delivery-tdd-evidence@1.0.0",
+  "change_id": "PILOT-AINOVEL-001",
+  "policy": "RED 先于 GREEN；测试哈希两阶段一致；同一轮次不得同时写测试与实现",
+  "entries": [
+    {
+      "task": "TASK-01",
+      "test": "test_next_version_after_three",
+      "red": {
+        "at": "2026-12-01T07:10:00Z",
+        "exit_code": 1,
+        "test_sha256": "f2594e91e52df6d77fe627e9bdb7d0a31c0b1534c21c457f0257498f0e05a025",
+        "output_sha256": "74022546203b431811bc4eff8d0dd887c0d40a3e29cbea3df153684010503af5"
+      },
+      "green": {
+        "at": "2026-12-01T07:22:00Z",
+        "exit_code": 0,
+        "test_sha256": "f2594e91e52df6d77fe627e9bdb7d0a31c0b1534c21c457f0257498f0e05a025",
+        "output_sha256": "8d7ca728adb9b15332c65b2aab6a7455a3e7d16408c7fa5947a2ce86014251a7"
+      }
+    },
+    {
+      "task": "TASK-02",
+      "test": "test_restore_baseline_is_rejected",
+      "red": {
+        "at": "2026-12-01T07:28:00Z",
+        "exit_code": 1,
+        "test_sha256": "f2594e91e52df6d77fe627e9bdb7d0a31c0b1534c21c457f0257498f0e05a025",
+        "output_sha256": "43fe88bc0e02b1971a5389942a3dfeba21d018320da34b703c9a31f13055356f"
+      },
+      "green": {
+        "at": "2026-12-01T07:40:00Z",
+        "exit_code": 0,
+        "test_sha256": "f2594e91e52df6d77fe627e9bdb7d0a31c0b1534c21c457f0257498f0e05a025",
+        "output_sha256": "89e54e4b9f4758ff03c1af8adfaf61c8c4f236cb87f879fb7bdc47a06c46a2c9"
+      }
+    },
+    {
+      "task": "TASK-03",
+      "test": "test_compare_added_removed_changed",
+      "red": {
+        "at": "2026-12-01T07:46:00Z",
+        "exit_code": 1,
+        "test_sha256": "f2594e91e52df6d77fe627e9bdb7d0a31c0b1534c21c457f0257498f0e05a025",
+        "output_sha256": "5d0c24aee3a9d3ad52b639ab47aa52f252cb2a967dfe6916132486f4cf825cbe"
+      },
+      "green": {
+        "at": "2026-12-01T08:02:00Z",
+        "exit_code": 0,
+        "test_sha256": "f2594e91e52df6d77fe627e9bdb7d0a31c0b1534c21c457f0257498f0e05a025",
+        "output_sha256": "cfd084e552507e8564da7ad13f4bae0fae73aee5cc4b2c285ca223bd5aba4123"
+      }
+    }
+  ]
+}

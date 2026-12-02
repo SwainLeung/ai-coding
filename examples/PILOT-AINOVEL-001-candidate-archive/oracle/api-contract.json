@@ -1,0 +1,33 @@
+{
+  "schema_version": "vibe-delivery-api-contract@1.0.0",
+  "contract_id": "API-CANDIDATE-ARCHIVE-v1",
+  "owner": "ai-novel-maintainer",
+  "immutable_for_agents": true,
+  "functions": {
+    "next_version_number": {
+      "request": {"versions": "array<Version>", "chapter": "integer >= 1"},
+      "response": "integer >= 1",
+      "errors": [{"code": "ValueError", "when": "chapter 非正整数"}]
+    },
+    "select_restore_target": {
+      "request": {"versions": "array<Version>", "chapter": "integer >= 1", "version": "integer >= 1"},
+      "response": "Version（kind 必须为 manual）",
+      "errors": [
+        {"code": "ValueError", "when": "chapter 非正整数"},
+        {"code": "KeyError", "when": "章节或版本不存在"},
+        {"code": "PermissionError", "when": "目标版本 kind != manual"}
+      ]
+    },
+    "compare_versions": {
+      "request": {"base": "array<Version>", "target": "array<Version>"},
+      "response": {"added": "array<integer>", "removed": "array<integer>", "changed": "array<integer>"},
+      "errors": [{"code": "KeyError", "when": "版本缺少 chapter 字段"}]
+    }
+  },
+  "version": {
+    "chapter": "integer >= 1",
+    "version": "integer >= 1",
+    "kind": ["baseline", "manual"],
+    "sha256": "64 位十六进制"
+  }
+}

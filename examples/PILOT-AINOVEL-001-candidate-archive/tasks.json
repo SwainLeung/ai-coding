@@ -1,0 +1,30 @@
+{
+  "schema_version": "vibe-delivery-tasks@1.0.0",
+  "change_id": "PILOT-AINOVEL-001",
+  "tasks": [
+    {
+      "id": "TASK-01",
+      "req": "REQ-001",
+      "title": "实现版本号递增与校验",
+      "files": ["src/archive_rules.py"],
+      "test": "test_next_version_after_three",
+      "depends_on": []
+    },
+    {
+      "id": "TASK-02",
+      "req": "REQ-002",
+      "title": "限制恢复目标为 manual 版本",
+      "files": ["src/archive_rules.py"],
+      "test": "test_restore_baseline_is_rejected",
+      "depends_on": ["TASK-01"]
+    },
+    {
+      "id": "TASK-03",
+      "req": "REQ-003",
+      "title": "实现版本对比 added/removed/changed",
+      "files": ["src/archive_rules.py"],
+      "test": "test_compare_added_removed_changed",
+      "depends_on": ["TASK-01"]
+    }
+  ]
+}

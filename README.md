@@ -12,7 +12,7 @@ owner: vibe-delivery-maintainer
 
 ## 一句话结论
 
-- **工具链与示例变更均已通过**：13 张工作表、14 道门禁、800+ 项结构检查、36 个单元测试。
+- **工具链与示例变更均已通过**：13 张工作表、14 道门禁、800+ 项结构检查、38 个单元测试。
 - **门禁先阻断、后修复闭环已验证**：首轮 `CHG-2026-001` 因 MUT-06 存活被判 `blocked`；补“注册 7 天内但已支付”测试后变异分数 6/6 = 1.0，14/14 门禁通过，`STATUS.status=pass`。阻断记录保留在 `CHANGELOG.md` 与历史账本中。
 - 剩余 1 项为**试点执行缺口**：A-002 已在 `D:\AI novel` 完成只读评估，尚需一个真实小变更走完整流程；`main` 已启用 Ruleset（PR + 必需检查 + 禁强推/删除）。
 
@@ -42,7 +42,7 @@ python scripts\build_workbook.py
 # 3) 跑门禁 + 审计工作簿 + 写账本/STATUS/dashboard
 python scripts\audit.py                # 退出码：0 PASS / 1 WARN / 2 FAIL
 
-# 4) 提交前全检（build + audit + 36 tests）
+# 4) 提交前全检（build + audit + 38 tests）
 python scripts\check_project.py
 
 # 5) 变更分级（不改任何文件）
@@ -65,6 +65,7 @@ examples/
   CHG-2026-002-docs/    T0 夹具：5 道门禁、10s、BDD/TDD/MUT 跳过
   CHG-2026-003-downgrade/ 反例：声明 T0 但命中 money，G-TIER-01 阻断
   CHG-2026-004-t1-readingtime/ T1 夹具：10 道门禁、70s、跳过 ORACLE/MUT/REVIEW
+  PILOT-AINOVEL-001-candidate-archive/ AI novel 影子 T2 包：14/14、变异 6/6、自带真值与变异配置
 src/vibe_delivery/
   gates.py              14 道门禁实现
   mutation.py           源码级变异测试运行器
@@ -75,7 +76,7 @@ src/vibe_delivery/
   status.py             STATUS.json / dashboard.json / dashboard.html 投影
   workbook.py           openpyxl 生成器（样式对齐 AI SEO 工作簿规范）
 scripts/                build / audit / check / classify / seal / register
-tests/                  36 个 unittest（分级、门禁、变异、工作簿、账本）
+tests/                  38 个 unittest（分级、门禁、变异、工作簿、账本）
 artifacts/              VIBE_DELIVERY_方法栈门禁盘点.xlsx
 reports/audit/<run-id>/ 不可变账本（JSON + Markdown + 每 Sheet 结果）
 decisions/              T2 变更签核、领域语言、真值固定三份决策记录

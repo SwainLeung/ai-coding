@@ -1,6 +1,6 @@
 {
   "schema_version": "vibe-delivery-fixture-matrix@1.0.0",
-  "generated_at": "2026-12-01T07:59:10Z",
+  "generated_at": "2026-12-02T08:02:35Z",
   "status": "pass",
   "rows": [
     {
@@ -63,6 +63,15 @@
         "G-REVIEW-01",
         "G-SPEC-L3"
       ]
+    },
+    {
+      "change_id": "PILOT-AINOVEL-001",
+      "declared_tier": "T2",
+      "computed_tier": "T2",
+      "status": "pass",
+      "executed_gates": 14,
+      "cost_seconds": 209,
+      "skipped": []
     }
   ],
   "failures": []

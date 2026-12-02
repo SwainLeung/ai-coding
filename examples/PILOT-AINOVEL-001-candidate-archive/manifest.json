@@ -1,0 +1,15 @@
+{
+  "schema_version": "vibe-delivery-change@1.0.0",
+  "id": "PILOT-AINOVEL-001",
+  "title": "候选稿版本归档：版本号、恢复与对比边界（影子包）",
+  "owner": "ai-novel-maintainer",
+  "declared_tier": "T2",
+  "tier_reason": "版本元数据语义与恢复权限变化；恢复动作无法从 UI 直接撤销，按 schema 关键变更处理",
+  "signals": ["schema"],
+  "diff_lines": 240,
+  "files": ["src/archive_rules.py", "tests/test_archive_rules.py", "features/steps.py"],
+  "approvals": [
+    {"reviewer": "ai-novel-maintainer", "scope": "candidate version archive", "decision_ref": "decisions/DECISION-2026-12-02-PILOT-001.json"}
+  ],
+  "created_at": "2026-12-02T07:00:00Z"
+}

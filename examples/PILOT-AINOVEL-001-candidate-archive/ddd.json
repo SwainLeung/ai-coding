@@ -1,0 +1,19 @@
+{
+  "schema_version": "vibe-delivery-ddd@1.0.0",
+  "bounded_context": "novel.candidate-archive",
+  "contexts": [
+    {"name": "novel.candidate-archive", "responsibility": "候选稿版本编号、恢复选择与差异计算"},
+    {"name": "novel.draft-store", "responsibility": "提供版本列表，只读"}
+  ],
+  "language": {
+    "版本": "某章节的一次候选稿快照，含 chapter/version/kind/sha256",
+    "基线版本": "批量归档产生的快照（kind=baseline），不可直接恢复",
+    "手工版本": "人工保存的候选稿（kind=manual），可恢复"
+  },
+  "invariants": [
+    "同一章节的版本号严格递增，不复用",
+    "baseline 版本永远不可作为恢复目标",
+    "对比结果不修改输入，返回新的排序列表"
+  ],
+  "anti_corruption": "novel.draft-store 只暴露版本字典列表，不暴露文件句柄"
+}

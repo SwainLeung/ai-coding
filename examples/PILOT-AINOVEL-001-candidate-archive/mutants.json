@@ -1,0 +1,51 @@
+{
+  "schema_version": "vibe-delivery-mutation@1.0.0",
+  "target_module": "src/archive_rules.py",
+  "module_name": "archive_rules",
+  "test_module": "tests/test_archive_rules.py",
+  "threshold": 0.9,
+  "mutants": [
+    {
+      "id": "MUT-01",
+      "description": "版本号不再 +1（复用当前最大版本）",
+      "old": "return max(nums) + 1 if nums else 1",
+      "new": "return max(nums) if nums else 1",
+      "waiver": null
+    },
+    {
+      "id": "MUT-02",
+      "description": "空章节从 0 开始而不是 1",
+      "old": "return max(nums) + 1 if nums else 1",
+      "new": "return max(nums) + 1 if nums else 0",
+      "waiver": null
+    },
+    {
+      "id": "MUT-03",
+      "description": "恢复权限判断反转（允许 baseline、拒绝 manual）",
+      "old": "if candidate.get(\"kind\") != \"manual\":",
+      "new": "if candidate.get(\"kind\") == \"manual\":",
+      "waiver": null
+    },
+    {
+      "id": "MUT-04",
+      "description": "added 与 removed 集合颠倒",
+      "old": "added = sorted(set(target_index) - set(base_index))",
+      "new": "added = sorted(set(base_index) - set(target_index))",
+      "waiver": null
+    },
+    {
+      "id": "MUT-05",
+      "description": "changed 判定取反（相同哈希算修改）",
+      "old": "if base_index[chapter].get(\"sha256\") != target_index[chapter].get(\"sha256\")",
+      "new": "if base_index[chapter].get(\"sha256\") == target_index[chapter].get(\"sha256\")",
+      "waiver": null
+    },
+    {
+      "id": "MUT-06",
+      "description": "章节号校验放宽（0 也接受）",
+      "old": "if not isinstance(chapter, int) or chapter < 1:",
+      "new": "if not isinstance(chapter, int) or chapter < 0:",
+      "waiver": null
+    }
+  ]
+}

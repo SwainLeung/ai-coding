@@ -1,0 +1,38 @@
+{
+  "schema_version": "vibe-delivery-truth@1.0.0",
+  "rule_set_id": "BR-CANDIDATE-ARCHIVE-2026-12",
+  "owner": "ai-novel-maintainer",
+  "immutable_for_agents": true,
+  "source": "AI novel 候选稿归档需求（影子试点，待目标仓库采纳）",
+  "decisions": [
+    {
+      "id": "BR-001",
+      "condition": "kind = manual",
+      "conclusion": "可作为恢复目标",
+      "note": "手工版本是作者显式保存的快照"
+    },
+    {
+      "id": "BR-002",
+      "condition": "kind = baseline",
+      "conclusion": "不可恢复，抛 PermissionError",
+      "note": "基线由批量归档产生，恢复它会覆盖作者后续修改"
+    },
+    {
+      "id": "BR-003",
+      "condition": "同一 chapter",
+      "conclusion": "下一版本号 = 当前最大值 + 1；空章节 = 1",
+      "note": "版本号不得复用"
+    },
+    {
+      "id": "BR-004",
+      "condition": "compare(base, target)",
+      "conclusion": "added/removed/changed 均按 chapter 升序，集合语义不得互换"
+    }
+  ],
+  "forbidden_changes": [
+    "允许恢复 baseline",
+    "空章节从 0 开始编号",
+    "把 changed 判定改成哈希相等",
+    "在 compare 中原地修改输入列表"
+  ]
+}

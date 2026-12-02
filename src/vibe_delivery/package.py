@@ -113,6 +113,10 @@ def load_context(root: Path = ROOT, change_dir: str = DEFAULT_CHANGE) -> dict:
     ]
     gates_cfg = load_json(root / "config" / "gates.json")
     tiers_cfg = load_json(root / "config" / "tiers.json")
+    local_truth = package_dir / "oracle" / "truth-oracle.json"
+    local_mutants = package_dir / "mutants.json"
+    truth_cfg = _optional_json(local_truth, None) or load_json(root / "config" / "truth-oracle.json")
+    mutation_cfg = _optional_json(local_mutants, None) or load_json(root / "config" / "mutation.json")
     ctx = {
         "root": root,
         "package_dir": package_dir,
@@ -125,8 +129,9 @@ def load_context(root: Path = ROOT, change_dir: str = DEFAULT_CHANGE) -> dict:
         "trace": _optional_json(package_dir / "trace.json", {}),
         "tdd": _optional_json(package_dir / "evidence" / "tdd.json", {}),
         "decisions": decisions,
-        "truth_cfg": load_json(root / "config" / "truth-oracle.json"),
-        "mutation_cfg": load_json(root / "config" / "mutation.json"),
+        "truth_cfg": truth_cfg,
+        "mutation_cfg": mutation_cfg,
+        "mutation_root": package_dir if local_mutants.is_file() else root,
         "policy": load_json(root / "config" / "policy.json"),
         "gates_cfg": gates_cfg,
         "tiers_cfg": tiers_cfg,

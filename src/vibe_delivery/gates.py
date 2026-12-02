@@ -317,7 +317,7 @@ def gate_oracle(ctx) -> GateResult:
 def gate_mutation(ctx) -> GateResult:
     from .mutation import run_mutation
 
-    run = run_mutation(ctx["root"], ctx["mutation_cfg"])
+    run = run_mutation(ctx.get("mutation_root", ctx["root"]), ctx["mutation_cfg"])
     survivors = [r for r in run["results"] if r["status"] == "survived" and not r.get("waiver")]
     threshold = float(ctx["mutation_cfg"].get("threshold", 0.9))
     findings = []

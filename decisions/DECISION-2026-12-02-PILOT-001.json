@@ -1,0 +1,32 @@
+{
+  "schema_version": "vibe-delivery-decision@1.0.0",
+  "project_id": "vibe-delivery",
+  "decision_id": "DEC-2026-12-02-PILOT-001",
+  "change_id": "PILOT-AINOVEL-001",
+  "title": "Approve shadow T2 package for candidate version archive",
+  "status": "accepted",
+  "reviewer": "ai-novel-maintainer",
+  "decided_at": "2026-12-02T08:30:00Z",
+  "execution_scope": "project_root_execution",
+  "scope": [
+    "novel.candidate-archive",
+    "oracle/",
+    "src/",
+    "tests/",
+    "features/"
+  ],
+  "artifact_sha256": {
+    "manifest": "8f7508cded426a73eae156b5825b986061f08234960c82d668efd095eddca572",
+    "truth_registry": "08734038037b8e78d0f034f526ce1dc1bdac88200238dc27e83e57d022d1b632"
+  },
+  "rationale": [
+    "恢复与版本号属于易丢稿规则，按 T2 处理。",
+    "本包为影子实现，不改 AI novel 目标仓库；采纳后需以其真实代码替换 src。",
+    "真值与签核先于实现，符合 G-ORACLE-01/G-REVIEW-01。"
+  ],
+  "evidence": [
+    "oracle/truth-oracle.json",
+    "evidence/tdd.json"
+  ],
+  "rollback_ref": "rollback/ROLLBACK-MANIFEST.json"
+}

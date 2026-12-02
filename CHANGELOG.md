@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v1.8.0 · 外部变更包支持与 AI novel 影子 T2 包
+
+- 门禁支持**包级**真值与变异配置：`<package>/oracle/truth-oracle.json`、`<package>/mutants.json` 优先于全局配置，变更包可自带证据而不改仓库级设置。
+- 新增 `examples/PILOT-AINOVEL-001-candidate-archive/`：AI novel 候选稿归档“版本号/恢复权限/对比”边界，含 L3 规范、DDD、3 场景、3 任务、4 份真值、6 个变异体、签核记录。
+- 新增 `scripts/seal_pilot.py`（真值登记 + 决策 + TDD 封存）与 `scripts/audit_change.py`（任意外部包跑门禁并出指标）。
+- 试点结果：**14/14 门禁通过，变异 6/6 = 1.0，门禁耗时 0.06s**；产物见 `reports/pilot/ai-novel/gate-run.json`、`metrics.json`。
+- 三级矩阵扩展到 5 个包（含外部 T2 试点），CI 断言不变；测试 36 → 38。
+
 ## 2026-12-02 · v1.7.0 · 启用 main Ruleset，关闭 A-003
 
 - 仓库转 public 后创建 Ruleset `main-protection`（id `28543393`）：PR + `build / gates / tests` + 禁删除/禁强推，无绕过角色。

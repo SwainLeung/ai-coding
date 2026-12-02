@@ -53,6 +53,15 @@ EXPECTED = [
         "cost": 70,
         "must_skip": ["G-SPEC-L3", "G-ORACLE-01", "G-MUT-01", "G-REVIEW-01"],
     },
+    {
+        "dir": "examples/PILOT-AINOVEL-001-candidate-archive",
+        "id": "PILOT-AINOVEL-001",
+        "status": "pass",
+        "computed_tier": "T2",
+        "executed": 14,
+        "cost": 209,
+        "must_skip": [],
+    },
 ]
 
 
