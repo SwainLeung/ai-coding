@@ -26,7 +26,7 @@
 | VD-020 | 分级夹具与 CI 加固 | impl-owner | done | VD-019 | T0 夹具 5 门禁/10s 通过；降级反例被 `G-TIER-01` 阻断；Actions 升 v7；36 项测试 | `examples/CHG-2026-002-docs/`, `examples/CHG-2026-003-downgrade/`, `tests/test_fixtures.py`, `.github/workflows/ci.yml` | - |
 | VD-021 | T1 夹具 + 三级矩阵纳入 CI | impl-owner | done | VD-020 | CHG-2026-004：10 门禁/70s 通过；`audit_fixtures.py` 断言行数/成本/跳过项 | `examples/CHG-2026-004-t1-readingtime/`, `scripts/audit_fixtures.py`, `reports/fixture-matrix.json` | - |
 | VD-022 | AI novel 只读试点评估 | delivery-lead | done | VD-021 | T2 判定、0/9 产物、STATUS 过期、测试可执行（2 项 PASS） | `reports/pilot/ai-novel/readiness.json`, `PILOT-REPORT.md` | 选中首个真实小变更 |
-| VD-023 | 转 public 后启用 main Ruleset 并 PR 验证 | delivery-lead | in_progress | VD-022 | Ruleset 生效；直推被拒；PR 检查通过后合入 | `reports/branch-protection.json`, `reports/ruleset-pr-proof.md` | 本 PR 合并后关闭 |
+| VD-023 | 转 public 后启用 main Ruleset 并 PR 验证 | delivery-lead | done | VD-022 | Ruleset 生效；直推被拒；PR #1 检查通过后合入 | `reports/branch-protection.json`, `reports/ruleset-pr-proof.md` | - |
 
 ## 当前阻断/风险
 
