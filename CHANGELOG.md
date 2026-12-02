@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v2.7.0 · 试点成本基线估算器
+
+- 新增 `config/estimates.json`：记录 `SSOT-T1`（1.0h / 0.125s / 10 tests / 2 文件）与 `AINOVEL-T2`（3.5h / 0.25s）基线及系数。
+- 新增 `src/vibe_delivery/estimate.py` + `scripts/estimate_change.py`：按分级与规模输出 `human_hours{expected,low,high}`、`test_seconds`、置信度（单样本固定 `low`）。
+- 脚手架 dry-run 结果附带默认估算；新增 `docs/ESTIMATION.md` 说明公式与校准方法。
+- 盘点新增“试点基线（T1）”和“T1 测试耗时”两行；结构检查 832 → **839**，测试 43 → **48**。
+
 ## 2026-12-02 · v2.6.1 · 盘点纳入两个真实试点
 
 - `04_变更包盘点` 从 1 行扩到 3 行：`CHG-2026-001` + `PILOT-AINOVEL-001`（T2）+ `PILOT-SSOT-001`（T1），声明/计算分级一致。

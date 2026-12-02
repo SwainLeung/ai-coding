@@ -19,6 +19,11 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+from vibe_delivery.estimate import estimate  # noqa: E402
+
 TEMPLATES = {
     "manifest.json": """{
   "schema_version": "vibe-delivery-change@1.0.0",
@@ -139,6 +144,7 @@ def scaffold(root: Path, project_id: str, tier: str, write: bool) -> dict:
         "target": str(target),
         "files": list(files),
         "written": write,
+        "estimate": estimate(tier, files=3, diff_lines=80, scenarios=1, tests=4),
     }
 
 
