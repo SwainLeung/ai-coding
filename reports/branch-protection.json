@@ -1,6 +1,6 @@
 {
   "schema_version": "vibe-delivery-branch-protection@1.0.0",
-  "generated_at": "2026-12-01T07:24:35Z",
+  "generated_at": "2026-12-02T06:24:40Z",
   "repo": "SwainLeung/ai-coding",
   "target": "main",
   "check_context": "build / gates / tests",
@@ -76,8 +76,8 @@
     ],
     "bypass_actors": []
   },
-  "status": "blocked",
-  "reason": "{\"message\":\"Upgrade to GitHub Pro or make this repository public to enable this feature.\",\"documentation_url\":\"https://docs.github.com/rest/repos/rules#get-all-repository-rulesets\",\"status\":\"403\"}",
-  "applied": false,
-  "next_action": "升级 GitHub Pro 或改为 public 后重新运行 --apply"
+  "status": "active",
+  "ruleset_id": 28543393,
+  "applied": true,
+  "next_action": "在 GitHub Settings → Rules 中确认，并用一次 PR 验证"
 }

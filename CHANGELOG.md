@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v1.7.0 · 启用 main Ruleset，关闭 A-003
+
+- 仓库转 public 后创建 Ruleset `main-protection`（id `28543393`）：PR + `build / gates / tests` + 禁删除/禁强推，无绕过角色。
+- 直推 `main` 被拒绝，改走分支 + PR；PR 检查通过后合入。
+- A-003 关闭；`reports/branch-protection.json` 状态更新为 `active`。
+- 盘点同步：治理缺口 2 → 1（仅 A-002 试点），文档与 STATUS 的 next_action 更新。
+
 ## 2026-12-01 · v1.6.0 · 转公开、MIT 与首个真实试点
 
 - 仓库由 private 转为 **public**；License 使用 **MIT**（`LICENSE`，作者 SwainLeung），`pyproject.toml` 与 README 同步声明。

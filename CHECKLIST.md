@@ -22,20 +22,22 @@
 | VD-017 | 重封 TDD/真值证据并复跑门禁 | impl-owner | done | VD-011, VD-012, VD-013 | 14/14 门禁通过，`STATUS.status=pass` | `config/truth-oracle.json`, `examples/CHG-2026-001-coupon/evidence/tdd.json`, `reports/audit/latest.json` | - |
 | VD-014 | 门禁接入 CI | delivery-lead | done | VD-011 | Actions run 46597361293 success；audit 退出码即构建结果 | `.github/workflows/ci.yml`, [run](https://github.com/SwainLeung/ai-coding/actions/runs/46597361293) | - |
 | VD-015 | 真实项目试点并记录误报/等待时间 | delivery-lead | in_progress | VD-014 | 1 个真实中等风险变更试点，误报率 ≤5% | `reports/pilot/ai-novel/PILOT-REPORT.md` | 在 AI novel 选一个小变更，按 T2 补齐 spec/场景/证据后复测 |
-| VD-022 | AI novel 只读试点评估 | delivery-lead | done | VD-021 | T2 判定、0/9 产物、STATUS 过期、测试可执行（2 项 PASS） | `reports/pilot/ai-novel/readiness.json`, `PILOT-REPORT.md` | 选中首个真实小变更 |
-| VD-019 | 评估并尝试启用 main 分支保护 | delivery-lead | done | VD-014 | 脚本与证据就绪；私有免费账户 API 403，登记为 A-003 | `scripts/branch_protection.py`, `reports/branch-protection.json` | 升级 Pro 或转 public 后运行 `--apply` 并用 PR 验证 |
+| VD-019 | 评估并尝试启用 main 分支保护 | delivery-lead | done | VD-014 | 私有阶段 API 403 记录为 A-003；转 public 后由 VD-023 启用 | `scripts/branch_protection.py`, `reports/branch-protection.json` | - |
 | VD-020 | 分级夹具与 CI 加固 | impl-owner | done | VD-019 | T0 夹具 5 门禁/10s 通过；降级反例被 `G-TIER-01` 阻断；Actions 升 v7；36 项测试 | `examples/CHG-2026-002-docs/`, `examples/CHG-2026-003-downgrade/`, `tests/test_fixtures.py`, `.github/workflows/ci.yml` | - |
 | VD-021 | T1 夹具 + 三级矩阵纳入 CI | impl-owner | done | VD-020 | CHG-2026-004：10 门禁/70s 通过；`audit_fixtures.py` 断言行数/成本/跳过项 | `examples/CHG-2026-004-t1-readingtime/`, `scripts/audit_fixtures.py`, `reports/fixture-matrix.json` | - |
+| VD-022 | AI novel 只读试点评估 | delivery-lead | done | VD-021 | T2 判定、0/9 产物、STATUS 过期、测试可执行（2 项 PASS） | `reports/pilot/ai-novel/readiness.json`, `PILOT-REPORT.md` | 选中首个真实小变更 |
+| VD-023 | 转 public 后启用 main Ruleset 并 PR 验证 | delivery-lead | done | VD-022 | Ruleset 生效；直推被拒；PR #1 检查通过后合入 | `reports/branch-protection.json`, `reports/ruleset-pr-proof.md` | - |
 
 ## 当前阻断/风险
 
-- **无阻断**：14/14 门禁通过，`STATUS.status=pass`，`stage=verify`；CI run `46597361293` 成功。
-- **治理执行缺口**：A-002 真实项目未扩面；A-003 `main` 分支保护受计划限制未开启（私有 + 免费，API 403），当前仍可直接 push。
+- **无阻断**：14/14 门禁通过，`STATUS.status=pass`，`stage=verify`；最新 CI 成功。
+- **试点进行中**：A-002 已完成 `D:\AI novel` 只读评估（T2 / 0/9 产物 / STATUS 过期）；首个真实小变更尚未开始。
+- **分支保护已生效**：A-003 关闭；Ruleset `main-protection`（PR + `build / gates / tests` + 禁强推/删除，无绕过角色）。
 - 历史：首轮 MUT-06 存活导致 `blocked`（0.833 < 0.90），已通过补测试关闭；完整记录见 `CHANGELOG.md` 与历史 run 账本。
 - 工具链：800+ 项结构检查 0 失败，36 个测试全绿，治理契约自检 15/15。
 
 ## 下一动作
 
-1. **A-003**：升级 GitHub Pro 或改为 public 后运行 `python scripts\branch_protection.py --apply`，再用一次 PR 验证 `build / gates / tests` 必须通过。
-2. **VD-015**：选 1 个真实中等风险变更试点，记录门禁耗时、误报、人工接管与回滚；验证 209s 的 T2 成本。
+1. **VD-015**：在 AI novel 选 1 个真实小变更，按 T2 补齐 spec/DDD/Gherkin/TDD 证据，记录耗时、误报、人工接管与回滚。
+2. 所有后续改动走分支 + PR；`main` 直推会被 Ruleset 拒绝。
 3. 治理状态超过 24h 后重跑 `python scripts\check_project.py` 与 `python scripts\governance_check.py`。

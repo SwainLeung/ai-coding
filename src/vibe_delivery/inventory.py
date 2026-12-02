@@ -24,17 +24,6 @@ ADOPTION_GAPS = [
         "status": "整改中",
         "evidence": "reports/pilot/ai-novel/PILOT-REPORT.md",
     },
-    {
-        "id": "A-003",
-        "title": "main 分支保护受 GitHub 计划限制未开启",
-        "detail": "私有仓库 + 免费账户：Ruleset/经典分支保护 API 返回 403；main 仍可直接 push",
-        "fix": "升级 GitHub Pro 或改为 public 后运行 python scripts\\branch_protection.py --apply",
-        "owner": "delivery-lead",
-        "risk": "中",
-        "due": "2026-12-31",
-        "status": "计划中",
-        "evidence": "reports/branch-protection.json",
-    },
 ]
 
 RISK_DUE = {"高": "2026-12-03", "中": "2026-12-05", "低": "2026-12-08"}
@@ -356,7 +345,7 @@ def build(root: Path = ROOT) -> dict:
             ("结论 1", "分层有效：文档变更 10s、范围变更 70s、关键变更 209s，均在预算内，且 T2 才引入变异测试与人工签核。"),
             ("结论 2", "真值隔离生效：4 个受保护文件哈希登记，Agent 写入 oracle/ 会被 G-ORACLE-01 直接判失败。"),
             ("结论 3", "阻断→修复闭环已验证：首轮 MUT-06 存活被判 blocked，补“注册 7 天内但已支付”测试后 6/6 杀死、14 道门禁全过。"),
-            ("结论 4", "剩余缺口在治理执行面：真实项目未扩面；私有免费仓库无法启用分支保护，main 仍可直接 push（A-003）。"),
+            ("结论 4", "剩余缺口在试点执行：AI novel 尚未完成首个真实变更；main 已启用 Ruleset（PR + 必需检查 + 禁强推/删除）。"),
         ]
         next_action = "下一步：把 audit 接入 CI 与分支保护（A-001），并选一个真实中等风险变更试点（A-002）。"
     else:

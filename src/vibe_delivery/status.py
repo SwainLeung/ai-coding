@@ -23,7 +23,7 @@ def status_document(ledger: dict) -> dict:
     state, stage = _state(ledger)
     fails = [f for f in ledger["findings"] if f["severity"] == "fail"]
     failure = None
-    next_action = "保持 24h 内重跑审计；门禁已接入 CI，但 main 分支保护受计划限制（A-003），下一步完成 A-002 真实项目试点并在升级后启用 Ruleset。"
+    next_action = "保持 24h 内重跑审计；main 已启用 Ruleset，下一步完成 A-002 首个真实小变更并按 PILOT-PLAN 回填指标。"
     if state == "blocked":
         top = fails[0] if fails else {"title": "门禁失败", "owner": "delivery-lead", "fix": "查看账本"}
         failure = {

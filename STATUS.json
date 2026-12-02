@@ -4,10 +4,10 @@
   "stage": "verify",
   "status": "pass",
   "owner": "vibe-delivery-maintainer",
-  "generated_at": "2026-12-02T06:23:58Z",
-  "last_verified_at": "2026-12-02T06:23:58Z",
+  "generated_at": "2026-12-02T06:26:01Z",
+  "last_verified_at": "2026-12-02T06:26:01Z",
   "freshness_ttl_hours": 24,
-  "run_id": "20261202T062358Z-adbbf7",
+  "run_id": "20261202T062601Z-f265ef",
   "execution_scope": "project_root_execution",
   "startup_context_ref": "reports/evidence/startup-context.json",
   "source_refs": [
@@ -18,12 +18,12 @@
     "config/sheets.json"
   ],
   "evidence": [
-    "reports/audit/20261202T062358Z-adbbf7/ledger.json",
-    "reports/audit/20261202T062358Z-adbbf7/ledger.md",
+    "reports/audit/20261202T062601Z-f265ef/ledger.json",
+    "reports/audit/20261202T062601Z-f265ef/ledger.md",
     "reports/reconciliation.json",
     "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx"
   ],
-  "next_action": "保持 24h 内重跑审计；门禁已接入 CI，但 main 分支保护受计划限制（A-003），下一步完成 A-002 真实项目试点并在升级后启用 Ruleset。",
+  "next_action": "保持 24h 内重跑审计；main 已启用 Ruleset，下一步完成 A-002 首个真实小变更并按 PILOT-PLAN 回填指标。",
   "dependencies": [
     "AI Agent Governance (policy plane, read-only binding)",
     "AI Agent Manager (control plane, optional routing)"
@@ -31,20 +31,20 @@
   "failure": null,
   "reconciliation": {
     "status": "matched",
-    "checked_at": "2026-12-02T06:23:58Z",
+    "checked_at": "2026-12-02T06:26:01Z",
     "evidence_ref": "reports/reconciliation.json"
   },
   "metrics": {
     "sheets": 13,
-    "checks": 816,
+    "checks": 810,
     "check_fail": 0,
     "check_warn": 0,
     "gates": 14,
     "gate_pass": 14,
     "gate_warn": 0,
     "gate_fail": 0,
-    "issues": 2,
-    "adoption_gaps": 2,
+    "issues": 1,
+    "adoption_gaps": 1,
     "mutation_score": 1.0,
     "trace_coverage": 1.0,
     "pass_rate": 1.0

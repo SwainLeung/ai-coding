@@ -9,7 +9,7 @@
 | 步骤 | 命令 | 失败含义 |
 |---|---|---|
 | Checkout / Setup Python | `actions/checkout@v7`、`actions/setup-python@v7`（3.12） | 环境问题 |
-| Direct-push warning | 仅 `push` 到 `main` 时输出 warning | 分支保护缺失（A-003） |
+| Direct-push warning | 仅 `push` 到 `main` 时输出 warning | 分支保护缺失（正常情况下不会触发） |
 | Classify | `python scripts/classify.py` | 分级不可计算 |
 | Build | `python scripts/build_workbook.py` | 工作簿无法重建 |
 | Gates | `python scripts/audit.py` | **退出码非 0：门禁阻断** |
@@ -59,20 +59,23 @@ python scripts\audit_fixtures.py
 3. 工作表结构失败：不要手改 xlsx，改 `inventory.py`/`config/sheets.json` 后重建。
 4. 证据在 Actions 的 `audit-evidence` artifact（ledger、workbook、STATUS、dashboard）。
 
-## 分支保护（A-003）
+## 分支保护（已启用）
 
-当前仓库为 **private + 免费账户**，GitHub 不提供 Ruleset/经典分支保护（API 403）。因此：
+仓库已转为 **public**，`main` Ruleset `main-protection` 已生效（id `28543393`）：
 
-- CI 会失败，但 `main` 仍可直接 push；
-- 每次直推会在 Actions 里留一条 warning；
-- 升级 Pro 或转 public 后执行：
+- 禁止直接 push 与 force push，禁止删除分支；
+- 必须经 PR 合入，且 `build / gates / tests` 检查通过；
+- 无绕过角色（`bypass_actors: []`）。
+
+验证与管理：
 
 ```powershell
-python scripts\branch_protection.py            # 检查
-python scripts\branch_protection.py --apply    # 创建 Ruleset：PR + build / gates / tests + 禁强推/删除
+python scripts\branch_protection.py            # 检查（active/blocked）
+python scripts\branch_protection.py --apply    # 创建或确认 Ruleset
+gh api repos/SwainLeung/ai-coding/rulesets     # 查看 Ruleset
 ```
 
-证据：`reports/branch-protection.json`。
+直推会被拒绝，这是预期行为；请用分支 + PR。证据：`reports/branch-protection.json`，PR 验证记录见 `reports/ruleset-pr-proof.md`。
 
 ## 维护
 

@@ -14,7 +14,7 @@ owner: vibe-delivery-maintainer
 
 - **工具链与示例变更均已通过**：13 张工作表、14 道门禁、800+ 项结构检查、36 个单元测试。
 - **门禁先阻断、后修复闭环已验证**：首轮 `CHG-2026-001` 因 MUT-06 存活被判 `blocked`；补“注册 7 天内但已支付”测试后变异分数 6/6 = 1.0，14/14 门禁通过，`STATUS.status=pass`。阻断记录保留在 `CHANGELOG.md` 与历史账本中。
-- 剩余 2 项为**治理执行缺口**：真实项目试点（A-002，已对 `D:\AI novel` 完成只读评估）；私有免费仓库无法启用分支保护（A-003，转 public 后已可启用）。
+- 剩余 1 项为**试点执行缺口**：A-002 已在 `D:\AI novel` 完成只读评估，尚需一个真实小变更走完整流程；`main` 已启用 Ruleset（PR + 必需检查 + 禁强推/删除）。
 
 ## 这个项目回答什么
 
@@ -106,8 +106,7 @@ MIT © 2026 SwainLeung。完整文本见 [LICENSE](LICENSE)。
 | ID | 问题 | 风险 | 负责人 | 截止 |
 |---|---|---|---|---|
 | A-002 | 真实项目试点进行中：`D:\AI novel` 只读评估完成（T2 / 0/9 结构化产物 / 无 CI） | 中 | delivery-lead | 2026-12-31 |
-| A-003 | `main` 分支保护受计划限制未开启（私有 + 免费账户，API 403） | 中 | delivery-lead | 2026-12-31 |
 
-已关闭：F-001（MUT-06 存活）、F-002（REQ-004 无场景）、F-003（`coupon_clock.py` 未追踪）、A-001（CI 未接入）。详见 `CHECKLIST.md`、`CHANGELOG.md` 与 Excel `09_问题台账`。
+已关闭：F-001（MUT-06 存活）、F-002（REQ-004 无场景）、F-003（`coupon_clock.py` 未追踪）、A-001（CI 未接入）、A-003（分支保护受限）。详见 `CHECKLIST.md`、`CHANGELOG.md` 与 Excel `09_问题台账`。
 
-分支保护已备好一键脚本：`python scripts\branch_protection.py`（检查）、`--apply`（创建）。当前证据见 `reports/branch-protection.json`（status=blocked，原因：Upgrade to GitHub Pro or make public）。
+`main` 分支保护已生效（Ruleset `main-protection`：必须 PR、`build / gates / tests` 通过、禁删除/禁强推、无绕过角色）。检查：`python scripts\branch_protection.py`；证据：`reports/branch-protection.json`。

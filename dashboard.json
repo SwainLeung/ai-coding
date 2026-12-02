@@ -1,8 +1,8 @@
 {
   "schema_version": "vibe-delivery-dashboard@1.0.0",
   "project_id": "vibe-delivery",
-  "generated_at": "2026-12-02T06:23:58Z",
-  "run_id": "20261202T062358Z-adbbf7",
+  "generated_at": "2026-12-02T06:26:01Z",
+  "run_id": "20261202T062601Z-f265ef",
   "status": "pass",
   "verdict": {
     "overall": "pass",
@@ -18,9 +18,9 @@
     "gate_pass": 14,
     "gate_warn": 0,
     "gate_fail": 0,
-    "issues": 2,
+    "issues": 1,
     "gate_issues": 0,
-    "adoption_gaps": 2,
+    "adoption_gaps": 1,
     "mutation_score": 1.0,
     "mutation_killed": 6,
     "mutation_total": 6,
@@ -39,7 +39,7 @@
       "T2": 900
     },
     "change_status": "pass",
-    "checks": 816,
+    "checks": 810,
     "check_fail": 0,
     "check_warn": 0,
     "workbook_findings": 0,
@@ -122,6 +122,6 @@
     }
   ],
   "findings": [],
-  "evidence": "reports/audit/20261202T062358Z-adbbf7/ledger.json",
+  "evidence": "reports/audit/20261202T062601Z-f265ef/ledger.json",
   "read_only": true
 }
