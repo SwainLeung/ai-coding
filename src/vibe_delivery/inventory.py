@@ -12,19 +12,7 @@ from pathlib import Path
 from .constants import ROOT, load_json
 from .package import run_package
 
-ADOPTION_GAPS = [
-    {
-        "id": "A-002",
-        "title": "真实项目试点：AI novel 已启动",
-        "detail": "AI novel 已 public，main Ruleset 28563594 生效（PR + candidate-archive / governance + 禁强推/删除）；采纳包 9/9、8 测试全绿、变异 7/7、两次真实 TDD",
-        "fix": "继续用真实变更补齐历史 retrofit 测试；分支保护已启用，无需升级",
-        "owner": "delivery-lead",
-        "risk": "中",
-        "due": "2026-12-31",
-        "status": "整改中",
-        "evidence": "reports/pilot/ai-novel/PILOT-REPORT.md",
-    },
-]
+ADOPTION_GAPS: list[dict] = []  # 2026-12-02：试点 A-002 已关闭，无未关闭缺口
 
 RISK_DUE = {"高": "2026-12-03", "中": "2026-12-05", "低": "2026-12-08"}
 
@@ -339,15 +327,15 @@ def build(root: Path = ROOT) -> dict:
     if passed:
         verdict = (
             f"系统可用且通过：{len(gates_cfg['gates'])} 道门禁全部通过；示例变更 {pkg['change_id']} 通过"
-            f"（变异分数 {pkg['mutation']['killed']}/{pkg['mutation']['total']}）；另有 {len(ADOPTION_GAPS)} 项试点缺口待推进。"
+            f"（变异分数 {pkg['mutation']['killed']}/{pkg['mutation']['total']}）；无未关闭缺口。"
         )
         conclusions = [
             ("结论 1", "分层有效：文档变更 10s、范围变更 70s、关键变更 209s，均在预算内，且 T2 才引入变异测试与人工签核。"),
             ("结论 2", "真值隔离生效：4 个受保护文件哈希登记，Agent 写入 oracle/ 会被 G-ORACLE-01 直接判失败。"),
             ("结论 3", "阻断→修复闭环已验证：首轮 MUT-06 存活被判 blocked，补“注册 7 天内但已支付”测试后 6/6 杀死、14 道门禁全过。"),
-            ("结论 4", "剩余缺口在试点执行：AI novel 尚未完成首个真实变更；main 已启用 Ruleset（PR + 必需检查 + 禁强推/删除）。"),
+            ("结论 4", "试点已关闭：AI novel 完成两次真实 TDD、8 测试/7 变异、CI 与 Ruleset；历史 6 项 retrofit 已接受为例外。"),
         ]
-        next_action = "下一步：把影子 T2 包移植进 AI novel 真实变更（A-002），持续走 PR + Ruleset 流程。"
+        next_action = "下一步：按需扩面到第二个真实项目；所有变更持续走 PR + Ruleset 流程。"
     else:
         verdict = (
             f"系统可用：{len(gates_cfg['gates'])} 道门禁已注册并可执行；示例变更 {pkg['change_id']}"

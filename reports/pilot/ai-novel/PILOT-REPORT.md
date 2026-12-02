@@ -80,6 +80,11 @@ GAP-001 已按真实 TDD 修复：先移除 `expectedFailure` 得到 RED（basel
 - `main` Ruleset `main-protection`（id `28563594`）生效：必须 PR、必需检查 `candidate-archive / governance`、禁强推/删除，无绕过角色。
 - 直推验证：`git push origin HEAD:main` 被拒（GH013）；[PR #4](https://github.com/SwainLeung/ai-novel/pull/4) 检查通过后合入（`4fc8e18`）。
 
+## 回滚演练与 GAP-002 例外
+
+- 演练：临时恢复修复前实现，契约测试立即 **FAILED (failures=1, errors=1)**；恢复当前实现后 **8 tests OK**，约 1 秒，工作区无改动。说明回滚不会绕过测试。
+- GAP-002（6 项历史 retrofit）经 `DECISION-2026-12-02-RETROFIT-EXCEPTION` 接受为历史例外，2027-01-31 复核；新变更必须真实 RED→GREEN。证据：[ROLLBACK-DRILL.md](https://github.com/SwainLeung/ai-novel/blob/main/governance/changes/PILOT-AINOVEL-001/ROLLBACK-DRILL.md)。
+
 ## 影子 T2 包实测（PILOT-AINOVEL-001）
 
 为验证“这套门禁能否承载该模块”，在不修改 AI novel 目标仓库的前提下，针对 `candidate_version_archive` 的“版本号 / 恢复权限 / 版本对比”三个边界建立影子包 `examples/PILOT-AINOVEL-001-candidate-archive/`（最小参考实现，非目标仓库代码副本）。
