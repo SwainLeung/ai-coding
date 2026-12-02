@@ -1,6 +1,6 @@
 {
   "schema_version": "vibe-delivery-transplant@1.2.0",
-  "generated_at": "2026-12-02T12:00:00Z",
+  "generated_at": "2026-12-02T12:05:00Z",
   "target": "D:\\AI novel",
   "base_commit": "811b887",
   "branches": [
@@ -10,9 +10,17 @@
       "pr": "https://github.com/SwainLeung/ai-novel/pull/1",
       "merge_commit": "47b139f",
       "merged_at": "2026-12-02T09:31:00Z",
-      "commits": ["6d0c367", "f0f3668", "6f4ef12"],
+      "commits": [
+        "6d0c367",
+        "f0f3668",
+        "6f4ef12"
+      ],
       "scope": "只新增规范/场景/测试/真值/证据；不改业务实现",
-      "diff_stat": {"files": 17, "insertions": 714, "deletions": 0}
+      "diff_stat": {
+        "files": 17,
+        "insertions": 714,
+        "deletions": 0
+      }
     },
     {
       "name": "fix/gap-001-baseline-restore",
@@ -20,10 +28,18 @@
       "pr": "https://github.com/SwainLeung/ai-novel/pull/2",
       "merge_commit": "b4b17f7",
       "merged_at": "2026-12-02T09:47:00Z",
-      "commits": ["c7ac532"],
+      "commits": [
+        "c7ac532"
+      ],
       "scope": "修复 GAP-001：baseline 不可恢复；新增 CI",
-      "diff_stat": {"files": 12, "insertions": 189, "deletions": 101},
-      "implementation_modified": ["build/scripts/candidate_version_archive.py"]
+      "diff_stat": {
+        "files": 12,
+        "insertions": 189,
+        "deletions": 101
+      },
+      "implementation_modified": [
+        "build/scripts/candidate_version_archive.py"
+      ]
     },
     {
       "name": "fix/chapter-mismatch-guard",
@@ -31,10 +47,34 @@
       "pr": "https://github.com/SwainLeung/ai-novel/pull/3",
       "merge_commit": "2c2095b",
       "merged_at": "2026-12-02T11:58:00Z",
-      "commits": ["eef7254"],
+      "commits": [
+        "eef7254"
+      ],
       "scope": "REQ-004：列表忽略 frontmatter 章节不一致的版本",
-      "diff_stat": {"files": 14, "insertions": 146, "deletions": 19},
-      "implementation_modified": ["build/scripts/candidate_version_archive.py"]
+      "diff_stat": {
+        "files": 14,
+        "insertions": 146,
+        "deletions": 19
+      },
+      "implementation_modified": [
+        "build/scripts/candidate_version_archive.py"
+      ]
+    },
+    {
+      "name": "docs/ruleset-proof",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/ai-novel/pull/4",
+      "merge_commit": "4fc8e18",
+      "merged_at": "2026-12-02T12:04:00Z",
+      "commits": [
+        "dc618bf"
+      ],
+      "scope": "记录并验证 main Ruleset",
+      "diff_stat": {
+        "files": 1,
+        "insertions": 14,
+        "deletions": 0
+      }
     }
   ],
   "test_result": {
@@ -58,8 +98,16 @@
   "tdd": {
     "mode": "tdd-real",
     "entries": [
-      {"test": "test_baseline_version_is_not_restorable", "red_at": "2026-12-02T09:44:02Z", "green_at": "2026-12-02T09:44:03Z"},
-      {"test": "test_list_skips_chapter_mismatch", "red_at": "2026-12-02T11:54:56.503533Z", "green_at": "2026-12-02T11:54:58.026351Z"}
+      {
+        "test": "test_baseline_version_is_not_restorable",
+        "red_at": "2026-12-02T09:44:02Z",
+        "green_at": "2026-12-02T09:44:03Z"
+      },
+      {
+        "test": "test_list_skips_chapter_mismatch",
+        "red_at": "2026-12-02T11:54:56.503533Z",
+        "green_at": "2026-12-02T11:54:58.026351Z"
+      }
     ],
     "retrofit_tests": 6
   },
@@ -72,15 +120,44 @@
   "ci": {
     "workflow": ".github/workflows/tests.yml",
     "runs": [
-      {"id": 46854182147, "event": "pull_request", "conclusion": "success"},
-      {"id": 46854237096, "event": "push", "conclusion": "success"},
-      {"id": 46876090335, "event": "pull_request", "conclusion": "success"},
-      {"id": 46876188823, "event": "push", "conclusion": "success"}
+      {
+        "id": 46854182147,
+        "event": "pull_request",
+        "conclusion": "success"
+      },
+      {
+        "id": 46854237096,
+        "event": "push",
+        "conclusion": "success"
+      },
+      {
+        "id": 46876090335,
+        "event": "pull_request",
+        "conclusion": "success"
+      },
+      {
+        "id": 46876188823,
+        "event": "push",
+        "conclusion": "success"
+      },
+      {
+        "id": 46877265690,
+        "event": "pull_request",
+        "conclusion": "success"
+      },
+      {
+        "id": 46877371684,
+        "event": "push",
+        "conclusion": "success"
+      }
     ]
   },
   "branch_protection": {
-    "status": "blocked",
-    "reason": "HTTP 403: private repo on free plan; upgrade or make public",
+    "status": "active",
+    "visibility": "public",
+    "ruleset_id": 28563594,
+    "required_check": "candidate-archive / governance",
+    "direct_push": "rejected (GH013)",
     "evidence": "reports/pilot/ai-novel/protection.json"
   },
   "known_gaps": [
