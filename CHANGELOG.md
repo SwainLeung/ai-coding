@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v2.2.0 · REQ-004 跨章节守卫（第二次真实 TDD）
+
+- AI novel [PR #3](https://github.com/SwainLeung/ai-novel/pull/3) 合入（`2c2095b`）：`list_candidate_versions` 跳过 frontmatter `chapter` 与请求章节不一致的版本。
+- 真实 RED→GREEN：`11:54:56.503533Z` RED（错误章节被列入）→ `11:54:58.026351Z` GREEN（8/8）。
+- 新增 REQ-004 场景/任务/链路、oracle BR-005 与 GS-007、决策记录；变异扩到 7 个并全部杀死（7/7）。
+- `evidence/tdd.json` 现有 2 条真实红绿；`evidence/retrofit.json` 仍保留 6 项历史 retrofit。
+- AI novel CI 在 PR 与 main push 上各跑一次，均成功（46876090335 / 46876188823）。
+
 ## 2026-12-02 · v2.1.0 · GAP-001 真实 TDD 修复与 AI novel CI
 
 - AI novel [PR #2](https://github.com/SwainLeung/ai-novel/pull/2) 合入（`b4b17f7`）：`restore_candidate_draft` 拒绝 `baseline` 并抛 `PermissionError`，`expectedFailure` 转硬断言。

@@ -54,23 +54,23 @@
 
 | 新增 | 内容 |
 |---|---|
-| `build/scripts/test_candidate_archive_contract.py` | 黑盒契约测试（7 项） |
-| `governance/changes/PILOT-AINOVEL-001/spec.json` | L2 规范：3 条 REQ，标注 GAP-001 |
+| `build/scripts/test_candidate_archive_contract.py` | 黑盒契约测试（8 项） |
+| `governance/changes/PILOT-AINOVEL-001/spec.json` | L2 规范：4 条 REQ（含 REQ-004 章节一致性） |
 | `.../ddd.json` | `novel.candidate-archive` 上下文与不变量 |
-| `.../features/candidate-archive.feature` + `steps.py` | 4 个 Gherkin 场景（1 个 `@xfail`） |
-| `.../tasks.json` + `trace.json` | 任务与追踪链，REQ-002 标为 gap |
+| `.../features/candidate-archive.feature` + `steps.py` | 5 个 Gherkin 场景（无 xfail） |
+| `.../tasks.json` + `trace.json` | 4 个任务 / 4 条链路，全部 covered |
 | `.../README.md` | 补丁范围、缺口与关闭方式 |
 
 实测：
 
 ```text
-Ran 7 tests in 0.25s
-OK                           # 7 pass（GAP-001 已修复）
+Ran 8 tests in 0.28s
+OK                           # 8 pass（GAP-001 + REQ-004 已修复）
 ```
 
-GAP-001 已按真实 TDD 修复：先移除 `expectedFailure` 得到 RED（baseline 恢复成功），再在 `restore_candidate_draft` 拒绝 `baseline` 并抛 `PermissionError`，测试转 GREEN；`evidence/tdd.json` 记录 09:44:02Z→09:44:03Z 的红绿，其余 6 项仍为 retrofit。
+GAP-001 已按真实 TDD 修复：先移除 `expectedFailure` 得到 RED（baseline 恢复成功），再在 `restore_candidate_draft` 拒绝 `baseline` 并抛 `PermissionError`，测试转 GREEN；`evidence/tdd.json` 记录 09:44:02Z→09:44:03Z 的红绿，另 REQ-004（跨章节混入）也走真实红绿（11:54:56→11:54:58）；其余 6 项仍为 retrofit。
 
-就绪度：采纳包 **9/9**，变异测试 **6/6 = 1.0**（阈值 0.90，临时副本）；CI 已新增，PR/主分支两次运行均成功。
+就绪度：采纳包 **9/9**，变异测试 **7/7 = 1.0**（阈值 0.90，临时副本）；CI 已新增，PR/主分支共四次运行均成功。
 
 证据：`reports/pilot/ai-novel/transplant.json`。
 

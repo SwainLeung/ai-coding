@@ -1,6 +1,6 @@
 {
-  "schema_version": "vibe-delivery-transplant@1.1.0",
-  "generated_at": "2026-12-02T09:55:00Z",
+  "schema_version": "vibe-delivery-transplant@1.2.0",
+  "generated_at": "2026-12-02T12:00:00Z",
   "target": "D:\\AI novel",
   "base_commit": "811b887",
   "branches": [
@@ -24,21 +24,32 @@
       "scope": "修复 GAP-001：baseline 不可恢复；新增 CI",
       "diff_stat": {"files": 12, "insertions": 189, "deletions": 101},
       "implementation_modified": ["build/scripts/candidate_version_archive.py"]
+    },
+    {
+      "name": "fix/chapter-mismatch-guard",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/ai-novel/pull/3",
+      "merge_commit": "2c2095b",
+      "merged_at": "2026-12-02T11:58:00Z",
+      "commits": ["eef7254"],
+      "scope": "REQ-004：列表忽略 frontmatter 章节不一致的版本",
+      "diff_stat": {"files": 14, "insertions": 146, "deletions": 19},
+      "implementation_modified": ["build/scripts/candidate_version_archive.py"]
     }
   ],
   "test_result": {
-    "total": 7,
-    "passed": 7,
+    "total": 8,
+    "passed": 8,
     "expected_failures": 0,
     "failed": 0,
-    "elapsed_seconds": 0.25,
+    "elapsed_seconds": 0.28,
     "runner": "unittest",
-    "output": "Ran 7 tests — OK"
+    "output": "Ran 8 tests — OK"
   },
   "mutation": {
     "target": "build/scripts/candidate_version_archive.py",
-    "total": 6,
-    "killed": 6,
+    "total": 7,
+    "killed": 7,
     "survived": 0,
     "score": 1.0,
     "threshold": 0.9,
@@ -46,10 +57,10 @@
   },
   "tdd": {
     "mode": "tdd-real",
-    "red_at": "2026-12-02T09:44:02Z",
-    "green_at": "2026-12-02T09:44:03Z",
-    "red_failure": "baseline restore succeeded -> ValueError(identical)",
-    "green_result": "7 tests OK",
+    "entries": [
+      {"test": "test_baseline_version_is_not_restorable", "red_at": "2026-12-02T09:44:02Z", "green_at": "2026-12-02T09:44:03Z"},
+      {"test": "test_list_skips_chapter_mismatch", "red_at": "2026-12-02T11:54:56.503533Z", "green_at": "2026-12-02T11:54:58.026351Z"}
+    ],
     "retrofit_tests": 6
   },
   "package_readiness": {
@@ -62,7 +73,9 @@
     "workflow": ".github/workflows/tests.yml",
     "runs": [
       {"id": 46854182147, "event": "pull_request", "conclusion": "success"},
-      {"id": 46854237096, "event": "push", "conclusion": "success"}
+      {"id": 46854237096, "event": "push", "conclusion": "success"},
+      {"id": 46876090335, "event": "pull_request", "conclusion": "success"},
+      {"id": 46876188823, "event": "push", "conclusion": "success"}
     ]
   },
   "branch_protection": {
@@ -73,12 +86,12 @@
   "known_gaps": [
     {
       "id": "GAP-002",
-      "rule": "其余 6 项测试的完整 RED→GREEN 历史",
+      "rule": "历史 6 项测试的完整 RED→GREEN 历史",
       "status": "retrofit",
-      "close_action": "下一次真实变更逐项补 RED→GREEN，替换 evidence/retrofit.json"
+      "close_action": "后续真实变更继续逐项补 RED→GREEN；不伪造历史"
     }
   ],
-  "human_effort_hours": 3.0,
+  "human_effort_hours": 3.5,
   "false_positives": 0,
-  "rollback": "两个 PR 均可 revert；实现改动仅 ~5 行（load_version 增字段 + restore 拒绝 baseline）"
+  "rollback": "三个 PR 均可 revert；实现改动累计约 8 行"
 }

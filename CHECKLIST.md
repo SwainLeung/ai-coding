@@ -34,6 +34,7 @@
 | VD-028 | GAP-001 真实 TDD 修复 | delivery-lead | done | VD-027 | RED 09:44:02Z → GREEN 09:44:03Z；7/7；变异 6/6；PR #2 合入 b4b17f7 | `https://github.com/SwainLeung/ai-novel/pull/2`, `reports/pilot/ai-novel/transplant.json` | - |
 | VD-029 | AI novel 最小 CI | delivery-lead | done | VD-028 | tests.yml 跑 4 个测试脚本；PR/main 两次运行成功 | `.github/workflows/tests.yml`, `reports/pilot/ai-novel/transplant.json` | 分支保护待计划升级 |
 | VD-030 | AI novel 分支保护评估 | delivery-lead | done | VD-029 | 私有 + 免费，Ruleset API 403；CI 会失败但 main 仍可直推 | `reports/pilot/ai-novel/protection.json` | 升级 Pro 或转 public |
+| VD-031 | REQ-004 跨章节守卫（第二次真实 TDD） | delivery-lead | done | VD-030 | RED 11:54:56Z → GREEN 11:54:58Z；8/8 测试；变异 7/7；PR #3 合入 2c2095b | `https://github.com/SwainLeung/ai-novel/pull/3`, `reports/pilot/ai-novel/transplant.json` | 继续补历史 retrofit |
 
 ## 当前阻断/风险
 
