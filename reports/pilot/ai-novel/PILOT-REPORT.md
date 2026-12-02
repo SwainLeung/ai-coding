@@ -48,11 +48,11 @@
 
 ## 采纳补丁（AI novel 仓库，仅新增文件）
 
-分支 `pilot/gate-adoption`（基于 `811b887`），两个提交 `6d0c367`、`f0f3668`，**共 9 个新增文件 / 408 行，0 删除，未修改业务实现**。
+分支 `pilot/gate-adoption`（基于 `811b887`），三个提交 `6d0c367`、`f0f3668`、`6f4ef12`，**共 17 个新增文件 / 714 行，0 删除，未修改业务实现**。
 
 | 新增 | 内容 |
 |---|---|
-| `build/scripts/test_candidate_archive_contract.py` | 黑盒契约测试（4 项） |
+| `build/scripts/test_candidate_archive_contract.py` | 黑盒契约测试（7 项） |
 | `governance/changes/PILOT-AINOVEL-001/spec.json` | L2 规范：3 条 REQ，标注 GAP-001 |
 | `.../ddd.json` | `novel.candidate-archive` 上下文与不变量 |
 | `.../features/candidate-archive.feature` + `steps.py` | 4 个 Gherkin 场景（1 个 `@xfail`） |
@@ -62,13 +62,13 @@
 实测：
 
 ```text
-Ran 4 tests in 0.158s
-OK (expected failures=1)    # 3 pass + 1 expected failure
+Ran 7 tests in 0.247s
+OK (expected failures=1)    # 6 pass + 1 expected failure
 ```
 
 其中 `test_baseline_version_is_not_restorable` 是**真实的 RED**：目标实现当前允许恢复 baseline，测试以 `expectedFailure` 记录该缺口（GAP-001），不修改业务代码、不破坏现有测试。
 
-就绪度：采纳包 5/9（spec/ddd/features/tasks/trace），缺口 `tdd/oracle/truth_registry/decisions`。
+就绪度：采纳包 **9/9**（补 oracle/truth_registry/tdd/decisions/mutants），变异测试 **5/5 = 1.0**（阈值 0.90，运行在临时副本上）。
 
 证据：`reports/pilot/ai-novel/transplant.json`。
 

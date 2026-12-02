@@ -1,40 +1,54 @@
 {
   "schema_version": "vibe-delivery-pilot-readiness@1.0.0",
-  "generated_at": "2026-12-02T08:19:56Z",
+  "generated_at": "2026-12-02T09:24:46Z",
   "pilot_id": "ai-novel",
   "target": "D:\\AI novel",
   "branch": "pilot/gate-adoption",
   "dirty": false,
   "head": {
-    "sha": "f0f366827023",
+    "sha": "6f4ef12dffa8",
     "author": "swain",
-    "date": "2026-12-02T16:19:17+08:00",
-    "subject": "docs(governance): add task plan for candidate archive patch",
+    "date": "2026-12-02T17:23:21+08:00",
+    "subject": "test(governance): complete adoption evidence (oracle/mutants/decision)",
     "files": [
-      "governance/changes/PILOT-AINOVEL-001/tasks.json"
+      "build/scripts/test_candidate_archive_contract.py",
+      "governance/changes/PILOT-AINOVEL-001/decisions/DECISION-2026-12-02-RETROFIT-001.json",
+      "governance/changes/PILOT-AINOVEL-001/evidence/tdd.json",
+      "governance/changes/PILOT-AINOVEL-001/mutants.json",
+      "governance/changes/PILOT-AINOVEL-001/oracle/api-contract.json",
+      "governance/changes/PILOT-AINOVEL-001/oracle/business-rules.json",
+      "governance/changes/PILOT-AINOVEL-001/oracle/golden-samples.jsonl",
+      "governance/changes/PILOT-AINOVEL-001/oracle/protected-rules.md",
+      "governance/changes/PILOT-AINOVEL-001/oracle/truth-oracle.json"
     ],
-    "files_changed": 1,
-    "insertions": 32,
+    "files_changed": 9,
+    "insertions": 306,
     "deletions": 0
   },
-  "signals": [],
-  "computed_tier": "T1",
+  "signals": [
+    "api_contract"
+  ],
+  "computed_tier": "T2",
   "tier_reasons": [
-    "行为变更，落在 T1 上限内（文件 0 / 行 32）"
+    "命中受保护信号 ['api_contract']"
   ],
   "required_gates": [
     "G-META-01",
     "G-TIER-01",
     "G-SPEC-L1",
     "G-SPEC-L2",
+    "G-SPEC-L3",
     "G-DDD-01",
     "G-BDD-01",
     "G-TDD-01",
     "G-TRACE-01",
+    "G-ORACLE-01",
+    "G-MUT-01",
     "G-COST-01",
-    "G-COST-02"
+    "G-COST-02",
+    "G-REVIEW-01"
   ],
-  "required_gate_count": 10,
+  "required_gate_count": 14,
   "artifacts": {
     "spec": false,
     "ddd": false,
@@ -53,7 +67,7 @@
     "status": "warn",
     "stage": "executing",
     "generated_at": "2026-09-07T10:38:35Z",
-    "age_hours": 2061.7,
+    "age_hours": 2062.8,
     "ttl_hours": 24,
     "fresh": false
   },
@@ -74,14 +88,9 @@
       "id": "PILOT-AINOVEL-001",
       "tier": "T2",
       "retrofit": true,
-      "artifacts_found": 5,
+      "artifacts_found": 9,
       "artifacts_total": 9,
-      "gaps": [
-        "tdd",
-        "oracle",
-        "truth_registry",
-        "decisions"
-      ]
+      "gaps": []
     }
   ],
   "ci": false,

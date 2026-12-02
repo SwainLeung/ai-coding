@@ -28,7 +28,8 @@
 | VD-022 | AI novel 只读试点评估 | delivery-lead | done | VD-021 | T2 判定、0/9 产物、STATUS 过期、测试可执行（2 项 PASS） | `reports/pilot/ai-novel/readiness.json`, `PILOT-REPORT.md` | 选中首个真实小变更 |
 | VD-023 | 转 public 后启用 main Ruleset 并 PR 验证 | delivery-lead | done | VD-022 | Ruleset 生效；直推被拒；PR #1 检查通过后合入 | `reports/branch-protection.json`, `reports/ruleset-pr-proof.md` | - |
 | VD-024 | AI novel 影子 T2 包（不改目标仓库） | delivery-lead | done | VD-022 | 14/14 门禁、变异 6/6、0.06s；包级真值/变异配置 | `examples/PILOT-AINOVEL-001-candidate-archive/`, `reports/pilot/ai-novel/gate-run.json`, `metrics.json` | 移植进 AI novel 真实变更 |
-| VD-025 | AI novel 采纳补丁（仅新增 spec/feature/tests） | delivery-lead | done | VD-024 | 分支 pilot/gate-adoption：9 文件/408 行、0 删除；3 pass + 1 expected failure；GAP-001 记录 | `D:\AI novel\governance\changes\PILOT-AINOVEL-001/`, `reports/pilot/ai-novel/transplant.json` | 修 GAP-001 并补 tdd/oracle |
+| VD-025 | AI novel 采纳补丁（仅新增 spec/feature/tests） | delivery-lead | done | VD-024 | 分支 pilot/gate-adoption：17 文件/714 行、0 删除；7 测试 6 pass+1 xfail；GAP-001 记录 | `D:\AI novel\governance\changes\PILOT-AINOVEL-001/`, `reports/pilot/ai-novel/transplant.json` | 修 GAP-001 并转硬断言 |
+| VD-026 | 采纳包补齐 oracle/mutants/tdd/decisions（9/9） | delivery-lead | done | VD-025 | 4 份真值+登记；变异 5/5=1.0；retrofit tdd 显式标记 | `D:\AI novel\governance\changes\PILOT-AINOVEL-001\oracle\`, `mutants.json`, `reports/pilot/ai-novel/metrics.json` | 下次真实变更补 RED→GREEN |
 
 ## 当前阻断/风险
 
