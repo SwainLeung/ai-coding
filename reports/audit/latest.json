@@ -1,8 +1,8 @@
 {
   "schema_version": "vibe-delivery-ledger@1.0.0",
   "project_id": "vibe-delivery",
-  "run_id": "20261202T062358Z-adbbf7",
-  "generated_at": "2026-12-02T06:23:58Z",
+  "run_id": "20261202T062601Z-f265ef",
+  "generated_at": "2026-12-02T06:26:01Z",
   "status": "pass",
   "verdict": {
     "overall": "pass",
@@ -18,9 +18,9 @@
     "gate_pass": 14,
     "gate_warn": 0,
     "gate_fail": 0,
-    "issues": 2,
+    "issues": 1,
     "gate_issues": 0,
-    "adoption_gaps": 2,
+    "adoption_gaps": 1,
     "mutation_score": 1.0,
     "mutation_killed": 6,
     "mutation_total": 6,
@@ -39,7 +39,7 @@
       "T2": 900
     },
     "change_status": "pass",
-    "checks": 816,
+    "checks": 810,
     "check_fail": 0,
     "check_warn": 0,
     "workbook_findings": 0,
@@ -268,7 +268,7 @@
     {
       "sheet": "09_问题台账",
       "owner": "delivery-lead",
-      "checks": 42,
+      "checks": 36,
       "fail": 0,
       "warn": 0,
       "findings": []
@@ -518,13 +518,13 @@
   },
   "workbook": {
     "path": "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx",
-    "sha256": "197b788ed819aa3368754be88d776d5d8e9fc6ec332af2c877a03c98b96ca913",
+    "sha256": "c744f0e8adedafba1f0bc25212f9c641ba42459e79693fb4054ab75e19ada554",
     "sheets": 13
   },
   "reconciliation": {
     "status": "matched",
-    "workbook_sha256": "197b788ed819aa3368754be88d776d5d8e9fc6ec332af2c877a03c98b96ca913",
-    "checked_at": "2026-12-02T06:23:58Z",
+    "workbook_sha256": "c744f0e8adedafba1f0bc25212f9c641ba42459e79693fb4054ab75e19ada554",
+    "checked_at": "2026-12-02T06:26:01Z",
     "evidence_ref": "reports/reconciliation.json"
   }
 }
