@@ -44,6 +44,7 @@
 | VD-038 | SSOT 转 public 后启用 Ruleset | delivery-lead | done | VD-037 | ruleset 28565722；必需检查 test；直推 GH013 拒绝；PR #2 合入 df063ea | `reports/pilot/ssot/transplant.json` | - |
 | VD-039 | 盘点纳入 AI novel / SSOT 两个试点 | delivery-lead | done | VD-038 | 04 三行、07/11 增行；832 项检查；43 tests | `artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx`, `src/vibe_delivery/inventory.py` | - |
 | VD-040 | 试点成本基线估算器 | delivery-lead | done | VD-039 | SSOT T1 1.0h/0.125s 入配置；估算器 5 项测试；脚手架附带估算 | `config/estimates.json`, `scripts/estimate_change.py`, `docs/ESTIMATION.md` | 新试点后回填基线 |
+| VD-041 | 估算系数校准闭环 | delivery-lead | done | VD-040 | 残差 +14.4%/+3.1%；系数 1.05；平均绝对残差 8.8%；3 项测试 | `scripts/calibrate_estimates.py`, `tests/test_calibrate.py` | 样本 ≥3 后重跑 |
 
 ## 当前阻断/风险
 
@@ -51,7 +52,7 @@
 - **试点已关闭**：AI novel 采纳包 9/9、两次真实 TDD（GAP-001/REQ-004）、8 测试/7 变异、CI + Ruleset、回滚演练；历史 6 项 retrofit 已接受为例外。
 - **分支保护已生效**：Ruleset `main-protection`（PR + `candidate-archive / governance` + 禁强推/删除，无绕过角色）。
 - 历史：首轮 MUT-06 存活导致 `blocked`（0.833 < 0.90），已通过补测试关闭；完整记录见 `CHANGELOG.md` 与历史 run 账本。
-- 工具链：800+ 项结构检查 0 失败，48 个测试全绿，治理契约自检 15/15。
+- 工具链：800+ 项结构检查 0 失败，51 个测试全绿，治理契约自检 15/15。
 
 ## 下一动作
 

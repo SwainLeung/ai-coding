@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v2.7.1 · 估算系数校准
+
+- 新增 `src/vibe_delivery/calibrate.py` + `scripts/calibrate_estimates.py`：按试点实测计算原始预测、残差与聚合系数，默认 dry-run，`--write` 才更新。
+- 两个基线原始残差：SSOT **+14.4%**、AI novel **+3.1%**；聚合建议 `1.054`，取 `calibration_factor=1.05`，平均绝对残差 **8.8%**。
+- `estimate()` 应用校准系数：SSOT 规模 T1 估算由 0.87h → **0.92h**，更贴近实测 1.0h。
+- 新增 3 项校准测试（48 → 51）；`docs/ESTIMATION.md` 增加校准命令与解读。
+
 ## 2026-12-02 · v2.7.0 · 试点成本基线估算器
 
 - 新增 `config/estimates.json`：记录 `SSOT-T1`（1.0h / 0.125s / 10 tests / 2 文件）与 `AINOVEL-T2`（3.5h / 0.25s）基线及系数。
