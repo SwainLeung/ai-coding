@@ -115,6 +115,35 @@ def status_freshness(root: Path) -> dict:
         return {"present": True, "error": str(exc)}
 
 
+def scan_change_packages(root: Path) -> list[dict]:
+    """发现目标仓库内的采纳补丁（governance/changes/<id>/manifest.json）。"""
+    base = root / "governance" / "changes"
+    if not base.is_dir():
+        return []
+    packages = []
+    for directory in sorted(base.iterdir()):
+        manifest = directory / "manifest.json"
+        if not manifest.is_file():
+            continue
+        try:
+            data = json.loads(manifest.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        artifacts = {key: (directory / rel).exists() for rel, key in ARTIFACTS.items()}
+        packages.append(
+            {
+                "path": str(directory.relative_to(root)),
+                "id": data.get("id", directory.name),
+                "tier": data.get("declared_tier"),
+                "retrofit": bool(data.get("retrofit")),
+                "artifacts_found": sum(1 for v in artifacts.values() if v),
+                "artifacts_total": len(ARTIFACTS),
+                "gaps": [k for k, v in artifacts.items() if not v],
+            }
+        )
+    return packages
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Read-only pilot readiness audit for a real repository.")
     parser.add_argument("--root", required=True)
@@ -148,6 +177,7 @@ def main(argv: list[str] | None = None) -> int:
 
     tests = count_tests(target)
     governance = status_freshness(target)
+    change_packages = scan_change_packages(target)
     readiness = {
         "schema_version": "vibe-delivery-pilot-readiness@1.0.0",
         "generated_at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
@@ -166,6 +196,7 @@ def main(argv: list[str] | None = None) -> int:
         "readiness_ratio": round(found / len(ARTIFACTS), 2),
         "governance": governance,
         "tests": tests,
+        "change_packages": change_packages,
         "ci": (target / ".github" / "workflows").is_dir(),
         "docs": {
             "readme": (target / "README.md").is_file(),
@@ -190,14 +221,25 @@ def main(argv: list[str] | None = None) -> int:
         f"- 结构化产物：{found}/{len(ARTIFACTS)}（{readiness['readiness_ratio']:.0%}）",
         f"- 治理状态：{governance.get('status')} / 生成于 {governance.get('generated_at')}（{governance.get('age_hours')}h，TTL {governance.get('ttl_hours')}h，fresh={governance.get('fresh')}）",
         f"- 测试文件：Python {tests['python_test_files']} / JS {tests['js_test_files']}；CI：{readiness['ci']}",
+        f"- 采纳补丁：{len(change_packages)} 个",
         "",
-        "## 缺失产物",
-        "",
-        "、".join(gaps) if gaps else "无",
-        "",
+    ]
+    for package in change_packages:
+        md += [
+            f"### {package['id']}（{'retrofit' if package['retrofit'] else 'standard'}，{package['tier']}）",
+            "",
+            f"- 产物：{package['artifacts_found']}/{package['artifacts_total']}",
+            f"- 缺口：{'、'.join(package['gaps']) if package['gaps'] else '无'}",
+            "",
+        ]
+    md += [
         "## 结论",
         "",
-        "当前不具备直接接入 T2 门禁的条件；需先补规范、场景、追踪与真值证据。" if gaps else "可试点接入。",
+        (
+            "目标仓库存在采纳补丁；仍需补 TDD/真值/变异证据才能通过完整 T2 门禁。"
+            if change_packages
+            else ("当前不具备直接接入 T2 门禁的条件；需先补规范、场景、追踪与真值证据。" if gaps else "可试点接入。")
+        ),
         "",
     ]
     (out_dir / "readiness.md").write_text("\n".join(md), encoding="utf-8")

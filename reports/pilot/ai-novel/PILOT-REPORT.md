@@ -46,6 +46,32 @@
 | 变异 | 无 | 至少覆盖资金/状态类规则 |
 | 签核 | 无 decisions | T2 变更的 accepted 决策记录 |
 
+## 采纳补丁（AI novel 仓库，仅新增文件）
+
+分支 `pilot/gate-adoption`（基于 `811b887`），两个提交 `6d0c367`、`f0f3668`，**共 9 个新增文件 / 408 行，0 删除，未修改业务实现**。
+
+| 新增 | 内容 |
+|---|---|
+| `build/scripts/test_candidate_archive_contract.py` | 黑盒契约测试（4 项） |
+| `governance/changes/PILOT-AINOVEL-001/spec.json` | L2 规范：3 条 REQ，标注 GAP-001 |
+| `.../ddd.json` | `novel.candidate-archive` 上下文与不变量 |
+| `.../features/candidate-archive.feature` + `steps.py` | 4 个 Gherkin 场景（1 个 `@xfail`） |
+| `.../tasks.json` + `trace.json` | 任务与追踪链，REQ-002 标为 gap |
+| `.../README.md` | 补丁范围、缺口与关闭方式 |
+
+实测：
+
+```text
+Ran 4 tests in 0.158s
+OK (expected failures=1)    # 3 pass + 1 expected failure
+```
+
+其中 `test_baseline_version_is_not_restorable` 是**真实的 RED**：目标实现当前允许恢复 baseline，测试以 `expectedFailure` 记录该缺口（GAP-001），不修改业务代码、不破坏现有测试。
+
+就绪度：采纳包 5/9（spec/ddd/features/tasks/trace），缺口 `tdd/oracle/truth_registry/decisions`。
+
+证据：`reports/pilot/ai-novel/transplant.json`。
+
 ## 影子 T2 包实测（PILOT-AINOVEL-001）
 
 为验证“这套门禁能否承载该模块”，在不修改 AI novel 目标仓库的前提下，针对 `candidate_version_archive` 的“版本号 / 恢复权限 / 版本对比”三个边界建立影子包 `examples/PILOT-AINOVEL-001-candidate-archive/`（最小参考实现，非目标仓库代码副本）。

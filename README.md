@@ -106,7 +106,7 @@ MIT © 2026 SwainLeung。完整文本见 [LICENSE](LICENSE)。
 
 | ID | 问题 | 风险 | 负责人 | 截止 |
 |---|---|---|---|---|
-| A-002 | 真实项目试点进行中：`D:\AI novel` 只读评估完成（T2 / 0/9 结构化产物 / 无 CI） | 中 | delivery-lead | 2026-12-31 |
+| A-002 | 真实项目试点进行中：AI novel 采纳补丁已提交（9 文件/408 行，5/9 产物，GAP-001 待修） | 中 | delivery-lead | 2026-12-31 |
 
 已关闭：F-001（MUT-06 存活）、F-002（REQ-004 无场景）、F-003（`coupon_clock.py` 未追踪）、A-001（CI 未接入）、A-003（分支保护受限）。详见 `CHECKLIST.md`、`CHANGELOG.md` 与 Excel `09_问题台账`。
 
