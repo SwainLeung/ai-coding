@@ -1,0 +1,51 @@
+{
+  "schema_version": "vibe-delivery-transplant@1.0.0",
+  "generated_at": "2026-12-02T12:40:00Z",
+  "target": "D:\\SSOT",
+  "repo": "SwainLeung/SSOT",
+  "visibility": "public",
+  "base_commit": "aaabd6b",
+  "branches": [
+    {
+      "name": "pilot/ssot-001-wildcard-escape",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/SSOT/pull/1",
+      "merge_commit": "a034d10",
+      "scope": "拒绝 wildcard root 逃逸仓库根；新增 T1 治理包",
+      "diff_stat": {"files": 10, "insertions": 220, "deletions": 4},
+      "implementation_modified": ["src/ssot_guard/copy_policy.py"]
+    },
+    {
+      "name": "docs/ssot-ruleset",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/SSOT/pull/2",
+      "merge_commit": "df063ea",
+      "scope": "记录并验证 main Ruleset",
+      "diff_stat": {"files": 1, "insertions": 8, "deletions": 0}
+    }
+  ],
+  "tier": "T1",
+  "required_gates": 10,
+  "tests": {"total": 10, "passed": 10, "seconds": 0.125},
+  "tdd": {
+    "mode": "tdd-real",
+    "test": "test_wildcard_target_root_cannot_escape_repository",
+    "red_at": "2026-12-02T12:34:31.683652Z",
+    "green_at": "2026-12-02T12:34:41.953600Z",
+    "red_failure": "ValueError instead of CopyPolicyError",
+    "green_result": "10 tests OK"
+  },
+  "ci": {
+    "workflow": ".github/workflows/ci.yml",
+    "runs": [46882623714, 46882936604, 46883036070]
+  },
+  "branch_protection": {
+    "status": "active",
+    "ruleset_id": 28565722,
+    "required_check": "test",
+    "direct_push": "rejected (GH013)"
+  },
+  "human_effort_hours": 1.0,
+  "false_positives": 0,
+  "rollback": "revert a034d10 即可；实现改动约 15 行"
+}
