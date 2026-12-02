@@ -16,8 +16,8 @@ ADOPTION_GAPS = [
     {
         "id": "A-002",
         "title": "真实项目试点：AI novel 已启动",
-        "detail": "目标仓库只读评估 T2/0-9 产物；影子 T2 包 PILOT-AINOVEL-001 已 14/14 通过、变异 6/6、门禁 0.06s，但尚未移植进 AI novel",
-        "fix": "把影子包的 spec/场景/证据移植进 AI novel 真实变更，用真实实现替换影子 src，记录耗时/误报/人工接管",
+        "detail": "影子 T2 包已 14/14；采纳补丁已提交到 AI novel 分支 pilot/gate-adoption（9 文件/408 行，仅新增，3 pass + 1 expected failure），GAP-001 baseline 可恢复",
+        "fix": "在 AI novel 修 GAP-001（拒恢复 baseline）并补 tdd/oracle/decisions，使采纳包从 5/9 到 9/9",
         "owner": "delivery-lead",
         "risk": "中",
         "due": "2026-12-31",

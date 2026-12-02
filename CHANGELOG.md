@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v1.9.0 · AI novel 采纳补丁（仅新增，不改实现）
+
+- 在 `D:\AI novel` 分支 `pilot/gate-adoption`（基于 `811b887`）新增 9 个文件 / 408 行，0 删除，未修改 `candidate_version_archive.py`。
+- 新增黑盒契约测试 `build/scripts/test_candidate_archive_contract.py`：3 pass + 1 expected failure（0.158s）。
+- 新增 `governance/changes/PILOT-AINOVEL-001/`：L2 spec、DDD、4 个 Gherkin 场景、任务、追踪链与 README。
+- 发现真实缺口 **GAP-001**：`restore_candidate_draft` 未拒绝 `baseline`；测试以 `expectedFailure` 记录，待实现修正后转硬断言。
+- `pilot_audit.py` 支持发现目标仓库内 `governance/changes/*/manifest.json`；采纳包就绪度 5/9（缺 tdd/oracle/truth_registry/decisions）。
+
 ## 2026-12-02 · v1.8.0 · 外部变更包支持与 AI novel 影子 T2 包
 
 - 门禁支持**包级**真值与变异配置：`<package>/oracle/truth-oracle.json`、`<package>/mutants.json` 优先于全局配置，变更包可自带证据而不改仓库级设置。

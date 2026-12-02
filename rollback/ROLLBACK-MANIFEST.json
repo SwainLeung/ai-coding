@@ -1,9 +1,9 @@
 {
   "schema_version": "vibe-delivery-rollback@1.0.0",
   "project_id": "vibe-delivery",
-  "created_at": "2026-12-02T08:02:35Z",
+  "created_at": "2026-12-02T08:20:55Z",
   "baseline": "VIBE_DELIVERY-baseline-20261202.zip",
-  "baseline_sha256": "677a0c96b4bd10dfe918418f97013d62ff756fa8e0d47a150714f4d083c9792c",
+  "baseline_sha256": "bffae1f4b252760c302aaf655f58f40d7a89106bfe60dee60cad908efaf87a9d",
   "file_count": 128,
   "excluded": [
     "config/*.local.json",
@@ -94,7 +94,7 @@
     },
     {
       "path": "src/vibe_delivery/inventory.py",
-      "sha256": "10f4aba2c384b96287e26be3091b7c53f98163b2f8f7f43d2ac5beee9bbd9b5c"
+      "sha256": "0b4e2dab23b24aa01b2743c321fa7cb40a592524051ebd5fd25ef057a6f60077"
     },
     {
       "path": "src/vibe_delivery/ledger.py",
@@ -166,7 +166,7 @@
     },
     {
       "path": "scripts/pilot_audit.py",
-      "sha256": "7256a4b959efc7a8cb37d34be2f38e66394bc4467a4d1b5bf51f66a4deacc0b5"
+      "sha256": "dd7184f4faecc404594b2a09822928b59e89bf0098efe35518bf9d8758df40a9"
     },
     {
       "path": "scripts/register_project.py",
@@ -214,7 +214,7 @@
     },
     {
       "path": "docs/CI.md",
-      "sha256": "2cccb8e0de912c9260f1effc3fdee58e986d849ac15c21817cbf7e0c073d64fb"
+      "sha256": "761156caf3497f8df7aa86cf0fdd2b64b1d635a4bf55fa2acfc6d2696783a6a6"
     },
     {
       "path": "docs/EXCEL-STANDARD.md",
@@ -410,7 +410,7 @@
     },
     {
       "path": "examples/PILOT-AINOVEL-001-candidate-archive/evidence/tdd.json",
-      "sha256": "cb8b1f6d1b06995039c8d4ad02a987e61aa9bd76aea34febdb32761ddcba7e95"
+      "sha256": "e3ad077037de3e64b6c9256942ea0c2efaf36fe6f4fcaf0d37f6103dae3062b0"
     },
     {
       "path": "examples/PILOT-AINOVEL-001-candidate-archive/evidence/timeline.json",
@@ -450,7 +450,7 @@
     },
     {
       "path": "examples/PILOT-AINOVEL-001-candidate-archive/oracle/truth-oracle.json",
-      "sha256": "08734038037b8e78d0f034f526ce1dc1bdac88200238dc27e83e57d022d1b632"
+      "sha256": "dc9f06f9ba8fae9a2773615cd5ceae528614d149866f13befa31b1ef39151135"
     },
     {
       "path": "examples/PILOT-AINOVEL-001-candidate-archive/spec.json",
@@ -474,11 +474,11 @@
     },
     {
       "path": "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx",
-      "sha256": "7c8ac82008987c81935c65f1ee0f585b8b161ead64e6882fbae7f6b49616e9bf"
+      "sha256": "f0bef1b6203812d6b33ae0ddd08533581e54eed5fb18749046c0842982532b7e"
     },
     {
       "path": "README.md",
-      "sha256": "1f1a244fafe348556f59bcdd72939755b92cc8ba89dfc89d5e1a0271d09e8e36"
+      "sha256": "74b4b7a670cef05d11a45b70b9c205b7f2ed3f54e5eee0a8ee559a77b5cfd176"
     },
     {
       "path": "AGENTS.md",
@@ -486,11 +486,11 @@
     },
     {
       "path": "CHECKLIST.md",
-      "sha256": "0e61ed65c7a0b12ec8e994fe957a6a03a44aac72c227d582de673b789127e6fd"
+      "sha256": "8577b788cb05e7087cf8f16dab35ba956eb4e631051b0930e92775df3761f9be"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "1bfce4237058341fbae0a8949413f33c73cc47b7a076131713bf8d36d20eed92"
+      "sha256": "a7bd7be1106afb2c38383e3ea8fff0c820e8a97bdaa24301a8f347951cf8f702"
     },
     {
       "path": "SECURITY.md",
@@ -498,19 +498,19 @@
     },
     {
       "path": "REPORT.md",
-      "sha256": "c400f50b8d8964019af35a8c74a155255ffe701c6a391ed7894c12613e30e060"
+      "sha256": "7f5b1fe2694ddb051a7d7d3a2430156ef129f95dc4b0bfd52a7d8b41551aae49"
     },
     {
       "path": "STATUS.json",
-      "sha256": "d65e3af9ac93daab5b95ba5d0abfb1d4dbd8742d3eb0016e9feae8725c2ac710"
+      "sha256": "e4bfa2f78ae859e9d5fcad2404acab5bae0d6522484de700517d088f25006b10"
     },
     {
       "path": "dashboard.html",
-      "sha256": "f18a70e66750778ca753f73952409800ab0f73a3fc8367f2b85df9d055bb85f5"
+      "sha256": "a9c4b1ede910019c80d18b66e9fbdf4fefd9c0071a4f0dc68df982b014b89d25"
     },
     {
       "path": "dashboard.json",
-      "sha256": "fd43349024ff19900770847acf27e950014c52d27ea12d79c8512755e4128d81"
+      "sha256": "7673ea17125a59bae7277097d073bfcd2072c2b95e34dfcc26de3dad8cc394f2"
     },
     {
       "path": "pyproject.toml",
