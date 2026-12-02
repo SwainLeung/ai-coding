@@ -2,6 +2,12 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v2.0.1 · AI novel 采纳包合并
+
+- [PR #1](https://github.com/SwainLeung/ai-novel/pull/1) 已 squash 合入 AI novel `main`（`47b139f`），分支已删除。
+- 合入后复跑 7 项契约测试：6 pass + 1 expected failure（0.251s）；`candidate_version_archive.py` 相对 `811b887` 无 diff。
+- 证据更新：`reports/pilot/ai-novel/transplant.json` 记录 PR、merge commit 与合并时间；A-002 同步。
+
 ## 2026-12-02 · v2.0.0 · AI novel 采纳包补齐到 9/9
 
 - 采纳包新增 `oracle/`（4 份真值 + 哈希登记）、`mutants.json`、`evidence/tdd.json`、`decisions/`，产物 **9/9**。
