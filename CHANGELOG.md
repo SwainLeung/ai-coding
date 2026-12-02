@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v2.0.0 · AI novel 采纳包补齐到 9/9
+
+- 采纳包新增 `oracle/`（4 份真值 + 哈希登记）、`mutants.json`、`evidence/tdd.json`、`decisions/`，产物 **9/9**。
+- 变异测试针对真实 `candidate_version_archive.py`：**5/5 杀死，分数 1.0**（运行在临时副本，未改源码）。
+- 契约测试扩到 7 项：6 pass + 1 expected failure（GAP-001），0.247s；新增 reviewer/note 与相同正文恢复的边界断言。
+- `seal_adoption.py` 生成 retrofit 证据：不伪造 RED，`tdd.json` 显式 `mode=retrofit`，仅 GAP-001 记录真实 RED。
+- 补丁累计：17 个新增文件 / 714 行 / 0 删除，业务实现未修改。
+
 ## 2026-12-02 · v1.9.0 · AI novel 采纳补丁（仅新增，不改实现）
 
 - 在 `D:\AI novel` 分支 `pilot/gate-adoption`（基于 `811b887`）新增 9 个文件 / 408 行，0 删除，未修改 `candidate_version_archive.py`。

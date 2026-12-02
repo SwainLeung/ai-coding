@@ -1,11 +1,13 @@
 {
   "schema_version": "vibe-delivery-transplant@1.0.0",
-  "generated_at": "2026-12-02T09:15:00Z",
+  "generated_at": "2026-12-02T09:45:00Z",
   "target": "D:\\AI novel",
   "branch": "pilot/gate-adoption",
   "base_commit": "811b887",
-  "commits": ["6d0c367", "f0f3668"],
-  "scope": "只新增 spec/feature/tests/task/trace；不改业务实现",
+  "commits": ["6d0c367", "f0f3668", "6f4ef12"],
+  "scope": "只新增规范/场景/测试/真值/证据；不改业务实现",
+  "diff_stat": {"files": 17, "insertions": 714, "deletions": 0},
+  "modified_implementation_files": [],
   "added_files": [
     "build/scripts/test_candidate_archive_contract.py",
     "governance/changes/PILOT-AINOVEL-001/README.md",
@@ -14,25 +16,41 @@
     "governance/changes/PILOT-AINOVEL-001/ddd.json",
     "governance/changes/PILOT-AINOVEL-001/tasks.json",
     "governance/changes/PILOT-AINOVEL-001/trace.json",
+    "governance/changes/PILOT-AINOVEL-001/mutants.json",
     "governance/changes/PILOT-AINOVEL-001/features/candidate-archive.feature",
-    "governance/changes/PILOT-AINOVEL-001/features/steps.py"
+    "governance/changes/PILOT-AINOVEL-001/features/steps.py",
+    "governance/changes/PILOT-AINOVEL-001/oracle/business-rules.json",
+    "governance/changes/PILOT-AINOVEL-001/oracle/api-contract.json",
+    "governance/changes/PILOT-AINOVEL-001/oracle/golden-samples.jsonl",
+    "governance/changes/PILOT-AINOVEL-001/oracle/protected-rules.md",
+    "governance/changes/PILOT-AINOVEL-001/oracle/truth-oracle.json",
+    "governance/changes/PILOT-AINOVEL-001/evidence/tdd.json",
+    "governance/changes/PILOT-AINOVEL-001/decisions/DECISION-2026-12-02-RETROFIT-001.json"
   ],
-  "modified_implementation_files": [],
-  "diff_stat": {"files": 9, "insertions": 408, "deletions": 0},
   "test_command": "cd D:\\AI novel\\build\\scripts && python test_candidate_archive_contract.py",
   "test_result": {
-    "passed": 3,
+    "total": 7,
+    "passed": 6,
     "expected_failures": 1,
     "failed": 0,
-    "elapsed_seconds": 0.158,
+    "elapsed_seconds": 0.247,
     "runner": "unittest",
-    "output": "Ran 4 tests in 0.158s — OK (expected failures=1)"
+    "output": "Ran 7 tests in 0.247s — OK (expected failures=1)"
+  },
+  "mutation": {
+    "target": "build/scripts/candidate_version_archive.py",
+    "total": 5,
+    "killed": 5,
+    "survived": 0,
+    "score": 1.0,
+    "threshold": 0.9,
+    "note": "变异体运行在临时副本上，未修改目标源码"
   },
   "package_readiness": {
     "package": "governance/changes/PILOT-AINOVEL-001",
-    "artifacts_found": 5,
+    "artifacts_found": 9,
     "artifacts_total": 9,
-    "gaps": ["tdd", "oracle", "truth_registry", "decisions"]
+    "gaps": []
   },
   "known_gaps": [
     {
@@ -44,18 +62,12 @@
     },
     {
       "id": "GAP-002",
-      "rule": "TDD 红绿证据",
+      "rule": "真实 RED→GREEN 历史",
       "status": "retrofit",
-      "close_action": "下一次真实变更按 RED→GREEN 记录 evidence/tdd.json"
-    },
-    {
-      "id": "GAP-003",
-      "rule": "真值与变异门禁",
-      "status": "retrofit",
-      "close_action": "移植 examples/PILOT-AINOVEL-001-candidate-archive 的 oracle 与 mutants"
+      "close_action": "下一次真实变更按 RED→GREEN 记录 evidence/tdd.json（当前显式标记 mode=retrofit）"
     }
   ],
-  "human_effort_hours": 2.0,
+  "human_effort_hours": 2.5,
   "false_positives": 0,
-  "rollback": "仅新增文件；回滚为删除该分支或 revert 两个提交，不影响业务代码"
+  "rollback": "仅新增文件；回滚为删除该分支或 revert 三个提交，不影响业务代码"
 }

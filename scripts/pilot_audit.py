@@ -36,7 +36,7 @@ ARTIFACTS = {
     "trace.json": "trace",
     "evidence/tdd.json": "tdd",
     "oracle": "oracle",
-    "config/truth-oracle.json": "truth_registry",
+    "oracle/truth-oracle.json": "truth_registry",
     "features": "features",
     "decisions": "decisions",
 }
