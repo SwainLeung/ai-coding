@@ -1,54 +1,56 @@
 {
-  "schema_version": "vibe-delivery-transplant@1.0.0",
-  "generated_at": "2026-12-02T09:45:00Z",
+  "schema_version": "vibe-delivery-transplant@1.1.0",
+  "generated_at": "2026-12-02T09:55:00Z",
   "target": "D:\\AI novel",
-  "branch": "pilot/gate-adoption",
-  "branch_state": "merged",
-  "pr": "https://github.com/SwainLeung/ai-novel/pull/1",
-  "merge_commit": "47b139f",
-  "merged_at": "2026-12-02T09:31:00Z",
   "base_commit": "811b887",
-  "commits": ["6d0c367", "f0f3668", "6f4ef12"],
-  "scope": "只新增规范/场景/测试/真值/证据；不改业务实现",
-  "diff_stat": {"files": 17, "insertions": 714, "deletions": 0},
-  "modified_implementation_files": [],
-  "added_files": [
-    "build/scripts/test_candidate_archive_contract.py",
-    "governance/changes/PILOT-AINOVEL-001/README.md",
-    "governance/changes/PILOT-AINOVEL-001/manifest.json",
-    "governance/changes/PILOT-AINOVEL-001/spec.json",
-    "governance/changes/PILOT-AINOVEL-001/ddd.json",
-    "governance/changes/PILOT-AINOVEL-001/tasks.json",
-    "governance/changes/PILOT-AINOVEL-001/trace.json",
-    "governance/changes/PILOT-AINOVEL-001/mutants.json",
-    "governance/changes/PILOT-AINOVEL-001/features/candidate-archive.feature",
-    "governance/changes/PILOT-AINOVEL-001/features/steps.py",
-    "governance/changes/PILOT-AINOVEL-001/oracle/business-rules.json",
-    "governance/changes/PILOT-AINOVEL-001/oracle/api-contract.json",
-    "governance/changes/PILOT-AINOVEL-001/oracle/golden-samples.jsonl",
-    "governance/changes/PILOT-AINOVEL-001/oracle/protected-rules.md",
-    "governance/changes/PILOT-AINOVEL-001/oracle/truth-oracle.json",
-    "governance/changes/PILOT-AINOVEL-001/evidence/tdd.json",
-    "governance/changes/PILOT-AINOVEL-001/decisions/DECISION-2026-12-02-RETROFIT-001.json"
+  "branches": [
+    {
+      "name": "pilot/gate-adoption",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/ai-novel/pull/1",
+      "merge_commit": "47b139f",
+      "merged_at": "2026-12-02T09:31:00Z",
+      "commits": ["6d0c367", "f0f3668", "6f4ef12"],
+      "scope": "只新增规范/场景/测试/真值/证据；不改业务实现",
+      "diff_stat": {"files": 17, "insertions": 714, "deletions": 0}
+    },
+    {
+      "name": "fix/gap-001-baseline-restore",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/ai-novel/pull/2",
+      "merge_commit": "b4b17f7",
+      "merged_at": "2026-12-02T09:47:00Z",
+      "commits": ["c7ac532"],
+      "scope": "修复 GAP-001：baseline 不可恢复；新增 CI",
+      "diff_stat": {"files": 12, "insertions": 189, "deletions": 101},
+      "implementation_modified": ["build/scripts/candidate_version_archive.py"]
+    }
   ],
-  "test_command": "cd D:\\AI novel\\build\\scripts && python test_candidate_archive_contract.py",
   "test_result": {
     "total": 7,
-    "passed": 6,
-    "expected_failures": 1,
+    "passed": 7,
+    "expected_failures": 0,
     "failed": 0,
-    "elapsed_seconds": 0.247,
+    "elapsed_seconds": 0.25,
     "runner": "unittest",
-    "output": "Ran 7 tests in 0.247s — OK (expected failures=1)"
+    "output": "Ran 7 tests — OK"
   },
   "mutation": {
     "target": "build/scripts/candidate_version_archive.py",
-    "total": 5,
-    "killed": 5,
+    "total": 6,
+    "killed": 6,
     "survived": 0,
     "score": 1.0,
     "threshold": 0.9,
     "note": "变异体运行在临时副本上，未修改目标源码"
+  },
+  "tdd": {
+    "mode": "tdd-real",
+    "red_at": "2026-12-02T09:44:02Z",
+    "green_at": "2026-12-02T09:44:03Z",
+    "red_failure": "baseline restore succeeded -> ValueError(identical)",
+    "green_result": "7 tests OK",
+    "retrofit_tests": 6
   },
   "package_readiness": {
     "package": "governance/changes/PILOT-AINOVEL-001",
@@ -56,22 +58,27 @@
     "artifacts_total": 9,
     "gaps": []
   },
+  "ci": {
+    "workflow": ".github/workflows/tests.yml",
+    "runs": [
+      {"id": 46854182147, "event": "pull_request", "conclusion": "success"},
+      {"id": 46854237096, "event": "push", "conclusion": "success"}
+    ]
+  },
+  "branch_protection": {
+    "status": "blocked",
+    "reason": "HTTP 403: private repo on free plan; upgrade or make public",
+    "evidence": "reports/pilot/ai-novel/protection.json"
+  },
   "known_gaps": [
     {
-      "id": "GAP-001",
-      "rule": "baseline 版本不可恢复",
-      "status": "open",
-      "evidence": "test_baseline_version_is_not_restorable 为 expectedFailure",
-      "close_action": "在 restore 前校验 archived_kind != baseline 并抛 PermissionError，然后移除 expectedFailure"
-    },
-    {
       "id": "GAP-002",
-      "rule": "真实 RED→GREEN 历史",
+      "rule": "其余 6 项测试的完整 RED→GREEN 历史",
       "status": "retrofit",
-      "close_action": "下一次真实变更按 RED→GREEN 记录 evidence/tdd.json（当前显式标记 mode=retrofit）"
+      "close_action": "下一次真实变更逐项补 RED→GREEN，替换 evidence/retrofit.json"
     }
   ],
-  "human_effort_hours": 2.5,
+  "human_effort_hours": 3.0,
   "false_positives": 0,
-  "rollback": "仅新增文件；回滚为删除该分支或 revert 三个提交，不影响业务代码"
+  "rollback": "两个 PR 均可 revert；实现改动仅 ~5 行（load_version 增字段 + restore 拒绝 baseline）"
 }

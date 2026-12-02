@@ -16,8 +16,8 @@ ADOPTION_GAPS = [
     {
         "id": "A-002",
         "title": "真实项目试点：AI novel 已启动",
-        "detail": "影子 T2 包 14/14；AI novel 采纳包 9/9 已合并（PR #1 / 47b139f，17 文件/714 行，仅新增；7 测试 6 pass+1 xfail；变异 5/5），GAP-001 仍开放",
-        "fix": "修 GAP-001（拒恢复 baseline）并把 expectedFailure 转硬断言；补真实 RED→GREEN 替换 retrofit 证据",
+        "detail": "AI novel 采纳包 9/9 已合并；GAP-001 以真实 RED→GREEN 修复（PR #2 / b4b17f7）；7 测试全绿、变异 6/6；CI 已加，但分支保护受私有免费计划限制（403）",
+        "fix": "下一次真实变更补齐其余 retrofit 测试的红绿证据；升级 Pro/转 public 后启用分支保护",
         "owner": "delivery-lead",
         "risk": "中",
         "due": "2026-12-31",

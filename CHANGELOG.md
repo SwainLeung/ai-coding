@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v2.1.0 · GAP-001 真实 TDD 修复与 AI novel CI
+
+- AI novel [PR #2](https://github.com/SwainLeung/ai-novel/pull/2) 合入（`b4b17f7`）：`restore_candidate_draft` 拒绝 `baseline` 并抛 `PermissionError`，`expectedFailure` 转硬断言。
+- 真实 RED→GREEN：09:44:02Z RED（baseline 恢复成功）→ 09:44:03Z GREEN（7/7），证据 `evidence/tdd.json`；其余 6 项移到 `evidence/retrofit.json`。
+- 变异测试扩到 6 个并全部杀死（6/6 = 1.0）；新增 GAP-001 决策记录，spec/feature/trace/manifest/README 同步关闭。
+- AI novel 新增 `.github/workflows/tests.yml`（契约 + 归档回归 + 治理 + 仓库审计）；PR run 46854182147、main run 46854237096 均成功。
+- 分支保护仍不可用：私有仓库 + 免费账户 Ruleset API 403，记录于 `reports/pilot/ai-novel/protection.json`。
+
 ## 2026-12-02 · v2.0.1 · AI novel 采纳包合并
 
 - [PR #1](https://github.com/SwainLeung/ai-novel/pull/1) 已 squash 合入 AI novel `main`（`47b139f`），分支已删除。
