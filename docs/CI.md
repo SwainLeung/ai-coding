@@ -13,7 +13,7 @@
 | Classify | `python scripts/classify.py` | 分级不可计算 |
 | Build | `python scripts/build_workbook.py` | 工作簿无法重建 |
 | Gates | `python scripts/audit.py` | **退出码非 0：门禁阻断** |
-| Tests | `python -m unittest discover -s tests -v` | 38 个测试失败 |
+| Tests | `python -m unittest discover -s tests -v` | 42 个测试失败 |
 | Tier matrix | `python scripts/audit_fixtures.py` | 分级矩阵不符（门禁数/成本/跳过项） |
 | Upload evidence | `actions/upload-artifact@v7`（即使失败也上传） | 证据缺失 |
 

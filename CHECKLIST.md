@@ -38,6 +38,7 @@
 | VD-032 | AI novel 转 public 并启用 Ruleset | delivery-lead | done | VD-031 | Ruleset 28563594 生效；直推 GH013 拒绝；PR #4 检查通过后合入 4fc8e18 | `reports/pilot/ai-novel/protection.json` | - |
 | VD-033 | GAP-002 例外与回滚演练 | delivery-lead | done | VD-032 | 决策接受 6 项 retrofit；演练：旧实现 1 fail+1 error，恢复后 8 pass | `decisions/DECISION-2026-12-02-RETROFIT-EXCEPTION.json`, `ROLLBACK-DRILL.md` | 2027-01-31 复核 |
 | VD-034 | 关闭试点 A-002 | delivery-lead | done | VD-033 | 指标齐全、误报 0、回滚 1s、Ruleset 生效 | `reports/pilot/ai-novel/PILOT-REPORT.md` | 按需扩面 |
+| VD-035 | 第二项目上架脚手架 | delivery-lead | done | VD-034 | dry-run/写入/拒绝覆盖/不碰业务文件；4 项测试；文档 ONBOARDING.md | `scripts/onboard_project.py`, `docs/ONBOARDING.md`, `tests/test_onboard.py` | 选目标项目 |
 
 ## 当前阻断/风险
 
@@ -45,7 +46,7 @@
 - **试点已关闭**：AI novel 采纳包 9/9、两次真实 TDD（GAP-001/REQ-004）、8 测试/7 变异、CI + Ruleset、回滚演练；历史 6 项 retrofit 已接受为例外。
 - **分支保护已生效**：Ruleset `main-protection`（PR + `candidate-archive / governance` + 禁强推/删除，无绕过角色）。
 - 历史：首轮 MUT-06 存活导致 `blocked`（0.833 < 0.90），已通过补测试关闭；完整记录见 `CHANGELOG.md` 与历史 run 账本。
-- 工具链：800+ 项结构检查 0 失败，38 个测试全绿，治理契约自检 15/15。
+- 工具链：800+ 项结构检查 0 失败，42 个测试全绿，治理契约自检 15/15。
 
 ## 下一动作
 
