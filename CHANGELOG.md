@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v2.8.0 · Backlog 批量规划
+
+- 新增 `src/vibe_delivery/plan.py` + `scripts/plan_changes.py`：读取 backlog JSON，逐项估算并按 expected 升序排列，汇总总量、区间、测试秒数与分级分布。
+- 支持 `--format md --out reports/planning/*.md`，示例见 `docs/PLANNING.md`。
+- 新增 `config/backlog.example.json`（T0/T1/T2 各一项，仅示例）。
+- 新增 4 项规划测试（51 → 55）；结构检查保持 839。
+
 ## 2026-12-02 · v2.7.1 · 估算系数校准
 
 - 新增 `src/vibe_delivery/calibrate.py` + `scripts/calibrate_estimates.py`：按试点实测计算原始预测、残差与聚合系数，默认 dry-run，`--write` 才更新。
