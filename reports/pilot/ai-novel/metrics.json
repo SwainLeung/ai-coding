@@ -26,13 +26,14 @@
   "rollback_minutes": null,
   "rollback_note": "三个 PR 均可 revert；实现改动累计约 8 行",
   "artifact_readiness": "9/9",
-  "ci": "AI novel tests.yml；4 次运行（2 PR + 2 main push）均成功",
-  "branch_protection": "blocked（私有 + 免费，403）",
+  "ci": "AI novel tests.yml；6 次运行（PR/main）均成功；Ruleset 已强制",
+  "branch_protection": "active（public + ruleset 28563594；必需检查 candidate-archive / governance）",
   "notes": "门禁 0.06s；人工设计+移植+两次 TDD+CI 约 3.5h；GAP-002 保留 6 项历史 retrofit。",
   "evidence": [
     "reports/pilot/ai-novel/gate-run.json",
     "reports/pilot/ai-novel/transplant.json",
     "reports/pilot/ai-novel/protection.json",
     "reports/pilot/ai-novel/PILOT-REPORT.md"
-  ]
+  ],
+  "repo_visibility": "public"
 }

@@ -1,9 +1,9 @@
 {
   "schema_version": "vibe-delivery-rollback@1.0.0",
   "project_id": "vibe-delivery",
-  "created_at": "2026-12-02T11:58:25Z",
+  "created_at": "2026-12-02T12:05:37Z",
   "baseline": "VIBE_DELIVERY-baseline-20261202.zip",
-  "baseline_sha256": "27ad5b2ff3543827fa9c6f2ef8f3b1456734227c548a4a77f8f7ee3007f6e8f1",
+  "baseline_sha256": "5de23ae3c5281d25afd2af4102fd8a418288165554379722ee91033dd4aaf9c1",
   "file_count": 129,
   "excluded": [
     "config/*.local.json",
@@ -94,7 +94,7 @@
     },
     {
       "path": "src/vibe_delivery/inventory.py",
-      "sha256": "943bb2e54247e853fc59a60bc5df0d033c12ac1b63864f03e6afc9ef23bb53b3"
+      "sha256": "8f6152fef86c5f02fcbb9687f4c6bed65bffe98bddc380b0b974baf41e80d194"
     },
     {
       "path": "src/vibe_delivery/ledger.py",
@@ -478,11 +478,11 @@
     },
     {
       "path": "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx",
-      "sha256": "b2065e99d236f3048a06bd45867c772cc5ac4d4a94b3c463176cb9c794ebeb82"
+      "sha256": "e132dfbec247d6673f2a94634ffbed88870ed0fdf4ec327144b383c90caadf82"
     },
     {
       "path": "README.md",
-      "sha256": "b94f5d7ab5933d9d7780a42bae8f75cfcc3430ac03e7a7d27a35c3b4c6b2867d"
+      "sha256": "3b80ec8f762882abd494190adb8865f2064c6f538b1f5b96ed52df9d54116480"
     },
     {
       "path": "AGENTS.md",
@@ -490,11 +490,11 @@
     },
     {
       "path": "CHECKLIST.md",
-      "sha256": "b59342314971f96c1310a19d0e51233ad5300cae6c33abf5da1ce91786254064"
+      "sha256": "cf5a76c8a642b5a39c78da5d7fbcadd7b848253edba774593ec639500ce86906"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "f721ad1d4e25901e2310fe05ed390eb7d52d156ae69cfaa2a2267644436063c6"
+      "sha256": "687efa7bbf3725179d2cea32f4a153ddfc0174a4eee61cf20cef67308624e473"
     },
     {
       "path": "SECURITY.md",
@@ -506,15 +506,15 @@
     },
     {
       "path": "STATUS.json",
-      "sha256": "685edd1bf6f6828ca119ab32c84573fdc862d1812470e30ad8540106673b837a"
+      "sha256": "4b151955f24b19b5681c611ec7fd8ce558bc96bed79297aee92921f8218ade41"
     },
     {
       "path": "dashboard.html",
-      "sha256": "56a6004a8ae8f616b8c8d9a232e6508a229bd44175e8c3796f586e3f28aab029"
+      "sha256": "d61189f0727e1fad2a686cb2d5a8b9119cf9c8000004325d64d4ddcd16c0cad5"
     },
     {
       "path": "dashboard.json",
-      "sha256": "f0de0524ac697b9e2ed6ed3ac673f281cdaa381f7d0e2caf23ab695b860ac8e4"
+      "sha256": "a9b95a97805f6559cd0767c1cdee35ffefa67732fae5bfd0086197e628a11436"
     },
     {
       "path": "pyproject.toml",

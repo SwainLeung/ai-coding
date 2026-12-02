@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v2.3.0 · AI novel 转 public 并启用 main Ruleset
+
+- 经所有者确认，`SwainLeung/ai-novel` 由 private 转为 **public**（公开前检查：无密钥/`.env`，2,580 文件约 70 MB）。
+- 创建 Ruleset `main-protection`（id `28563594`）：必须 PR、必需检查 `candidate-archive / governance`、禁删除/禁强推、无绕过角色。
+- 直推 `main` 被拒（GH013：PR + required check）；[PR #4](https://github.com/SwainLeung/ai-novel/pull/4) 检查通过后合入（`4fc8e18`），证明保护生效。
+- 证据：`reports/pilot/ai-novel/protection.json` 状态 `active`；`transplant.json` 记录 PR #4 与 6 次 CI 运行。
+
 ## 2026-12-02 · v2.2.0 · REQ-004 跨章节守卫（第二次真实 TDD）
 
 - AI novel [PR #3](https://github.com/SwainLeung/ai-novel/pull/3) 合入（`2c2095b`）：`list_candidate_versions` 跳过 frontmatter `chapter` 与请求章节不一致的版本。

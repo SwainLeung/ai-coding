@@ -1,15 +1,25 @@
 {
-  "schema_version": "vibe-delivery-protection@1.0.0",
-  "generated_at": "2026-12-02T09:52:00Z",
+  "schema_version": "vibe-delivery-protection@1.1.0",
+  "generated_at": "2026-12-02T12:05:00Z",
   "repo": "SwainLeung/ai-novel",
   "target": "main",
-  "status": "blocked",
-  "reason": "HTTP 403: Upgrade to GitHub Pro or make this repository public to enable this feature.",
-  "ci": {
-    "workflow": ".github/workflows/tests.yml",
-    "runs": [46854182147, 46854237096],
-    "enforced": false
+  "status": "active",
+  "visibility": "public",
+  "ruleset_id": 28563594,
+  "ruleset_name": "main-protection",
+  "rules": ["deletion", "non_fast_forward", "pull_request", "required_status_checks"],
+  "required_check": "candidate-archive / governance",
+  "bypass_actors": [],
+  "direct_push_test": {
+    "command": "git push origin HEAD:main",
+    "result": "rejected",
+    "message": "GH013: Changes must be made through a pull request; Required status check \"candidate-archive / governance\" is expected."
   },
-  "next_action": "升级 Pro 或转 public 后创建 Ruleset：PR + candidate-archive / governance 必过 + 禁强推/删除",
-  "note": "仓库为私有小说项目，不适合公开；当前 CI 会失败但 main 仍可直接 push。"
+  "pr_proof": {
+    "pr": "https://github.com/SwainLeung/ai-novel/pull/4",
+    "merge_commit": "4fc8e18",
+    "check": "pass"
+  },
+  "ci_runs": [46877265690, 46877371684],
+  "next_action": "无需操作；所有变更走分支 + PR，必需检查通过后合并"
 }
