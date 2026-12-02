@@ -1,0 +1,70 @@
+# 试点报告 · AI novel（A-002）
+
+日期：2026-12-01　｜　对象：`D:\AI novel`　｜　方式：**只读评估**（未修改目标仓库）
+
+## 结论
+
+`AI novel` 目前**不具备直接接入 T2 门禁的条件**：最近一次提交被计算为 T2，但 9 类结构化产物 0 存在，治理状态已过期 2000+ 小时，且无 CI。这属于预期——项目此前没有按 SDD/BDD/TDD 记账，不等于项目质量差。
+
+建议不要“全仓改造”，而是选一个**小变更**（例如 `candidate_version_archive` 的下一次迭代）按 T2 走一遍完整流程，用一次真实变更测量成本，再决定是否扩面。
+
+## 目标画像
+
+| 项 | 事实 |
+|---|---|
+| HEAD | `811b887` feat(nd260830): candidate draft version archive, compare and restore |
+| 最近提交规模 | 211 文件 / +9602 / −12 → **T2**（文件数与行数均超 T1 上限） |
+| 仓库规模 | 5,787 文件（不含 .git/node_modules），TS/JS 为主，含 617 个 docx、391 个 py |
+| 测试 | Python 测试文件 120 个、JS/TS 测试 244 个 |
+| CI | 无 `.github/workflows` |
+| 治理文档 | README / AGENTS / CHECKLIST / STATUS 齐全 |
+| 治理状态 | `warn`，生成于 2026-09-07，距今 **2059.7h**，TTL 24h → **过期** |
+| 结构化产物 | **0/9**（spec/ddd/tasks/trace/tdd/oracle/truth_registry/features/decisions 全缺） |
+
+## 实测验证（只读运行目标测试）
+
+| 命令（cwd=`build/scripts`） | 结果 | 耗时 |
+|---|---|---|
+| `python test_agent_governance.py` | `agent_governance=PASS` | 257 ms |
+| `python test_candidate_version_archive.py` | `candidate_version_archive=PASS` | 365 ms |
+
+说明：两者均使用临时目录，未写入正式稿件或 canon；可作为“测试可执行”的证据，但不等于全链路验收。
+
+## 门禁就绪度
+
+| 维度 | 现状 | 接入所需 |
+|---|---|---|
+| 变更清单 | 无 manifest | 按 `examples/CHG-2026-001-coupon/manifest.json` 建档 |
+| SDD 规范 | 只有 README/设计文档 | `spec.json`（L3：intent/scope/non_goals/acceptance/NFR/change_entry） |
+| DDD | 有 `docs/system/architecture.md` | `ddd.json`：限界上下文、统一语言、不变量 |
+| BDD | 无 `.feature` | 关键验收 3–5 个 Gherkin 场景 + 代码 step |
+| TDD | 有测试，但无红绿证据 | RED→GREEN 记录与测试哈希 |
+| 追踪 | 无 | REQ→决策→任务→代码→测试的 `trace.json` |
+| 真值 | 无 | 业务决策表/契约/黄金样本 + 哈希登记 |
+| 变异 | 无 | 至少覆盖资金/状态类规则 |
+| 签核 | 无 decisions | T2 变更的 accepted 决策记录 |
+
+## 建议的首个变更（范围要小）
+
+- 候选：`build/scripts/candidate_version_archive.py` 的下一次小迭代（版本对比的边界/错误处理）。
+- 不要选：卷章生成、canon 写入、发布链路——影响面大且难回滚。
+- 预计投入：首次 1–2 人日（补规范/场景/证据），第二次起 2–4 小时。
+
+## 成本与风险
+
+- 已知成本：本评估脚本 25.6s（扫描 5,787 文件）；目标两项测试 <1s。
+- 主要风险：治理状态过期、无 CI、产物缺失；这些会让 `G-SPEC-*`、`G-BDD-01`、`G-TDD-01`、`G-TRACE-01` 全部失败。
+- 不建议：为了“一次通过”而批量生成空 spec/空场景——那会直接触发 `G-COST-02` 的方法论剧场判定。
+
+## 下一步
+
+1. 在 `AI novel` 选一个真实小变更，建 `manifest.json` 并跑 `python scripts\classify.py` 确认分级。
+2. 按 `docs/PILOT-PLAN.md` D2–D10 补齐 spec/ddd/feature/trace/tdd。
+3. 用 `python scripts\pilot_audit.py --root "D:\AI novel" --id ai-novel` 复测就绪度。
+4. 记录耗时/误报/人工接管，回填 `07_成本与风险` 与 `11_指标与证据`。
+
+## 证据
+
+- `reports/pilot/ai-novel/readiness.json`
+- `reports/pilot/ai-novel/readiness.md`
+- 本文件

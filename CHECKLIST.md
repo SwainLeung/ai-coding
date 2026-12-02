@@ -21,7 +21,8 @@
 | VD-013 | 把 `coupon_clock.py` 挂到任务 | impl-owner | done | VD-011 | TASK-05 追踪时钟适配器，`G-TRACE-01` 无孤儿 | `tasks.json`, `trace.json` | - |
 | VD-017 | 重封 TDD/真值证据并复跑门禁 | impl-owner | done | VD-011, VD-012, VD-013 | 14/14 门禁通过，`STATUS.status=pass` | `config/truth-oracle.json`, `examples/CHG-2026-001-coupon/evidence/tdd.json`, `reports/audit/latest.json` | - |
 | VD-014 | 门禁接入 CI | delivery-lead | done | VD-011 | Actions run 46597361293 success；audit 退出码即构建结果 | `.github/workflows/ci.yml`, [run](https://github.com/SwainLeung/ai-coding/actions/runs/46597361293) | - |
-| VD-015 | 真实项目试点并记录误报/等待时间 | delivery-lead | pending | VD-014 | 1 个真实中等风险变更试点，误报率 ≤5% | `reports/pilot/` | 选一个资金/权限仓库，跑 P0–P1 门禁 |
+| VD-015 | 真实项目试点并记录误报/等待时间 | delivery-lead | in_progress | VD-014 | 1 个真实中等风险变更试点，误报率 ≤5% | `reports/pilot/ai-novel/PILOT-REPORT.md` | 在 AI novel 选一个小变更，按 T2 补齐 spec/场景/证据后复测 |
+| VD-022 | AI novel 只读试点评估 | delivery-lead | done | VD-021 | T2 判定、0/9 产物、STATUS 过期、测试可执行（2 项 PASS） | `reports/pilot/ai-novel/readiness.json`, `PILOT-REPORT.md` | 选中首个真实小变更 |
 | VD-019 | 评估并尝试启用 main 分支保护 | delivery-lead | done | VD-014 | 脚本与证据就绪；私有免费账户 API 403，登记为 A-003 | `scripts/branch_protection.py`, `reports/branch-protection.json` | 升级 Pro 或转 public 后运行 `--apply` 并用 PR 验证 |
 | VD-020 | 分级夹具与 CI 加固 | impl-owner | done | VD-019 | T0 夹具 5 门禁/10s 通过；降级反例被 `G-TIER-01` 阻断；Actions 升 v7；36 项测试 | `examples/CHG-2026-002-docs/`, `examples/CHG-2026-003-downgrade/`, `tests/test_fixtures.py`, `.github/workflows/ci.yml` | - |
 | VD-021 | T1 夹具 + 三级矩阵纳入 CI | impl-owner | done | VD-020 | CHG-2026-004：10 门禁/70s 通过；`audit_fixtures.py` 断言行数/成本/跳过项 | `examples/CHG-2026-004-t1-readingtime/`, `scripts/audit_fixtures.py`, `reports/fixture-matrix.json` | - |

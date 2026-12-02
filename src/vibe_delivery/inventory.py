@@ -15,14 +15,14 @@ from .package import run_package
 ADOPTION_GAPS = [
     {
         "id": "A-002",
-        "title": "仅示例变更包接入，真实项目未扩面",
-        "detail": "目前只有 CHG-2026-001 一个包；尚未在真实资金/权限仓库验证误报率与等待时间",
-        "fix": "选 1 个真实中等风险变更试点，记录门禁耗时、误报与人工接管成本",
+        "title": "真实项目试点：AI novel 已启动",
+        "detail": "D:\\AI novel 只读评估：最近提交 211 文件/+9602 行为 T2，9 类结构化产物 0/9，STATUS 过期 2059.7h，120 Python/244 JS 测试，无 CI",
+        "fix": "选一个真实小变更（如 candidate_version_archive 迭代）按 T2 走完 spec/DDD/BDD/TDD，记录耗时/误报/人工接管",
         "owner": "delivery-lead",
         "risk": "中",
         "due": "2026-12-31",
-        "status": "计划中",
-        "evidence": "CHECKLIST.md",
+        "status": "整改中",
+        "evidence": "reports/pilot/ai-novel/PILOT-REPORT.md",
     },
     {
         "id": "A-003",

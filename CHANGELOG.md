@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-01 · v1.6.0 · 转公开、MIT 与首个真实试点
+
+- 仓库由 private 转为 **public**；License 使用 **MIT**（`LICENSE`，作者 SwainLeung），`pyproject.toml` 与 README 同步声明。
+- 新增 `scripts/pilot_audit.py`：对真实仓库做只读画像、分级与门禁就绪度评估，输出 `reports/pilot/<id>/`。
+- 对 `D:\AI novel` 完成只读试点：HEAD `811b887`（211 文件/+9602 行）计算为 T2；结构化产物 0/9；STATUS 过期 2059.7h；Python 测试 120 / JS 244；无 CI。
+- 实测目标测试：`test_agent_governance.py` PASS（257ms）、`test_candidate_version_archive.py` PASS（365ms），均使用临时目录，未写入正式稿件。
+- A-002 状态改为“整改中”，试点报告 `reports/pilot/ai-novel/PILOT-REPORT.md`。
+
 ## 2026-12-01 · v1.5.0 · T1 夹具与三级矩阵
 
 - 新增 T1 夹具 `CHG-2026-004-t1-readingtime`：阅读时长估算，10 道门禁、70s，跳过 SPEC-L3/ORACLE/MUT/REVIEW。
