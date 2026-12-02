@@ -50,6 +50,8 @@
 
 分支 `pilot/gate-adoption`（基于 `811b887`），三个提交 `6d0c367`、`f0f3668`、`6f4ef12`，**共 17 个新增文件 / 714 行，0 删除，未修改业务实现**。
 
+已通过 [PR #1](https://github.com/SwainLeung/ai-novel/pull/1) 合入 AI novel `main`（squash commit `47b139f`）；合入后 7 项契约测试仍为 6 pass + 1 expected failure，`candidate_version_archive.py` 无 diff。
+
 | 新增 | 内容 |
 |---|---|
 | `build/scripts/test_candidate_archive_contract.py` | 黑盒契约测试（7 项） |
