@@ -16,7 +16,7 @@ from vibe_delivery.estimate import estimate  # noqa: E402
 class EstimateTests(unittest.TestCase):
     def test_t1_matches_ssot_baseline_order_of_magnitude(self):
         result = estimate("T1", files=2, diff_lines=24, scenarios=1, tests=10)
-        self.assertAlmostEqual(result["human_hours"]["expected"], 0.87, places=2)
+        self.assertAlmostEqual(result["human_hours"]["expected"], 0.92, places=2)
         self.assertLess(result["human_hours"]["low"], result["human_hours"]["expected"])
         self.assertLess(result["human_hours"]["expected"], result["human_hours"]["high"])
         self.assertEqual(result["baselines"][0]["id"], "SSOT-T1")

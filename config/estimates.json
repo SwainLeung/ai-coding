@@ -30,13 +30,18 @@
     }
   ],
   "model": {
-    "base_hours": {"T0": 0.2, "T1": 0.5, "T2": 1.0},
+    "base_hours": {
+      "T0": 0.2,
+      "T1": 0.5,
+      "T2": 1.0
+    },
     "per_file_hours": 0.05,
     "per_100_diff_lines_hours": 0.1,
     "per_scenario_hours": 0.15,
     "per_test_hours": 0.01,
     "test_seconds_per_test": 0.02,
     "range_pct": 0.35,
-    "min_hours": 0.2
+    "min_hours": 0.2,
+    "calibration_factor": 1.05
   }
 }

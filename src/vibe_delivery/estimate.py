@@ -32,6 +32,7 @@ def estimate(
         + int(scenarios) * model["per_scenario_hours"]
         + int(tests) * model["per_test_hours"]
     )
+    hours = hours * float(model.get("calibration_factor", 1.0))
     hours = max(model["min_hours"], round(hours, 2))
     spread = model["range_pct"]
     low = max(model["min_hours"], round(hours * (1 - spread), 2))

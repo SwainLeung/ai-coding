@@ -20,6 +20,7 @@ hours = base[tier]
       + scenarios × 0.15
       + tests × 0.01
 
+hours = hours × calibration_factor(1.05)
 test_seconds = tests × 0.02
 区间 = hours × (1 ± 0.35)，下限 0.2h
 ```
