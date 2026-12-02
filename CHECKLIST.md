@@ -31,6 +31,9 @@
 | VD-025 | AI novel 采纳补丁（仅新增 spec/feature/tests） | delivery-lead | done | VD-024 | 分支 pilot/gate-adoption：17 文件/714 行、0 删除；7 测试 6 pass+1 xfail；GAP-001 记录 | `D:\AI novel\governance\changes\PILOT-AINOVEL-001/`, `reports/pilot/ai-novel/transplant.json` | 修 GAP-001 并转硬断言 |
 | VD-026 | 采纳包补齐 oracle/mutants/tdd/decisions（9/9） | delivery-lead | done | VD-025 | 4 份真值+登记；变异 5/5=1.0；retrofit tdd 显式标记 | `D:\AI novel\governance\changes\PILOT-AINOVEL-001\oracle\`, `mutants.json`, `reports/pilot/ai-novel/metrics.json` | 下次真实变更补 RED→GREEN |
 | VD-027 | AI novel PR #1 合并并复核 | delivery-lead | done | VD-026 | squash 47b139f；合并后 7 测试 6 pass+1 xfail；实现无 diff | `https://github.com/SwainLeung/ai-novel/pull/1`, `reports/pilot/ai-novel/transplant.json` | 修 GAP-001 |
+| VD-028 | GAP-001 真实 TDD 修复 | delivery-lead | done | VD-027 | RED 09:44:02Z → GREEN 09:44:03Z；7/7；变异 6/6；PR #2 合入 b4b17f7 | `https://github.com/SwainLeung/ai-novel/pull/2`, `reports/pilot/ai-novel/transplant.json` | - |
+| VD-029 | AI novel 最小 CI | delivery-lead | done | VD-028 | tests.yml 跑 4 个测试脚本；PR/main 两次运行成功 | `.github/workflows/tests.yml`, `reports/pilot/ai-novel/transplant.json` | 分支保护待计划升级 |
+| VD-030 | AI novel 分支保护评估 | delivery-lead | done | VD-029 | 私有 + 免费，Ruleset API 403；CI 会失败但 main 仍可直推 | `reports/pilot/ai-novel/protection.json` | 升级 Pro 或转 public |
 
 ## 当前阻断/风险
 

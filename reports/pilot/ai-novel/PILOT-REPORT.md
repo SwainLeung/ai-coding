@@ -50,7 +50,7 @@
 
 分支 `pilot/gate-adoption`（基于 `811b887`），三个提交 `6d0c367`、`f0f3668`、`6f4ef12`，**共 17 个新增文件 / 714 行，0 删除，未修改业务实现**。
 
-已通过 [PR #1](https://github.com/SwainLeung/ai-novel/pull/1) 合入 AI novel `main`（squash commit `47b139f`）；合入后 7 项契约测试仍为 6 pass + 1 expected failure，`candidate_version_archive.py` 无 diff。
+已通过 [PR #1](https://github.com/SwainLeung/ai-novel/pull/1) 合入 `main`（`47b139f`）；随后 [PR #2](https://github.com/SwainLeung/ai-novel/pull/2)（`b4b17f7`）以真实 RED→GREEN 关闭 GAP-001，并新增 CI。
 
 | 新增 | 内容 |
 |---|---|
@@ -64,13 +64,13 @@
 实测：
 
 ```text
-Ran 7 tests in 0.247s
-OK (expected failures=1)    # 6 pass + 1 expected failure
+Ran 7 tests in 0.25s
+OK                           # 7 pass（GAP-001 已修复）
 ```
 
-其中 `test_baseline_version_is_not_restorable` 是**真实的 RED**：目标实现当前允许恢复 baseline，测试以 `expectedFailure` 记录该缺口（GAP-001），不修改业务代码、不破坏现有测试。
+GAP-001 已按真实 TDD 修复：先移除 `expectedFailure` 得到 RED（baseline 恢复成功），再在 `restore_candidate_draft` 拒绝 `baseline` 并抛 `PermissionError`，测试转 GREEN；`evidence/tdd.json` 记录 09:44:02Z→09:44:03Z 的红绿，其余 6 项仍为 retrofit。
 
-就绪度：采纳包 **9/9**（补 oracle/truth_registry/tdd/decisions/mutants），变异测试 **5/5 = 1.0**（阈值 0.90，运行在临时副本上）。
+就绪度：采纳包 **9/9**，变异测试 **6/6 = 1.0**（阈值 0.90，临时副本）；CI 已新增，PR/主分支两次运行均成功。
 
 证据：`reports/pilot/ai-novel/transplant.json`。
 

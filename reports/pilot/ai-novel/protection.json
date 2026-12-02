@@ -1,0 +1,15 @@
+{
+  "schema_version": "vibe-delivery-protection@1.0.0",
+  "generated_at": "2026-12-02T09:52:00Z",
+  "repo": "SwainLeung/ai-novel",
+  "target": "main",
+  "status": "blocked",
+  "reason": "HTTP 403: Upgrade to GitHub Pro or make this repository public to enable this feature.",
+  "ci": {
+    "workflow": ".github/workflows/tests.yml",
+    "runs": [46854182147, 46854237096],
+    "enforced": false
+  },
+  "next_action": "升级 Pro 或转 public 后创建 Ruleset：PR + candidate-archive / governance 必过 + 禁强推/删除",
+  "note": "仓库为私有小说项目，不适合公开；当前 CI 会失败但 main 仍可直接 push。"
+}
