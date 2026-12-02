@@ -15,7 +15,7 @@
 | 门禁结果 | **14 通过 / 0 警告 / 0 失败** → `STATUS.status=pass`、`stage=verify` |
 | 变异测试 | **6/6 杀死，分数 1.0**（阈值 0.90） |
 | 工作簿 | 13 Sheet，800+ 项结构检查，0 失败 0 警告 |
-| 测试 | 38 个 unittest 全绿 |
+| 测试 | 42 个 unittest 全绿 |
 | 治理 | 已登记私有 registry（44 项）；契约自检 15/15；治理校验器 valid=true |
 | CI | GitHub Actions 最新 run `46602976211` 成功；`audit` 退出码即构建结果；三级矩阵（T2/T1/T0/降级）在 CI 中逐项断言 |
 | 分支保护 | 已启用 Ruleset `main-protection`（PR + `build / gates / tests` + 禁强推/删除，无绕过角色） |
@@ -111,6 +111,6 @@ A-002 已关闭。历史 6 项 retrofit 测试经 `DECISION-2026-12-02-RETROFIT-
 cd "D:\AI coding\vibe-delivery"
 python scripts\build_workbook.py
 python scripts\audit.py                 # 退出码 0（PASS）
-python -m unittest discover -s tests -v # 38 tests OK
+python -m unittest discover -s tests -v # 42 tests OK
 python scripts\governance_check.py      # 15/15 pass
 ```

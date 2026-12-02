@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v2.5.0 · 第二项目上架脚手架
+
+- 新增 `scripts/onboard_project.py`：为任意项目生成 `governance/changes/<id>/` 骨架（7 个文件），默认 dry-run，仅 `--write` 落盘；拒绝覆盖已有包、不碰业务代码。
+- 新增 `docs/ONBOARDING.md`：分级选择、填写顺序、验证命令、CI/保护接入与常见坑。
+- 新增 4 项测试（dry-run 不落盘、写入结构、拒绝覆盖、仅写 governance 目录）；测试 38 → 42。
+- README 快速开始与目录同步。
+
 ## 2026-12-02 · v2.4.0 · 关闭 AI novel 试点（A-002）
 
 - 回滚演练：恢复修复前实现 → `FAILED (failures=1, errors=1)`；恢复当前实现 → 8 tests OK；约 1 秒，工作区无残留。
