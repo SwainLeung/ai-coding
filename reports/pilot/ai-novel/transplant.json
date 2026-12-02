@@ -1,6 +1,6 @@
 {
   "schema_version": "vibe-delivery-transplant@1.2.0",
-  "generated_at": "2026-12-02T12:05:00Z",
+  "generated_at": "2026-12-02T12:15:00Z",
   "target": "D:\\AI novel",
   "base_commit": "811b887",
   "branches": [
@@ -74,6 +74,19 @@
         "files": 1,
         "insertions": 14,
         "deletions": 0
+      }
+    },
+    {
+      "name": "docs/retrofit-exception",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/ai-novel/pull/5",
+      "merge_commit": "6b89f45",
+      "merged_at": "2026-12-02T12:12:00Z",
+      "scope": "接受 GAP-002 例外并记录回滚演练",
+      "diff_stat": {
+        "files": 4,
+        "insertions": 59,
+        "deletions": 2
       }
     }
   ],
@@ -160,15 +173,23 @@
     "direct_push": "rejected (GH013)",
     "evidence": "reports/pilot/ai-novel/protection.json"
   },
-  "known_gaps": [
-    {
-      "id": "GAP-002",
-      "rule": "历史 6 项测试的完整 RED→GREEN 历史",
-      "status": "retrofit",
-      "close_action": "后续真实变更继续逐项补 RED→GREEN；不伪造历史"
-    }
-  ],
+  "known_gaps": [],
   "human_effort_hours": 3.5,
   "false_positives": 0,
-  "rollback": "三个 PR 均可 revert；实现改动累计约 8 行"
+  "rollback": "三个 PR 均可 revert；实现改动累计约 8 行",
+  "accepted_exceptions": [
+    {
+      "id": "GAP-002",
+      "decision": "governance/changes/PILOT-AINOVEL-001/decisions/DECISION-2026-12-02-RETROFIT-EXCEPTION.json",
+      "review_at": "2027-01-31",
+      "scope": "6 项历史 retrofit 测试；新变更必须真实 RED→GREEN"
+    }
+  ],
+  "rollback_drill": {
+    "old_impl_result": "FAILED (failures=1, errors=1)",
+    "restored_result": "OK (8 tests)",
+    "elapsed_seconds": 1,
+    "evidence": "governance/changes/PILOT-AINOVEL-001/ROLLBACK-DRILL.md"
+  },
+  "pilot_status": "closed"
 }

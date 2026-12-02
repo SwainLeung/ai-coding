@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v2.4.0 · 关闭 AI novel 试点（A-002）
+
+- 回滚演练：恢复修复前实现 → `FAILED (failures=1, errors=1)`；恢复当前实现 → 8 tests OK；约 1 秒，工作区无残留。
+- AI novel [PR #5](https://github.com/SwainLeung/ai-novel/pull/5) 合入（`6b89f45`）：正式接受 **GAP-002** 为历史 retrofit 例外（`DECISION-2026-12-02-RETROFIT-EXCEPTION`，2027-01-31 复核），新变更必须真实 RED→GREEN。
+- 试点 A-002 关闭：采纳包 9/9、两次真实 TDD、8 测试/7 变异、CI + Ruleset、回滚演练、误报 0，人工约 3.5h。
+- 盘点更新：未关闭问题 1 → **0**，结构检查 804；`STATUS.status=pass`。
+- 工作簿 `09_问题台账` 允许 0 行，同时保留下拉格式便于后续追加。
+
 ## 2026-12-02 · v2.3.0 · AI novel 转 public 并启用 main Ruleset
 
 - 经所有者确认，`SwainLeung/ai-novel` 由 private 转为 **public**（公开前检查：无密钥/`.env`，2,580 文件约 70 MB）。

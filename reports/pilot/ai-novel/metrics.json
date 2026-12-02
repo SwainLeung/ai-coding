@@ -35,5 +35,11 @@
     "reports/pilot/ai-novel/protection.json",
     "reports/pilot/ai-novel/PILOT-REPORT.md"
   ],
-  "repo_visibility": "public"
+  "repo_visibility": "public",
+  "pilot_status": "closed",
+  "accepted_exceptions": [
+    "GAP-002（历史 retrofit，2027-01-31 复核）"
+  ],
+  "rollback_seconds": 1,
+  "human_effort_hours": 3.5
 }

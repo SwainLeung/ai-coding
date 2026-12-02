@@ -21,7 +21,7 @@
 | VD-013 | 把 `coupon_clock.py` 挂到任务 | impl-owner | done | VD-011 | TASK-05 追踪时钟适配器，`G-TRACE-01` 无孤儿 | `tasks.json`, `trace.json` | - |
 | VD-017 | 重封 TDD/真值证据并复跑门禁 | impl-owner | done | VD-011, VD-012, VD-013 | 14/14 门禁通过，`STATUS.status=pass` | `config/truth-oracle.json`, `examples/CHG-2026-001-coupon/evidence/tdd.json`, `reports/audit/latest.json` | - |
 | VD-014 | 门禁接入 CI | delivery-lead | done | VD-011 | Actions run 46597361293 success；audit 退出码即构建结果 | `.github/workflows/ci.yml`, [run](https://github.com/SwainLeung/ai-coding/actions/runs/46597361293) | - |
-| VD-015 | 真实项目试点并记录误报/等待时间 | delivery-lead | in_progress | VD-014 | 1 个真实中等风险变更试点，误报率 ≤5% | `reports/pilot/ai-novel/PILOT-REPORT.md` | 在 AI novel 选一个小变更，按 T2 补齐 spec/场景/证据后复测 |
+| VD-015 | 真实项目试点并记录误报/等待时间 | delivery-lead | done | VD-014 | 两次真实 TDD、8 测试/7 变异、CI+Ruleset、回滚演练；误报 0 | `reports/pilot/ai-novel/PILOT-REPORT.md` | - |
 | VD-019 | 评估并尝试启用 main 分支保护 | delivery-lead | done | VD-014 | 私有阶段 API 403 记录为 A-003；转 public 后由 VD-023 启用 | `scripts/branch_protection.py`, `reports/branch-protection.json` | - |
 | VD-020 | 分级夹具与 CI 加固 | impl-owner | done | VD-019 | T0 夹具 5 门禁/10s 通过；降级反例被 `G-TIER-01` 阻断；Actions 升 v7；38 项测试 | `examples/CHG-2026-002-docs/`, `examples/CHG-2026-003-downgrade/`, `tests/test_fixtures.py`, `.github/workflows/ci.yml` | - |
 | VD-021 | T1 夹具 + 三级矩阵纳入 CI | impl-owner | done | VD-020 | CHG-2026-004：10 门禁/70s 通过；`audit_fixtures.py` 断言行数/成本/跳过项 | `examples/CHG-2026-004-t1-readingtime/`, `scripts/audit_fixtures.py`, `reports/fixture-matrix.json` | - |
@@ -36,17 +36,19 @@
 | VD-030 | AI novel 分支保护评估 | delivery-lead | done | VD-029 | 私有 + 免费，Ruleset API 403；CI 会失败但 main 仍可直推 | `reports/pilot/ai-novel/protection.json` | 升级 Pro 或转 public |
 | VD-031 | REQ-004 跨章节守卫（第二次真实 TDD） | delivery-lead | done | VD-030 | RED 11:54:56Z → GREEN 11:54:58Z；8/8 测试；变异 7/7；PR #3 合入 2c2095b | `https://github.com/SwainLeung/ai-novel/pull/3`, `reports/pilot/ai-novel/transplant.json` | 继续补历史 retrofit |
 | VD-032 | AI novel 转 public 并启用 Ruleset | delivery-lead | done | VD-031 | Ruleset 28563594 生效；直推 GH013 拒绝；PR #4 检查通过后合入 4fc8e18 | `reports/pilot/ai-novel/protection.json` | - |
+| VD-033 | GAP-002 例外与回滚演练 | delivery-lead | done | VD-032 | 决策接受 6 项 retrofit；演练：旧实现 1 fail+1 error，恢复后 8 pass | `decisions/DECISION-2026-12-02-RETROFIT-EXCEPTION.json`, `ROLLBACK-DRILL.md` | 2027-01-31 复核 |
+| VD-034 | 关闭试点 A-002 | delivery-lead | done | VD-033 | 指标齐全、误报 0、回滚 1s、Ruleset 生效 | `reports/pilot/ai-novel/PILOT-REPORT.md` | 按需扩面 |
 
 ## 当前阻断/风险
 
 - **无阻断**：14/14 门禁通过，`STATUS.status=pass`，`stage=verify`；最新 CI 成功。
-- **试点进行中**：A-002 已完成 `D:\AI novel` 只读评估（T2 / 0/9 产物 / STATUS 过期）；首个真实小变更尚未开始。
-- **分支保护已生效**：A-003 关闭；Ruleset `main-protection`（PR + `build / gates / tests` + 禁强推/删除，无绕过角色）。
+- **试点已关闭**：AI novel 采纳包 9/9、两次真实 TDD（GAP-001/REQ-004）、8 测试/7 变异、CI + Ruleset、回滚演练；历史 6 项 retrofit 已接受为例外。
+- **分支保护已生效**：Ruleset `main-protection`（PR + `candidate-archive / governance` + 禁强推/删除，无绕过角色）。
 - 历史：首轮 MUT-06 存活导致 `blocked`（0.833 < 0.90），已通过补测试关闭；完整记录见 `CHANGELOG.md` 与历史 run 账本。
 - 工具链：800+ 项结构检查 0 失败，38 个测试全绿，治理契约自检 15/15。
 
 ## 下一动作
 
-1. **VD-015**：在 AI novel 选 1 个真实小变更，按 T2 补齐 spec/DDD/Gherkin/TDD 证据，记录耗时、误报、人工接管与回滚。
+1. 按需扩面到第二个真实项目：复制 `PILOT-PLAN.md` 流程，目标是与资金/权限相关的 T1/T2 变更。
 2. 所有后续改动走分支 + PR；`main` 直推会被 Ruleset 拒绝。
 3. 治理状态超过 24h 后重跑 `python scripts\check_project.py` 与 `python scripts\governance_check.py`。

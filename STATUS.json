@@ -4,10 +4,10 @@
   "stage": "verify",
   "status": "pass",
   "owner": "vibe-delivery-maintainer",
-  "generated_at": "2026-12-02T12:05:36Z",
-  "last_verified_at": "2026-12-02T12:05:36Z",
+  "generated_at": "2026-12-02T12:12:27Z",
+  "last_verified_at": "2026-12-02T12:12:27Z",
   "freshness_ttl_hours": 24,
-  "run_id": "20261202T120535Z-b18741",
+  "run_id": "20261202T121227Z-54ff8d",
   "execution_scope": "project_root_execution",
   "startup_context_ref": "reports/evidence/startup-context.json",
   "source_refs": [
@@ -18,12 +18,12 @@
     "config/sheets.json"
   ],
   "evidence": [
-    "reports/audit/20261202T120535Z-b18741/ledger.json",
-    "reports/audit/20261202T120535Z-b18741/ledger.md",
+    "reports/audit/20261202T121227Z-54ff8d/ledger.json",
+    "reports/audit/20261202T121227Z-54ff8d/ledger.md",
     "reports/reconciliation.json",
     "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx"
   ],
-  "next_action": "保持 24h 内重跑审计；main 已启用 Ruleset，下一步完成 A-002 首个真实小变更并按 PILOT-PLAN 回填指标。",
+  "next_action": "保持 24h 内重跑审计；试点已关闭，按需扩面到第二个真实项目，所有变更走 PR + Ruleset。",
   "dependencies": [
     "AI Agent Governance (policy plane, read-only binding)",
     "AI Agent Manager (control plane, optional routing)"
@@ -31,20 +31,20 @@
   "failure": null,
   "reconciliation": {
     "status": "matched",
-    "checked_at": "2026-12-02T12:05:36Z",
+    "checked_at": "2026-12-02T12:12:27Z",
     "evidence_ref": "reports/reconciliation.json"
   },
   "metrics": {
     "sheets": 13,
-    "checks": 810,
+    "checks": 804,
     "check_fail": 0,
     "check_warn": 0,
     "gates": 14,
     "gate_pass": 14,
     "gate_warn": 0,
     "gate_fail": 0,
-    "issues": 1,
-    "adoption_gaps": 1,
+    "issues": 0,
+    "adoption_gaps": 0,
     "mutation_score": 1.0,
     "trace_coverage": 1.0,
     "pass_rate": 1.0

@@ -168,7 +168,7 @@ def _add_table(ws, spec: dict, last_row: int) -> None:
 
 def _add_validation(ws, spec: dict, last_row: int) -> None:
     for (sheet_id, col), name in DV_MAP.items():
-        if sheet_id != spec["id"] or last_row < 4:
+        if sheet_id != spec["id"]:
             continue
         dv = DataValidation(type="list", formula1=f"={name}", allow_blank=True, showDropDown=False)
         dv.error = f"请从「{name}」字典页选择取值"

@@ -14,7 +14,7 @@ owner: vibe-delivery-maintainer
 
 - **工具链与示例变更均已通过**：13 张工作表、14 道门禁、800+ 项结构检查、38 个单元测试。
 - **门禁先阻断、后修复闭环已验证**：首轮 `CHG-2026-001` 因 MUT-06 存活被判 `blocked`；补“注册 7 天内但已支付”测试后变异分数 6/6 = 1.0，14/14 门禁通过，`STATUS.status=pass`。阻断记录保留在 `CHANGELOG.md` 与历史账本中。
-- 剩余 1 项为**试点执行缺口**：A-002 已在 `D:\AI novel` 完成只读评估，尚需一个真实小变更走完整流程；`main` 已启用 Ruleset（PR + 必需检查 + 禁强推/删除）。
+- 当前**无未关闭项**：AI novel 试点已关闭（两次真实 TDD、CI、Ruleset、回滚演练）；GAP-002 作为历史 retrofit 例外接受（2027-01-31 复核）。
 
 ## 这个项目回答什么
 
@@ -104,10 +104,8 @@ MIT © 2026 SwainLeung。完整文本见 [LICENSE](LICENSE)。
 
 ## 当前未关闭项
 
-| ID | 问题 | 风险 | 负责人 | 截止 |
-|---|---|---|---|---|
-| A-002 | 真实项目试点：AI novel 已 public，Ruleset 28563594 生效；两次真实 TDD、8 测试/7 变异全绿；剩余历史 retrofit | 中 | delivery-lead | 2026-12-31 |
+**无。** 试点 A-002 已关闭：AI novel 采纳包 9/9、两次真实 RED→GREEN、8 测试/7 变异全绿、CI 与 Ruleset 生效、回滚演练通过。
 
-已关闭：F-001（MUT-06 存活）、F-002（REQ-004 无场景）、F-003（`coupon_clock.py` 未追踪）、A-001（CI 未接入）、A-003（分支保护受限）。详见 `CHECKLIST.md`、`CHANGELOG.md` 与 Excel `09_问题台账`。
+已关闭：F-001（MUT-06 存活）、F-002（REQ-004 无场景）、F-003（`coupon_clock.py` 未追踪）、A-001（CI 未接入）、A-002（真实项目试点）、A-003（分支保护受限）。详见 `CHECKLIST.md`、`CHANGELOG.md` 与 Excel `09_问题台账`。
 
 `main` 分支保护已生效（Ruleset `main-protection`：必须 PR、`build / gates / tests` 通过、禁删除/禁强推、无绕过角色）。检查：`python scripts\branch_protection.py`；证据：`reports/branch-protection.json`。

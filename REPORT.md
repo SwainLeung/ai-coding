@@ -78,13 +78,18 @@ vibe-delivery/
 | 回滚 | `rollback/ROLLBACK-MANIFEST.json` + baseline zip |
 | 工作簿 | `artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx` |
 
-## 六、剩余试点缺口（非门禁缺陷）
+## 六、试点结果（已关闭）
 
-| ID | 事项 | 风险 | 负责人 | 截止 |
-|---|---|---|---|---|
-| A-002 | 真实项目试点进行中：`D:\AI novel` 已完成只读评估（T2 / 0/9 产物 / STATUS 过期），首个真实小变更未开始 | 中 | delivery-lead | 2026-12-31 |
+| 项 | 结果 |
+|---|---|
+| 采纳包 | 9/9 产物，已合并（PR #1） |
+| 真实 TDD | 2 条（GAP-001、REQ-004），RED→GREEN 证据齐全 |
+| 测试 / 变异 | 8/8 通过；7/7 杀死（1.0） |
+| CI / 保护 | tests.yml 6 次运行成功；public + Ruleset 28563594，直推被拒 |
+| 回滚演练 | 旧实现 1 fail + 1 error → 恢复 8 pass（约 1s） |
+| 误报 / 人工接管 | 0 / 0；人工投入约 3.5h |
 
-已在 `08_落地路线图` P3 与 `09_问题台账` 登记，不计为门禁失败。A-001（CI）与 A-003（分支保护）已关闭；`main` Ruleset 已生效。
+A-002 已关闭。历史 6 项 retrofit 测试经 `DECISION-2026-12-02-RETROFIT-EXCEPTION` 接受为例外（2027-01-31 复核），新变更必须真实 RED→GREEN。
 
 ## 七、下一步
 
