@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v2.6.0 · 第二试点 SSOT 完成（T1）
+
+- SSOT [PR #1](https://github.com/SwainLeung/SSOT/pull/1) 合入（`a034d10`）：wildcard root 解析后必须位于仓库根内，否则抛 `CopyPolicyError`；新增 `PILOT-SSOT-001` T1 治理包。
+- 真实 RED→GREEN：`12:34:31.683652Z`（ValueError）→ `12:34:41.953600Z`（10 tests OK）。
+- CI actions 升 v7；PR/main 运行均成功；新增 [PR #2](https://github.com/SwainLeung/SSOT/pull/2)（`df063ea`）记录并验证 Ruleset。
+- SSOT 为 public：创建 Ruleset `main-protection`（id `28565722`），必需检查 `test`，直推 main 被 GH013 拒绝。
+- 指标：10/10 tests、0.125s、人工约 1h、误报 0；证据 `reports/pilot/ssot/`。
+
 ## 2026-12-02 · v2.5.1 · 第二试点候选评估（SSOT）
 
 - 只读评估 `D:\SSOT`：23 文件、Python 3.11、9 tests 0.113s 全绿、guard/report clean、已有 GitHub Actions。

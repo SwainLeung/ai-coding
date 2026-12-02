@@ -63,3 +63,16 @@ python scripts\onboard_project.py --root "D:\SSOT" --id PILOT-SSOT-001 --tier T1
 4. 回填耗时、误报、回滚指标到本项目。
 
 证据：`reports/pilot/ssot/readiness.json`、`readiness.md`、本文件。
+
+## 执行结果（2026-12-02）
+
+| 项 | 结果 |
+|---|---|
+| 变更 | wildcard root 逃逸校验（`target_roots`/`project_roots`/`_roots`） |
+| TDD | RED 12:34:31.683652Z（ValueError）→ GREEN 12:34:41.953600Z（10/10） |
+| PR | [#1](https://github.com/SwainLeung/SSOT/pull/1) 合入 `a034d10`；[#2](https://github.com/SwainLeung/SSOT/pull/2) 记录 Ruleset `df063ea` |
+| CI | actions v7；PR/main 运行均成功 |
+| 保护 | Ruleset `main-protection`（28565722），必需检查 `test`，直推被拒 |
+| 成本 | 人工约 1h；测试 0.125s；误报 0 |
+
+产物：`reports/pilot/ssot/transplant.json`、`metrics.json`。

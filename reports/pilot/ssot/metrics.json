@@ -1,0 +1,21 @@
+{
+  "schema_version": "vibe-delivery-pilot-metrics@1.0.0",
+  "pilot_id": "ssot",
+  "change_id": "PILOT-SSOT-001",
+  "tier": "T1",
+  "status": "closed",
+  "tests_total": 10,
+  "tests_passed": 10,
+  "test_seconds": 0.125,
+  "tdd_mode": "tdd-real",
+  "tdd_red_at": "2026-12-02T12:34:31.683652Z",
+  "tdd_green_at": "2026-12-02T12:34:41.953600Z",
+  "failures": 0,
+  "false_positives": 0,
+  "human_effort_hours": 1.0,
+  "mutation": "not_required_for_T1",
+  "artifact_readiness": "7/9（T1 不需要 oracle/truth_registry）",
+  "ci": "SSOT ci.yml；PR/main 运行成功",
+  "branch_protection": "active（ruleset 28565722；必需检查 test）",
+  "notes": "第二次真实试点，1 小时内完成 RED→GREEN、治理包、CI 与 Ruleset。"
+}

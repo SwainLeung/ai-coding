@@ -4,10 +4,10 @@
   "stage": "verify",
   "status": "pass",
   "owner": "vibe-delivery-maintainer",
-  "generated_at": "2026-12-02T12:28:59Z",
-  "last_verified_at": "2026-12-02T12:28:59Z",
+  "generated_at": "2026-12-02T12:38:50Z",
+  "last_verified_at": "2026-12-02T12:38:50Z",
   "freshness_ttl_hours": 24,
-  "run_id": "20261202T122859Z-e97912",
+  "run_id": "20261202T123849Z-f1f062",
   "execution_scope": "project_root_execution",
   "startup_context_ref": "reports/evidence/startup-context.json",
   "source_refs": [
@@ -18,8 +18,8 @@
     "config/sheets.json"
   ],
   "evidence": [
-    "reports/audit/20261202T122859Z-e97912/ledger.json",
-    "reports/audit/20261202T122859Z-e97912/ledger.md",
+    "reports/audit/20261202T123849Z-f1f062/ledger.json",
+    "reports/audit/20261202T123849Z-f1f062/ledger.md",
     "reports/reconciliation.json",
     "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx"
   ],
@@ -31,7 +31,7 @@
   "failure": null,
   "reconciliation": {
     "status": "matched",
-    "checked_at": "2026-12-02T12:28:59Z",
+    "checked_at": "2026-12-02T12:38:50Z",
     "evidence_ref": "reports/reconciliation.json"
   },
   "metrics": {

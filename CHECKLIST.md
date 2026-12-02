@@ -40,6 +40,8 @@
 | VD-034 | 关闭试点 A-002 | delivery-lead | done | VD-033 | 指标齐全、误报 0、回滚 1s、Ruleset 生效 | `reports/pilot/ai-novel/PILOT-REPORT.md` | 按需扩面 |
 | VD-035 | 第二项目上架脚手架 | delivery-lead | done | VD-034 | dry-run/写入/拒绝覆盖/不碰业务文件；4 项测试；文档 ONBOARDING.md | `scripts/onboard_project.py`, `docs/ONBOARDING.md`, `tests/test_onboard.py` | 选目标项目 |
 | VD-036 | 第二试点候选评估（SSOT） | delivery-lead | done | VD-035 | T1；9 tests 0.113s；guard/report clean；0/9 产物；dry-run 未写入 | `reports/pilot/ssot/ASSESSMENT.md`, `readiness.json` | 授权后写 PILOT-SSOT-001 |
+| VD-037 | SSOT 真实 TDD 与 T1 治理包 | delivery-lead | done | VD-036 | RED 12:34:31Z → GREEN 12:34:41Z；10/10 tests；PR #1 合入 a034d10 | `https://github.com/SwainLeung/SSOT/pull/1`, `reports/pilot/ssot/transplant.json` | - |
+| VD-038 | SSOT 转 public 后启用 Ruleset | delivery-lead | done | VD-037 | ruleset 28565722；必需检查 test；直推 GH013 拒绝；PR #2 合入 df063ea | `reports/pilot/ssot/transplant.json` | - |
 
 ## 当前阻断/风险
 
