@@ -37,6 +37,14 @@ class WorkbookTests(unittest.TestCase):
             actual = [ws.cell(row=3, column=i + 1).value for i in range(len(spec["columns"]))]
             self.assertEqual(actual, spec["columns"], spec["id"])
 
+    def test_change_sheet_lists_both_pilots(self):
+        ws = self.wb["04_变更包盘点"]
+        ids = [ws.cell(row=r, column=1).value for r in range(4, ws.max_row + 1)]
+        self.assertIn("CHG-2026-001", ids)
+        self.assertIn("PILOT-AINOVEL-001", ids)
+        self.assertIn("PILOT-SSOT-001", ids)
+        self.assertEqual(len(ids), 3)
+
     def test_gridlines_off_and_frozen(self):
         for ws in self.wb.worksheets:
             self.assertFalse(ws.sheet_view.showGridLines, ws.title)

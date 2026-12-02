@@ -145,6 +145,36 @@ def build(root: Path = ROOT) -> dict:
         for t in tiers_cfg["tiers"]
     ]
 
+    pilot_rows = [
+        [
+            "PILOT-AINOVEL-001",
+            "候选稿版本归档（AI novel）",
+            "T2",
+            "T2",
+            "已合并",
+            "L2",
+            "novel.candidate-archive",
+            5,
+            4,
+            "100%",
+            1.0,
+            "ai-novel-maintainer",
+        ],
+        [
+            "PILOT-SSOT-001",
+            "wildcard root 逃逸校验（SSOT）",
+            "T1",
+            "T1",
+            "已合并",
+            "L2",
+            "ssot.copy-policy",
+            1,
+            1,
+            "100%",
+            "n/a",
+            "ssot-maintainer",
+        ],
+    ]
     rows["04_变更包盘点"] = [
         [
             pkg["change_id"],
@@ -159,7 +189,8 @@ def build(root: Path = ROOT) -> dict:
             _pct(pkg["trace_coverage"]),
             pkg["mutation"]["score"],
             pkg["owner"],
-        ]
+        ],
+        *pilot_rows,
     ]
 
     trace_rows = []
@@ -241,6 +272,7 @@ def build(root: Path = ROOT) -> dict:
             ["变异分数", "杀死变异体 / 总数", pkg["mutation"]["score"], 0.9, round(pkg["mutation"]["score"] - 0.9, 3), "高", "补“已支付但注册 7 天内”的测试", "impl-owner"],
             ["方法论剧场指数", "无 prevents 的门禁数", 0, 0, 0, "低", "G-COST-02 已在每次审计中复核", "delivery-lead"],
             ["误报", "本 run 误报数", 0, 0, 0, "低", "等价变异体需登记 waiver 而非调低阈值", "delivery-lead"],
+            ["试点人工投入", "两个试点合计（人时）", 4.5, 8.0, 3.5, "低", "AI novel 3.5 + SSOT 1.0；流程已可复用", "delivery-lead"],
         ]
     )
     rows["07_成本与风险"] = cost_rows
@@ -249,7 +281,7 @@ def build(root: Path = ROOT) -> dict:
         ["P0 分档与快检", "第 1–2 周", "把文档/格式变更与行为变更分开，先让分层机制运转", "G-META-01、G-TIER-01、G-SPEC-L1、G-COST-01/02", "T0 变更 60s 内出结论；无 prevents 门禁为 0", "delivery-lead"],
         ["P1 行为与实现纪律", "第 3–4 周", "业务规则变更引入 Gherkin 与 RED→GREEN 证据", "G-DDD-01、G-BDD-01、G-TDD-01", "业务 REQ 场景覆盖 100%；RED 先于 GREEN 可机检", "qa-owner"],
         ["P2 真值与变异", "第 5–8 周", "把业务真值移出 Agent 可写范围，关键变更跑变异测试", "G-ORACLE-01、G-MUT-01、G-REVIEW-01", "真值哈希零漂移；变异分数 ≥0.90", "oracle-owner"],
-        ["P3 扩面与观测", "第 9–12 周", "接入 CI 与分支保护，记录等待/误报/回滚", "全部门禁 + 7/28/56/90 天观测", "真实项目试点 1 个；误报率 ≤5%；门禁不可被静默跳过", "delivery-lead"],
+        ["P3 扩面与观测", "第 9–12 周", "接入 CI 与分支保护，记录等待/误报/回滚", "全部门禁 + 7/28/56/90 天观测", "真实项目试点 2 个；误报率 ≤5%；门禁不可被静默跳过", "delivery-lead"],
     ]
 
     rows["09_问题台账"] = [
@@ -286,6 +318,9 @@ def build(root: Path = ROOT) -> dict:
         ["BDD 覆盖", f"{bdd_covered}/{pkg['requirements']} REQ 有场景", f"{pkg['requirements']}/{pkg['requirements']}", f"-{pkg['requirements'] - bdd_covered}", "features/coupon.feature", "qa-owner"],
         ["T2 门禁成本", f"{pkg['gate_costs'].get('T2')}s", f"≤{budgets.get('T2')}s", f"{int(budgets.get('T2', 0)) - int(pkg['gate_costs'].get('T2', 0))}s 余量", "config/gates.json", "delivery-lead"],
         ["未关闭问题", str(len(issues)), "0", f"-{len(issues)}", "reports/audit/latest.json", "delivery-lead"],
+        ["AI novel 试点", "8/8 tests；2 条真实 RED→GREEN", "8/8", "0", "reports/pilot/ai-novel/transplant.json", "delivery-lead"],
+        ["SSOT 试点", "10/10 tests；1 条真实 RED→GREEN", "10/10", "0", "reports/pilot/ssot/transplant.json", "delivery-lead"],
+        ["试点误报", "AI novel 0；SSOT 0", "0", "0", "reports/pilot/*/metrics.json", "delivery-lead"],
         ["工作表结构", f"{len(sheets_cfg['sheets'])}/{len(sheets_cfg['sheets'])} 已生成", f"{len(sheets_cfg['sheets'])}/{len(sheets_cfg['sheets'])}", "0", "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx", "delivery-lead"],
     ]
 
@@ -333,7 +368,7 @@ def build(root: Path = ROOT) -> dict:
             ("结论 1", "分层有效：文档变更 10s、范围变更 70s、关键变更 209s，均在预算内，且 T2 才引入变异测试与人工签核。"),
             ("结论 2", "真值隔离生效：4 个受保护文件哈希登记，Agent 写入 oracle/ 会被 G-ORACLE-01 直接判失败。"),
             ("结论 3", "阻断→修复闭环已验证：首轮 MUT-06 存活被判 blocked，补“注册 7 天内但已支付”测试后 6/6 杀死、14 道门禁全过。"),
-            ("结论 4", "试点已关闭：AI novel 完成两次真实 TDD、8 测试/7 变异、CI 与 Ruleset；历史 6 项 retrofit 已接受为例外。"),
+            ("结论 4", "两个真实试点闭环：AI novel（T2，两次 TDD/8 测试/7 变异）与 SSOT（T1，10 测试）；均有 CI 与 Ruleset，误报 0。"),
         ]
         next_action = "下一步：按需扩面到第二个真实项目；所有变更持续走 PR + Ruleset 流程。"
     else:
@@ -374,6 +409,7 @@ def build(root: Path = ROOT) -> dict:
             (f.as_dict() if hasattr(f, "as_dict") else f) for f in pkg["findings"]
         ],
         "issues": issues,
+        "pilots": pilot_rows,
         "adoption_gaps": ADOPTION_GAPS,
         "metrics": metrics,
         "overview": overview,

@@ -9,8 +9,9 @@ from .base import Checker, SheetView
 def audit(view: SheetView, inv: dict) -> tuple[list, int]:
     c = Checker(view)
     pkg, m = inv["package"], inv["metrics"]
+    pilots = inv.get("pilots", [])
     rows = view.rows()
-    c.check(len(rows) == 1, "变更包盘点只应有一行（当前接入 1 个包）", f"实际 {len(rows)}")
+    c.check(len(rows) == 1 + len(pilots), "变更包盘点行数与账本不符", f"实际 {len(rows)} / 期望 {1 + len(pilots)}")
     if not rows:
         return c.result()
     row = rows[0]
@@ -23,4 +24,11 @@ def audit(view: SheetView, inv: dict) -> tuple[list, int]:
     c.check(str(row[9]) == "100%", "追踪完整率应为 100%", str(row[9]))
     c.check(abs(float(row[10]) - float(m["mutation_score"])) < 1e-9, "变异分数与账本不符", f"{row[10]} != {m['mutation_score']}")
     c.check(row[4] != "可发布" or pkg["status"] == "pass", "状态被美化：包未通过却显示可发布")
+
+    for expected, actual in zip(pilots, rows[1:]):
+        c.check(list(actual[:10]) == expected[:10], "试点行与账本不符", f"{actual[0]}")
+        c.check(actual[2] == actual[3], "试点声明/计算分级不一致", f"{actual[0]}: {actual[2]} != {actual[3]}")
+        c.check(actual[4] in {"可发布", "已合并"}, "试点状态非法", f"{actual[0]}: {actual[4]}")
+        if str(actual[10]) not in {"n/a", "—"}:
+            c.check(0.0 <= float(actual[10]) <= 1.0, "试点变异分数越界", f"{actual[0]}: {actual[10]}")
     return c.result()
