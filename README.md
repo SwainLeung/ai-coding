@@ -12,7 +12,7 @@ owner: vibe-delivery-maintainer
 
 ## 一句话结论
 
-- **工具链与示例变更均已通过**：13 张工作表、14 道门禁、800+ 项结构检查、60 个单元测试。
+- **工具链与示例变更均已通过**：13 张工作表、14 道门禁、800+ 项结构检查、64 个单元测试。
 - **门禁先阻断、后修复闭环已验证**：首轮 `CHG-2026-001` 因 MUT-06 存活被判 `blocked`；补“注册 7 天内但已支付”测试后变异分数 6/6 = 1.0，14/14 门禁通过，`STATUS.status=pass`。阻断记录保留在 `CHANGELOG.md` 与历史账本中。
 - 当前**无未关闭项**：AI novel 试点已关闭（两次真实 TDD、CI、Ruleset、回滚演练）；GAP-002 作为历史 retrofit 例外接受（2027-01-31 复核）。
 
@@ -42,7 +42,7 @@ python scripts\build_workbook.py
 # 3) 跑门禁 + 审计工作簿 + 写账本/STATUS/dashboard
 python scripts\audit.py                # 退出码：0 PASS / 1 WARN / 2 FAIL
 
-# 4) 提交前全检（build + audit + 60 tests）
+# 4) 提交前全检（build + audit + 64 tests）
 python scripts\check_project.py
 
 # 5) 变更分级（不改任何文件）
@@ -68,6 +68,9 @@ python scripts\sdd_joint_check.py
 
 # 12) 给新项目注入 Spec Kit 启动包（默认 dry-run）
 python scripts\bootstrap_spec_kit.py --root "D:\NewProject" --write
+
+# 13) 一键注入 SDD/DDD/BDD/TDD 全方法栈（默认 dry-run）
+python scripts\enable_method_stack.py --root "D:\NewProject" --id new-project
 ```
 
 `audit` 当前返回 **0（PASS）**：14 道门禁全部通过。若未来回归到阻断状态，退出码为 `2`，`STATUS.status=blocked`，并在 `09_问题台账` 给出修复项。
@@ -94,12 +97,12 @@ src/vibe_delivery/
   status.py             STATUS.json / dashboard.json / dashboard.html 投影
   workbook.py           openpyxl 生成器（样式对齐 AI SEO 工作簿规范）
 scripts/                build / audit / check / classify / seal / register
-tests/                  60 个 unittest（分级、门禁、变异、工作簿、账本）
+tests/                  64 个 unittest（分级、门禁、变异、工作簿、账本）
 artifacts/              VIBE_DELIVERY_方法栈门禁盘点.xlsx
 reports/audit/<run-id>/ 不可变账本（JSON + Markdown + 每 Sheet 结果）
 decisions/              T2 变更签核、领域语言、真值固定三份决策记录
 rollback/               基线包与回滚清单
-docs/                   架构、方法栈、门禁策略、真值、Excel 规范、CI、上架指南、工期估算、Backlog 规划、Spec Kit 评估/启动、试点方案、治理绑定、路线图
+docs/                   架构、方法栈、门禁策略、真值、Excel 规范、CI、上架指南、工期估算、Backlog 规划、Spec Kit 评估/启动、一键赋能、试点方案、治理绑定、路线图
 ```
 
 ## 治理与控制面

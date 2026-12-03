@@ -54,10 +54,12 @@
 | VD-048 | 修复 CRLF/LF 哈希不一致 | delivery-lead | done | VD-047 | 自检归一化哈希 + 证据更新 + .gitattributes；PR #3 合入 7fc16d3 | `https://github.com/SwainLeung/ads-automation/pull/3` | - |
 | VD-049 | Ads 无 CLI 的 SDD 部署评估 | delivery-lead | done | VD-048 | 官方 CLI 缺失但 uv 可用；方法可等价、工具部署不可宣称 | `docs/SDD-DEPLOYMENT.md` | 可选安装 specify |
 | VD-050 | Ads SDD 产物与机检 | delivery-lead | done | VD-049 | constitution + specs/001；sdd_check 20；11 tests；PR #4 合入 d7a8679 | `https://github.com/SwainLeung/ads-automation/pull/4` | 迁移官方 CLI / 补 BDD steps |
-| VD-051 | Spec Kit 联合评估与跨仓检查 | delivery-lead | done | VD-050 | CLI 1.4.7 安装；ai-coding 暂不 init；双轨方案；joint check PASS；60 tests | `docs/SPEC-KIT-ASSESSMENT.md`, `scripts/sdd_joint_check.py` | 需要时再 init |
+| VD-051 | Spec Kit 联合评估与跨仓检查 | delivery-lead | done | VD-050 | CLI 1.4.7 安装；ai-coding 暂不 init；双轨方案；joint check PASS；64 tests | `docs/SPEC-KIT-ASSESSMENT.md`, `scripts/sdd_joint_check.py` | 需要时再 init |
 | VD-052 | Spec Kit 复用启动包 | delivery-lead | done | VD-051 | 模板 7 件 + bootstrap（dry-run/不覆盖）+ 4 tests；文档 | `templates/spec-kit/`, `scripts/bootstrap_spec_kit.py`, `docs/SPEC-KIT-ADOPTION.md` | 选新项目试跑 |
 | VD-053 | 其他项目 init + bootstrap | delivery-lead | pending | VD-052 | 新项目按 S3 流程接入；预计 0.5–1 天 | `docs/SPEC-KIT-ADOPTION.md` | 指定目标项目 |
 | VD-054 | ai-coding 自身 init | delivery-lead | pending | VD-053 | 暂缓；需先建 FR↔REQ 双轨桥接 | `docs/SPEC-KIT-ASSESSMENT.md` | 产品发现需求出现 |
+| VD-055 | 一键方法栈赋能 | delivery-lead | done | VD-054 | 注入 SDD/DDD/BDD/TDD + 检查器 + CI；dry-run/不覆盖；4 tests | `scripts/enable_method_stack.py`, `docs/ONE-CLICK-ENABLE.md` | 选新项目试跑 |
+| VD-056 | 新项目一键赋能验证 | delivery-lead | pending | VD-055 | 按 S3b 在一个真实项目执行并回填指标 | `docs/ONE-CLICK-ENABLE.md` | 指定目标项目 |
 
 ## 当前阻断/风险
 
@@ -65,7 +67,7 @@
 - **试点已关闭**：AI novel 采纳包 9/9、两次真实 TDD（GAP-001/REQ-004）、8 测试/7 变异、CI + Ruleset、回滚演练；历史 6 项 retrofit 已接受为例外。
 - **分支保护已生效**：Ruleset `main-protection`（PR + `candidate-archive / governance` + 禁强推/删除，无绕过角色）。
 - 历史：首轮 MUT-06 存活导致 `blocked`（0.833 < 0.90），已通过补测试关闭；完整记录见 `CHANGELOG.md` 与历史 run 账本。
-- 工具链：800+ 项结构检查 0 失败，60 个测试全绿，治理契约自检 15/15。
+- 工具链：800+ 项结构检查 0 失败，64 个测试全绿，治理契约自检 15/15。
 
 ## 下一动作
 

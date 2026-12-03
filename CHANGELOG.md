@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-03 · v2.10.0 · 一键方法栈赋能
+
+- 新增 `scripts/enable_method_stack.py`：一条命令注入 SDD（constitution/specs）、DDD（context-map/模板）、BDD（feature 模板）、TDD（证据模板）+ 两个检查器 + CI + `.gitattributes`；默认 dry-run，不覆盖已有文件。
+- 新增 `docs/ONE-CLICK-ENABLE.md`：注入清单、兼容矩阵、首次接入流程、严格模式与回滚。
+- 通用检查器支持“0 feature / 0 变更包”的初始状态（warning）；`SDD_STRICT`/`METHOD_STACK_STRICT` 可切换为失败。
+- 新增 4 项测试（60 → 64）。
+
 ## 2026-12-03 · v2.9.5 · Spec Kit 复用启动包
 
 - 新增 `templates/spec-kit/`：宪法、spec/plan/tasks/checklist 模板、通用 `sdd_check.py`、FR↔REQ 桥示例。
