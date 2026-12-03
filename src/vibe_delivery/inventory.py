@@ -287,7 +287,7 @@ def build(root: Path = ROOT) -> dict:
             ["方法论剧场指数", "无 prevents 的门禁数", 0, 0, 0, "低", "G-COST-02 已在每次审计中复核", "delivery-lead"],
             ["误报", "本 run 误报数", 0, 0, 0, "低", "等价变异体需登记 waiver 而非调低阈值", "delivery-lead"],
             ["试点人工投入", "三个试点合计（人时）", 5.0, 8.0, 3.0, "低", "AI 3.5 + SSOT 1.0 + Ads 0.5；流程已可复用", "delivery-lead"],
-            ["试点基线（T1）", "SSOT 实测工期（人时）", 1.0, 1.5, 0.5, "低", "作为后续 T1 估算起点；n=1，用区间", "delivery-lead"],
+            ["试点基线（T1）", "SSOT 1.0h / Ads 0.5h", 1.0, 1.5, 0.5, "低", "T1 区间 ±60%，覆盖两个样本", "delivery-lead"],
         ]
     )
     rows["07_成本与风险"] = cost_rows

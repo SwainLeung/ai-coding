@@ -34,7 +34,7 @@ def estimate(
     )
     hours = hours * float(model.get("calibration_factor", 1.0))
     hours = max(model["min_hours"], round(hours, 2))
-    spread = model["range_pct"]
+    spread = model.get("range_pct_by_tier", {}).get(tier, model["range_pct"])
     low = max(model["min_hours"], round(hours * (1 - spread), 2))
     high = round(hours * (1 + spread), 2)
 

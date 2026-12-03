@@ -27,6 +27,19 @@
       "tests": 8,
       "sample_size": 1,
       "source": "reports/pilot/ai-novel/transplant.json"
+    },
+    {
+      "id": "ADS-T1",
+      "project": "Ads automation",
+      "tier": "T1",
+      "human_hours": 0.5,
+      "test_seconds": 0.011,
+      "files": 2,
+      "diff_lines": 12,
+      "scenarios": 1,
+      "tests": 9,
+      "sample_size": 1,
+      "source": "reports/pilot/ads-automation/transplant.json"
     }
   ],
   "model": {
@@ -42,6 +55,11 @@
     "test_seconds_per_test": 0.02,
     "range_pct": 0.35,
     "min_hours": 0.2,
-    "calibration_factor": 1.05
+    "calibration_factor": 1.05,
+    "range_pct_by_tier": {
+      "T0": 0.35,
+      "T1": 0.6,
+      "T2": 0.35
+    }
   }
 }

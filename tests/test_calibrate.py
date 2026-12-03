@@ -20,17 +20,18 @@ class CalibrateTests(unittest.TestCase):
 
     def test_rows_match_baselines(self):
         result = calibrate(self.cfg)
-        self.assertEqual(len(result["rows"]), 2)
+        self.assertEqual(len(result["rows"]), 3)
         ids = [r["id"] for r in result["rows"]]
-        self.assertEqual(ids, ["SSOT-T1", "AINOVEL-T2"])
+        self.assertEqual(ids, ["SSOT-T1", "AINOVEL-T2", "ADS-T1"])
         self.assertEqual(result["rows"][0]["residual_pct"], 14.4)
+        self.assertEqual(result["rows"][2]["residual_pct"], -41.3)
         self.assertGreater(result["rows"][1]["factor"], 1.0)
 
     def test_suggested_factor_is_near_current(self):
         result = calibrate(self.cfg)
-        self.assertAlmostEqual(result["suggested_factor"], 1.054, places=3)
-        self.assertLess(abs(result["suggested_factor"] - result["current_factor"]), 0.01)
-        self.assertLess(result["mean_abs_residual_pct"], 10)
+        self.assertAlmostEqual(result["suggested_factor"], 0.977, places=3)
+        self.assertLess(result["suggested_factor"], result["current_factor"])
+        self.assertLess(result["mean_abs_residual_pct"], 25)
 
     def test_apply_factor_sets_value(self):
         updated = apply_factor(self.cfg, 1.123)
