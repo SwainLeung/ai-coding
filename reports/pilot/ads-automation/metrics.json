@@ -1,0 +1,19 @@
+{
+  "schema_version": "vibe-delivery-pilot-metrics@1.0.0",
+  "pilot_id": "ads-automation",
+  "change_id": "PILOT-ADS-001",
+  "tier": "T1",
+  "status": "closed",
+  "repo_visibility": "private",
+  "tests_total": 9,
+  "tests_passed": 9,
+  "test_seconds": 0.011,
+  "tdd_mode": "tdd-real",
+  "failures": 1,
+  "false_positives": 0,
+  "human_effort_hours": 0.5,
+  "artifact_readiness": "7/9（T1 不需要 oracle/truth_registry）",
+  "ci": "ads-automation tests.yml；PR run 47027011441 成功",
+  "branch_protection": "blocked（私有 + 免费，403）",
+  "notes": "首次将无 git 项目纳入：初始化仓库、私有远端、T1 真实 TDD 与最小 CI。"
+}
