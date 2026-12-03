@@ -1,0 +1,42 @@
+{
+  "schema_version": "vibe-delivery-transplant@1.0.0",
+  "generated_at": "2026-12-03T03:25:00Z",
+  "target": "D:\\Ads automation",
+  "repo": "SwainLeung/ads-automation",
+  "visibility": "private",
+  "initialized_git": true,
+  "base_commit": "4b9cc65",
+  "branches": [
+    {
+      "name": "pilot/ads-001-duplicate-sku",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/ads-automation/pull/1",
+      "merge_commit": "b54137f",
+      "scope": "validate 拒绝重复 inventory SKU；新增 T1 治理包与 CI",
+      "diff_stat": {"files": 11, "insertions": 264, "deletions": 0},
+      "implementation_modified": ["src/ads_automation/main.py"]
+    }
+  ],
+  "tier": "T1",
+  "tests": {"total": 9, "passed": 9, "seconds": 0.011},
+  "tdd": {
+    "mode": "tdd-real",
+    "test": "test_duplicate_inventory_sku_is_rejected",
+    "red_at": "2026-12-03T03:20:43.766978Z",
+    "green_at": "2026-12-03T03:20:48.295752Z",
+    "red_failure": "validate returned no errors for duplicate sku",
+    "green_result": "9 tests OK"
+  },
+  "ci": {
+    "workflow": ".github/workflows/tests.yml",
+    "runs": [47027011441]
+  },
+  "branch_protection": {
+    "status": "blocked",
+    "reason": "HTTP 403: private repo on free plan; upgrade or make public",
+    "evidence": "reports/pilot/ads-automation/protection.json"
+  },
+  "human_effort_hours": 0.5,
+  "false_positives": 0,
+  "rollback": "revert b54137f；实现改动约 8 行"
+}

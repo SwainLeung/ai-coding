@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-03 · v2.9.0 · 第三试点 Ads automation（T1）
+
+- 将无 git 的 `D:\Ads automation` 初始化为仓库并推送私有远端（51 文件；secrets 扫描干净；settings/output/input csv 保持忽略）。
+- [PR #1](https://github.com/SwainLeung/ads-automation/pull/1) 合入（`b54137f`）：`validate` 拒绝重复 inventory SKU；9 tests 全绿（0.011s），真实 RED→GREEN。
+- 新增最小 CI（unittest）；Ruleset 因私有 + 免费账户 **403**，记录于 `reports/pilot/ads-automation/protection.json`。
+- 盘点 `04` 增至 4 行（示例 + 三个试点）；`07/11` 同步；结构检查 839 → **849**。
+
 ## 2026-12-02 · v2.8.1 · 第三试点候选评估与规划
 
 - 只读扫描 `D:\AI sites bridge`：5,970 文件 / 40 MB、44 个测试文件、无 CI、落后远端 25、计算 T1、0/9 产物。

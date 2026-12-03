@@ -1,0 +1,16 @@
+{
+  "schema_version": "vibe-delivery-protection@1.0.0",
+  "generated_at": "2026-12-03T03:25:00Z",
+  "repo": "SwainLeung/ads-automation",
+  "target": "main",
+  "status": "blocked",
+  "reason": "HTTP 403: Upgrade to GitHub Pro or make this repository public to enable this feature.",
+  "visibility": "private",
+  "ci": {
+    "workflow": ".github/workflows/tests.yml",
+    "runs": [47027011441],
+    "enforced": false
+  },
+  "next_action": "升级 Pro 或确认可 public 后创建 Ruleset：PR + test 必过 + 禁强推/删除",
+  "note": "广告数据与 PDF/xls 资产可能敏感，默认保持私有。"
+}

@@ -43,7 +43,8 @@ class WorkbookTests(unittest.TestCase):
         self.assertIn("CHG-2026-001", ids)
         self.assertIn("PILOT-AINOVEL-001", ids)
         self.assertIn("PILOT-SSOT-001", ids)
-        self.assertEqual(len(ids), 3)
+        self.assertIn("PILOT-ADS-001", ids)
+        self.assertEqual(len(ids), 4)
 
     def test_gridlines_off_and_frozen(self):
         for ws in self.wb.worksheets:
