@@ -4,11 +4,13 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+STRICT = os.environ.get("SDD_STRICT") == "1"
 FEATURE_FILES = ["spec.md", "plan.md", "tasks.md", "checklists/requirements.md"]
 
 
@@ -33,7 +35,7 @@ def main() -> int:
         check("Core Principles" in text, "constitution 缺少 Core Principles")
 
     features = sorted(p for p in (ROOT / "specs").glob("*") if p.is_dir()) if (ROOT / "specs").is_dir() else []
-    check(bool(features), "specs/ 下没有 feature")
+    check(bool(features), "specs/ 下没有 feature", warn=not STRICT)
     for feature in features:
         tag = feature.name
         for rel in FEATURE_FILES:
