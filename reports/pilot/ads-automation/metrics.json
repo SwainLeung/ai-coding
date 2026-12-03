@@ -5,15 +5,16 @@
   "tier": "T1",
   "status": "closed",
   "repo_visibility": "private",
-  "tests_total": 9,
-  "tests_passed": 9,
-  "test_seconds": 0.011,
+  "tests_total": 10,
+  "tests_passed": 10,
+  "test_seconds": 0.015,
   "tdd_mode": "tdd-real",
   "failures": 1,
   "false_positives": 0,
-  "human_effort_hours": 0.5,
+  "human_effort_hours": 1.0,
   "artifact_readiness": "7/9（T1 不需要 oracle/truth_registry）",
   "ci": "ads-automation tests.yml；PR run 47027011441 成功",
   "branch_protection": "blocked（私有 + 免费，403）",
-  "notes": "首次将无 git 项目纳入：初始化仓库、私有远端、T1 真实 TDD 与最小 CI。"
+  "notes": "首次将无 git 项目纳入：初始化仓库、私有远端、T1 真实 TDD 与最小 CI。",
+  "method_stack": "METHOD-STACK.md + selfcheck 31 checks（CI 强制）；SDD/DDD 部分、BDD 映射、TDD 已机检"
 }

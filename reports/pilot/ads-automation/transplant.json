@@ -13,12 +13,36 @@
       "pr": "https://github.com/SwainLeung/ads-automation/pull/1",
       "merge_commit": "b54137f",
       "scope": "validate 拒绝重复 inventory SKU；新增 T1 治理包与 CI",
-      "diff_stat": {"files": 11, "insertions": 264, "deletions": 0},
-      "implementation_modified": ["src/ads_automation/main.py"]
+      "diff_stat": {
+        "files": 11,
+        "insertions": 264,
+        "deletions": 0
+      },
+      "implementation_modified": [
+        "src/ads_automation/main.py"
+      ]
+    },
+    {
+      "name": "feat/method-stack-compass",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/ads-automation/pull/2",
+      "merge_commit": "15d173b",
+      "scope": "METHOD-STACK 罗盘 + governance_selfcheck（31 checks）"
+    },
+    {
+      "name": "fix/selfcheck-eol",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/ads-automation/pull/3",
+      "merge_commit": "7fc16d3",
+      "scope": "CRLF/LF 哈希归一化 + .gitattributes"
     }
   ],
   "tier": "T1",
-  "tests": {"total": 9, "passed": 9, "seconds": 0.011},
+  "tests": {
+    "total": 10,
+    "passed": 10,
+    "seconds": 0.015
+  },
   "tdd": {
     "mode": "tdd-real",
     "test": "test_duplicate_inventory_sku_is_rejected",
@@ -29,14 +53,30 @@
   },
   "ci": {
     "workflow": ".github/workflows/tests.yml",
-    "runs": [47027011441]
+    "runs": [
+      47027011441,
+      47032012668,
+      47032065722
+    ]
   },
   "branch_protection": {
     "status": "blocked",
     "reason": "HTTP 403: private repo on free plan; upgrade or make public",
     "evidence": "reports/pilot/ads-automation/protection.json"
   },
-  "human_effort_hours": 0.5,
+  "human_effort_hours": 1.0,
   "false_positives": 0,
-  "rollback": "revert b54137f；实现改动约 8 行"
+  "rollback": "revert b54137f；实现改动约 8 行",
+  "method_stack": {
+    "compass": "governance/METHOD-STACK.md",
+    "selfcheck": "scripts/governance_selfcheck.py",
+    "checks": 31,
+    "ci_step": true,
+    "maturity": {
+      "SDD": "partial (L2 for pilot)",
+      "DDD": "partial (1 context)",
+      "BDD": "mapped, not executable",
+      "TDD": "enforced by selfcheck"
+    }
+  }
 }

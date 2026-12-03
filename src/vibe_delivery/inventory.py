@@ -286,7 +286,7 @@ def build(root: Path = ROOT) -> dict:
             ["变异分数", "杀死变异体 / 总数", pkg["mutation"]["score"], 0.9, round(pkg["mutation"]["score"] - 0.9, 3), "高", "补“已支付但注册 7 天内”的测试", "impl-owner"],
             ["方法论剧场指数", "无 prevents 的门禁数", 0, 0, 0, "低", "G-COST-02 已在每次审计中复核", "delivery-lead"],
             ["误报", "本 run 误报数", 0, 0, 0, "低", "等价变异体需登记 waiver 而非调低阈值", "delivery-lead"],
-            ["试点人工投入", "三个试点合计（人时）", 5.0, 8.0, 3.0, "低", "AI 3.5 + SSOT 1.0 + Ads 0.5；流程已可复用", "delivery-lead"],
+            ["试点人工投入", "三个试点合计（人时）", 5.5, 8.0, 2.5, "低", "AI 3.5 + SSOT 1.0 + Ads 1.0；流程已可复用", "delivery-lead"],
             ["试点基线（T1）", "SSOT 1.0h / Ads 0.5h", 1.0, 1.5, 0.5, "低", "T1 区间 ±60%，覆盖两个样本", "delivery-lead"],
         ]
     )
@@ -337,7 +337,7 @@ def build(root: Path = ROOT) -> dict:
         ["SSOT 试点", "10/10 tests；1 条真实 RED→GREEN", "10/10", "0", "reports/pilot/ssot/transplant.json", "delivery-lead"],
         ["试点误报", "AI novel 0；SSOT 0", "0", "0", "reports/pilot/*/metrics.json", "delivery-lead"],
         ["T1 测试耗时", "SSOT 10 tests 0.125s", "≤1s", "0.875s", "reports/pilot/ssot/transplant.json", "delivery-lead"],
-        ["Ads automation 试点", "9/9 tests；1 条真实 RED→GREEN", "9/9", "0", "reports/pilot/ads-automation/transplant.json", "delivery-lead"],
+        ["Ads automation 试点", "10/10 tests；方法栈自检 31 项", "10/10", "0", "reports/pilot/ads-automation/transplant.json", "delivery-lead"],
         ["工作表结构", f"{len(sheets_cfg['sheets'])}/{len(sheets_cfg['sheets'])} 已生成", f"{len(sheets_cfg['sheets'])}/{len(sheets_cfg['sheets'])}", "0", "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx", "delivery-lead"],
     ]
 
