@@ -52,6 +52,8 @@
 | VD-046 | 第三个估算基线 + T1 区间校准 | delivery-lead | done | VD-045 | ADS-T1 0.5h/0.011s；样本 3；T1 ±60%；建议 0.977 暂不采用 | `config/estimates.json`, `docs/ESTIMATION.md` | 样本 ≥5 后重估 |
 | VD-047 | Ads 方法栈罗盘 + 自检 | delivery-lead | done | VD-046 | METHOD-STACK + 31 项自检；CI 接入；PR #2 合入 15d173b | `https://github.com/SwainLeung/ads-automation/pull/2` | BDD 可执行化 |
 | VD-048 | 修复 CRLF/LF 哈希不一致 | delivery-lead | done | VD-047 | 自检归一化哈希 + 证据更新 + .gitattributes；PR #3 合入 7fc16d3 | `https://github.com/SwainLeung/ads-automation/pull/3` | - |
+| VD-049 | Ads 无 CLI 的 SDD 部署评估 | delivery-lead | done | VD-048 | 官方 CLI 缺失但 uv 可用；方法可等价、工具部署不可宣称 | `docs/SDD-DEPLOYMENT.md` | 可选安装 specify |
+| VD-050 | Ads SDD 产物与机检 | delivery-lead | done | VD-049 | constitution + specs/001；sdd_check 20；11 tests；PR #4 合入 d7a8679 | `https://github.com/SwainLeung/ads-automation/pull/4` | 迁移官方 CLI / 补 BDD steps |
 
 ## 当前阻断/风险
 

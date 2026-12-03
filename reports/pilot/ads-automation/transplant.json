@@ -35,13 +35,20 @@
       "pr": "https://github.com/SwainLeung/ads-automation/pull/3",
       "merge_commit": "7fc16d3",
       "scope": "CRLF/LF 哈希归一化 + .gitattributes"
+    },
+    {
+      "name": "feat/sdd-deployment",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/ads-automation/pull/4",
+      "merge_commit": "d7a8679",
+      "scope": "手工 SDD 部署：constitution + specs/001 + sdd_check"
     }
   ],
   "tier": "T1",
   "tests": {
-    "total": 10,
-    "passed": 10,
-    "seconds": 0.015
+    "total": 11,
+    "passed": 11,
+    "seconds": 0.018
   },
   "tdd": {
     "mode": "tdd-real",
@@ -64,7 +71,7 @@
     "reason": "HTTP 403: private repo on free plan; upgrade or make public",
     "evidence": "reports/pilot/ads-automation/protection.json"
   },
-  "human_effort_hours": 1.0,
+  "human_effort_hours": 1.5,
   "false_positives": 0,
   "rollback": "revert b54137f；实现改动约 8 行",
   "method_stack": {
@@ -77,6 +84,17 @@
       "DDD": "partial (1 context)",
       "BDD": "mapped, not executable",
       "TDD": "enforced by selfcheck"
+    },
+    "sdd": {
+      "constitution": ".specify/memory/constitution.md",
+      "features": 1,
+      "spec": "specs/001-duplicate-sku/spec.md",
+      "plan": true,
+      "tasks": true,
+      "checklist": true,
+      "checker": "scripts/sdd_check.py",
+      "checks": 20,
+      "official_cli": false
     }
   }
 }

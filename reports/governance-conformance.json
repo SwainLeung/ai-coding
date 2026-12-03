@@ -1,7 +1,7 @@
 {
   "schema_version": "vibe-delivery-governance-conformance@1.0.0",
   "project_id": "vibe-delivery",
-  "generated_at": "2026-12-03T04:01:41Z",
+  "generated_at": "2026-12-03T05:38:30Z",
   "status": "pass",
   "checks": [
     {
@@ -83,5 +83,5 @@
   "passed": 15,
   "failed": 0,
   "registry": "D:\\AI Agent Governance\\config\\project-roots.local.json",
-  "ledger_run_id": "20261203T040140Z-1f4906"
+  "ledger_run_id": "20261203T053828Z-263990"
 }
