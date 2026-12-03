@@ -60,6 +60,8 @@
 | VD-054 | ai-coding 自身 init | delivery-lead | pending | VD-053 | 暂缓；需先建 FR↔REQ 双轨桥接 | `docs/SPEC-KIT-ASSESSMENT.md` | 产品发现需求出现 |
 | VD-055 | 一键方法栈赋能 | delivery-lead | done | VD-054 | 注入 SDD/DDD/BDD/TDD + 检查器 + CI；dry-run/不覆盖；4 tests | `scripts/enable_method_stack.py`, `docs/ONE-CLICK-ENABLE.md` | 选新项目试跑 |
 | VD-056 | 新项目一键赋能验证 | delivery-lead | pending | VD-055 | 按 S3b 在一个真实项目执行并回填指标 | `docs/ONE-CLICK-ENABLE.md` | 指定目标项目 |
+| VD-057 | S3b：HTML-PPT 一键赋能验证 | delivery-lead | done | VD-056 | 12 类产物；3 tests；RED 06:52:58Z → GREEN 06:53:04Z；PR #1 合入 2d68296 | `reports/pilot/htmlppt/transplant.json` | - |
+| VD-058 | HTML-PPT 纳入盘点 | delivery-lead | done | VD-057 | 04 五行；859 checks；Ruleset 403 已记录 | `reports/pilot/htmlppt/protection.json` | 升级 Pro/public 后启用保护 |
 
 ## 当前阻断/风险
 

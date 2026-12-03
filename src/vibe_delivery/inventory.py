@@ -188,6 +188,20 @@ def build(root: Path = ROOT) -> dict:
             "n/a",
             "ads-automation",
         ],
+        [
+            "PILOT-HTMLPPT-001",
+            "本地资源边界（HTML-PPT）",
+            "T1",
+            "T1",
+            "已合并",
+            "L2",
+            "htmlppt.deck-validation",
+            2,
+            2,
+            "100%",
+            "n/a",
+            "html-ppt",
+        ],
     ]
     rows["04_变更包盘点"] = [
         [
@@ -286,7 +300,7 @@ def build(root: Path = ROOT) -> dict:
             ["变异分数", "杀死变异体 / 总数", pkg["mutation"]["score"], 0.9, round(pkg["mutation"]["score"] - 0.9, 3), "高", "补“已支付但注册 7 天内”的测试", "impl-owner"],
             ["方法论剧场指数", "无 prevents 的门禁数", 0, 0, 0, "低", "G-COST-02 已在每次审计中复核", "delivery-lead"],
             ["误报", "本 run 误报数", 0, 0, 0, "低", "等价变异体需登记 waiver 而非调低阈值", "delivery-lead"],
-            ["试点人工投入", "三个试点合计（人时）", 6.0, 8.0, 2.0, "低", "AI 3.5 + SSOT 1.0 + Ads 1.5；流程已可复用", "delivery-lead"],
+            ["试点人工投入", "四个试点合计（人时）", 6.5, 8.0, 1.5, "低", "AI 3.5 + SSOT 1.0 + Ads 1.5 + HTML 0.5", "delivery-lead"],
             ["试点基线（T1）", "SSOT 1.0h / Ads 0.5h", 1.0, 1.5, 0.5, "低", "T1 区间 ±60%，覆盖两个样本", "delivery-lead"],
         ]
     )
@@ -338,6 +352,7 @@ def build(root: Path = ROOT) -> dict:
         ["试点误报", "AI novel 0；SSOT 0", "0", "0", "reports/pilot/*/metrics.json", "delivery-lead"],
         ["T1 测试耗时", "SSOT 10 tests 0.125s", "≤1s", "0.875s", "reports/pilot/ssot/transplant.json", "delivery-lead"],
         ["Ads automation 试点", "11/11 tests；SDD 20 项 + 自检 31 项", "11/11", "0", "reports/pilot/ads-automation/transplant.json", "delivery-lead"],
+        ["HTML-PPT 试点", "3/3 tests；一键注入 SDD 20 + 自检 27", "3/3", "0", "reports/pilot/htmlppt/transplant.json", "delivery-lead"],
         ["工作表结构", f"{len(sheets_cfg['sheets'])}/{len(sheets_cfg['sheets'])} 已生成", f"{len(sheets_cfg['sheets'])}/{len(sheets_cfg['sheets'])}", "0", "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx", "delivery-lead"],
     ]
 
@@ -385,7 +400,7 @@ def build(root: Path = ROOT) -> dict:
             ("结论 1", "分层有效：文档变更 10s、范围变更 70s、关键变更 209s，均在预算内，且 T2 才引入变异测试与人工签核。"),
             ("结论 2", "真值隔离生效：4 个受保护文件哈希登记，Agent 写入 oracle/ 会被 G-ORACLE-01 直接判失败。"),
             ("结论 3", "阻断→修复闭环已验证：首轮 MUT-06 存活被判 blocked，补“注册 7 天内但已支付”测试后 6/6 杀死、14 道门禁全过。"),
-            ("结论 4", "三个真实试点闭环：AI novel（T2）、SSOT（T1）、Ads automation（T1）；均真实 TDD + CI，误报 0；Ads 因私有免费计划暂无 Ruleset。"),
+            ("结论 4", "四个真实试点闭环：AI novel（T2）、SSOT（T1）、Ads（T1）、HTML-PPT（T1）；均真实 TDD + CI；私有仓暂无 Ruleset。"),
         ]
         next_action = "下一步：按需扩面到第二个真实项目；所有变更持续走 PR + Ruleset 流程。"
     else:

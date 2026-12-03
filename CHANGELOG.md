@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-03 · v2.10.1 · 一键赋能首个验证（HTML-PPT）
+
+- 对 `D:\1HTMLPPT` 执行 `enable_method_stack.py --write`：注入 constitution/specs/DDD/BDD/TDD 模板、两个检查器、CI、`.gitattributes`，共 12 类产物。
+- 首个变更 `PILOT-HTMLPPT-001`：真实 RED `06:52:58Z` → GREEN `06:53:04Z`，拒绝 deck 本地资源逃逸目录；3 tests。
+- 保留工作区已有 inline runtime 改动；`sdd_check` 20、`governance_selfcheck` 27、CI 通过。
+- PR #1 合入 `2d68296`；私有免费仓库 Ruleset 仍 403。
+- 盘点 `04` 增至 5 行；结构检查 849 → **859**。
+
 ## 2026-12-03 · v2.10.0 · 一键方法栈赋能
 
 - 新增 `scripts/enable_method_stack.py`：一条命令注入 SDD（constitution/specs）、DDD（context-map/模板）、BDD（feature 模板）、TDD（证据模板）+ 两个检查器 + CI + `.gitattributes`；默认 dry-run，不覆盖已有文件。

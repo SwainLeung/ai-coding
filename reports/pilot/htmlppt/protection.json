@@ -1,0 +1,11 @@
+{
+  "schema_version": "vibe-delivery-protection@1.0.0",
+  "generated_at": "2026-12-03T07:00:00Z",
+  "repo": "SwainLeung/HTML-PPT",
+  "target": "main",
+  "status": "blocked",
+  "reason": "HTTP 403: Upgrade to GitHub Pro or make this repository public",
+  "visibility": "private",
+  "ci": {"workflow": ".github/workflows/method-stack.yml", "enforced": false},
+  "next_action": "升级 Pro 或确认可 public 后创建 Ruleset：PR + checks 必过 + 禁强推/删除"
+}

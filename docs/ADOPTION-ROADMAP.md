@@ -65,7 +65,7 @@
 | S1 | Ads 手工 SDD（constitution/specs + 自检） | ✅ PR #2–#4 | - |
 | S2 | 复用启动包（模板 + bootstrap + 文档） | ✅ 本次 | - |
 | S3a | 一键方法栈赋能工具 | ✅ 本次（enable_method_stack） | - |
-| S3b | 其他项目验证（init/bootstrap/enable） | ⏳ 计划 | 指定目标项目 |
+| S3b | 其他项目验证（HTML-PPT） | ✅ 2026-12-03（3 tests，PR #1） | - |
 | S4 | ai-coding 自身 init | ⏸ 暂缓 | 接受双轨且需要产品发现技能 |
 
 **S3 流程**：`uv tool install specify-cli` → `specify init . --integration <agent> --ignore-agent-tools` → `python scripts\bootstrap_spec_kit.py --root <项目> --write` → 首个 `specs/001-*` → CI 加 `sdd_check`。

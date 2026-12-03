@@ -1,0 +1,45 @@
+{
+  "schema_version": "vibe-delivery-transplant@1.0.0",
+  "generated_at": "2026-12-03T07:00:00Z",
+  "target": "D:\\1HTMLPPT",
+  "repo": "SwainLeung/HTML-PPT",
+  "visibility": "private",
+  "base_commit": "190c759",
+  "branches": [
+    {
+      "name": "pilot/htmlppt-001-local-asset",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/HTML-PPT/pull/1",
+      "merge_commit": "2d68296",
+      "scope": "一键方法栈注入 + deck 本地资源边界",
+      "diff_stat": {"files": 25, "insertions": 700, "deletions": 10},
+      "implementation_modified": ["build/scripts/validate_deck.py"]
+    }
+  ],
+  "tier": "T1",
+  "tests": {"total": 3, "passed": 3, "seconds": 0.013},
+  "tdd": {
+    "mode": "tdd-real",
+    "test": "test_local_asset_cannot_escape_deck_directory",
+    "red_at": "2026-12-03T06:52:58.546666Z",
+    "green_at": "2026-12-03T06:53:04.639034Z",
+    "red_failure": "validate returned passed for ../secret.txt",
+    "green_result": "3 tests OK"
+  },
+  "method_stack": {
+    "enabled": true,
+    "sdd": {"features": 1, "constitution": true, "checker": "scripts/sdd_check.py", "checks": 20},
+    "ddd": {"contexts": 1, "seed": "governance/ddd/context-map.json"},
+    "bdd": {"features": 1, "mapping": true, "executable": false},
+    "tdd": {"real_red_green": true, "checker": "scripts/governance_selfcheck.py", "checks": 27}
+  },
+  "ci": {"workflow": ".github/workflows/method-stack.yml", "runs": [47053615948, 47053617688]},
+  "branch_protection": {
+    "status": "blocked",
+    "reason": "HTTP 403: private repo on free plan",
+    "evidence": "reports/pilot/htmlppt/protection.json"
+  },
+  "human_effort_hours": 0.5,
+  "false_positives": 0,
+  "rollback": "revert 2d68296；实现改动约 10 行"
+}
