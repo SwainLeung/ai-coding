@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-02 · v2.8.1 · 第三试点候选评估与规划
+
+- 只读扫描 `D:\AI sites bridge`：5,970 文件 / 40 MB、44 个测试文件、无 CI、落后远端 25、计算 T1、0/9 产物。
+- 结论：可接入但暂缓；先同步、加最小 CI、限定只碰 `scripts/`，首个变更估算 1.03h（0.67–1.39h）。
+- `hermes agent` 无 git，不适合试点。
+- 新增 `config/backlog.next-pilot.json` 与 `reports/planning/next-pilot.md`（规划器实跑）；评估见 `reports/pilot/ai-sites-bridge/ASSESSMENT.md`。
+
 ## 2026-12-02 · v2.8.0 · Backlog 批量规划
 
 - 新增 `src/vibe_delivery/plan.py` + `scripts/plan_changes.py`：读取 backlog JSON，逐项估算并按 expected 升序排列，汇总总量、区间、测试秒数与分级分布。

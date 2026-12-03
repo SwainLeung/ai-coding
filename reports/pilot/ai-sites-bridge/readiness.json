@@ -1,0 +1,81 @@
+{
+  "schema_version": "vibe-delivery-pilot-readiness@1.0.0",
+  "generated_at": "2026-12-03T03:08:24Z",
+  "pilot_id": "ai-sites-bridge",
+  "target": "D:\\AI sites bridge",
+  "branch": "main",
+  "dirty": false,
+  "head": {
+    "sha": "9bd7a2dbad8d",
+    "author": "swain",
+    "date": "2026-11-27T21:45:27+08:00",
+    "subject": "Sync approved Aqualista home copy locally",
+    "files": [
+      "CHANGELOG.md",
+      "CHECKLIST.md",
+      "coordination/offline-tasks/2026-11-27-aqualista-content-upgrade-batches.md",
+      "coordination/offline-tasks/2026-11-27-aqualista-copy-pilot.md",
+      "coordination/review-requests/2026-11-27-aqualista-home-copy-v31.md",
+      "coordination/snapshot-audits/2026-11-27-aqualista-home-local-source-sync.md",
+      "proposals/aqualista.com/AQUALISTA-COPY-20261127-002/manifest.json",
+      "site-content/aqualista.com/_content-manifest.json",
+      "site-content/aqualista.com/vault/online/20-pages/home.md"
+    ],
+    "files_changed": 9,
+    "insertions": 116,
+    "deletions": 60
+  },
+  "signals": [],
+  "computed_tier": "T1",
+  "tier_reasons": [
+    "行为变更，落在 T1 上限内（文件 0 / 行 176）"
+  ],
+  "required_gates": [
+    "G-META-01",
+    "G-TIER-01",
+    "G-SPEC-L1",
+    "G-SPEC-L2",
+    "G-DDD-01",
+    "G-BDD-01",
+    "G-TDD-01",
+    "G-TRACE-01",
+    "G-COST-01",
+    "G-COST-02"
+  ],
+  "required_gate_count": 10,
+  "artifacts": {
+    "spec": false,
+    "ddd": false,
+    "tasks": false,
+    "trace": false,
+    "tdd": false,
+    "oracle": false,
+    "truth_registry": false,
+    "features": false,
+    "decisions": false
+  },
+  "artifacts_found": 0,
+  "readiness_ratio": 0.0,
+  "governance": {
+    "present": false
+  },
+  "tests": {
+    "python_test_files": 44,
+    "js_test_files": 0,
+    "python_samples": [
+      "tests\\test_alignment_checkout_eol.py",
+      "tests\\test_assemble_workspace.py",
+      "tests\\test_audit_alignment_snapshot.py",
+      "tests\\test_audit_site_memory_scope.py",
+      "tests\\test_audit_tcm_v2_local.py"
+    ]
+  },
+  "change_packages": [],
+  "ci": false,
+  "docs": {
+    "readme": true,
+    "agents": true,
+    "checklist": true
+  },
+  "verdict": "not_ready"
+}

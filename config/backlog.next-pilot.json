@@ -1,0 +1,26 @@
+{
+  "schema_version": "vibe-delivery-backlog@1.0.0",
+  "note": "第三试点候选；仅估算首个受限变更，不含清理/CI 接入成本。",
+  "items": [
+    {
+      "id": "PILOT-SITES-T1",
+      "project": "AI sites bridge",
+      "title": "单个对齐/检查脚本的受限修正",
+      "tier": "T1",
+      "files": 3,
+      "diff_lines": 120,
+      "scenarios": 1,
+      "tests": 6
+    },
+    {
+      "id": "PILOT-HERMES-T1",
+      "project": "hermes agent",
+      "title": "单条策略检查修正",
+      "tier": "T1",
+      "files": 2,
+      "diff_lines": 80,
+      "scenarios": 1,
+      "tests": 5
+    }
+  ]
+}
