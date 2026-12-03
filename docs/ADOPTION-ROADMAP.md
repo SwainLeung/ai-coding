@@ -55,3 +55,20 @@
 - 不要因为一次误报就下线门禁；先修门禁并补测试。
 - 不要把 T2 变更拆小成多个 T0 来绕过；`G-TIER-01` 会按信号与受保护路径重算。
 - 不要把 `waiver` 当常规通道；等价变异体才可豁免，且要写理由与 owner。
+
+
+## P4 · Spec Kit 联合（标注）
+
+| 阶段 | 内容 | 状态 | 触发条件 |
+|---|---|---|---|
+| S0 | CLI 可用性与官方结构评估 | ✅ 2026-12-03（specify 1.4.7） | - |
+| S1 | Ads 手工 SDD（constitution/specs + 自检） | ✅ PR #2–#4 | - |
+| S2 | 复用启动包（模板 + bootstrap + 文档） | ✅ 本次 | - |
+| S3 | 其他项目 `specify init` + bootstrap | ⏳ 计划 | 新项目需要 `/speckit.*` 协作 |
+| S4 | ai-coding 自身 init | ⏸ 暂缓 | 接受双轨且需要产品发现技能 |
+
+**S3 流程**：`uv tool install specify-cli` → `specify init . --integration <agent> --ignore-agent-tools` → `python scripts\bootstrap_spec_kit.py --root <项目> --write` → 首个 `specs/001-*` → CI 加 `sdd_check`。
+
+**S4 前置**：`specs/` 叙述层与 `examples/` JSON 门禁层建立 FR↔REQ 映射；否则不 init，避免双源。
+
+**回退**：删除 `.specify/`、`specs/`、`scripts/sdd_check.py` 与 CI 步骤即可；CLI 用 `uv tool uninstall specify-cli`。

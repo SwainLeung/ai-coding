@@ -1,0 +1,13 @@
+{
+  "schema_version": "spec-kit-bridge@1.0.0",
+  "feature": "001-example",
+  "note": "把 spec.md 的 FR 映射到治理包的 REQ；没有治理包的项目可省略。",
+  "mappings": [
+    {
+      "fr": "FR-001",
+      "req": "REQ-001",
+      "test": "test_example",
+      "evidence": "governance/changes/CHG-EXAMPLE/evidence/tdd.json"
+    }
+  ]
+}

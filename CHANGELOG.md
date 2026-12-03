@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-03 · v2.9.5 · Spec Kit 复用启动包
+
+- 新增 `templates/spec-kit/`：宪法、spec/plan/tasks/checklist 模板、通用 `sdd_check.py`、FR↔REQ 桥示例。
+- 新增 `scripts/bootstrap_spec_kit.py`：对 `specify init` 后的项目注入模板与自检（默认 dry-run，不覆盖已有文件；`--manual` 支持无 CLI）。
+- 新增 `docs/SPEC-KIT-ADOPTION.md`：安装、init、注入、首个 feature、CI、桥接、边界。
+- 路线图新增 **P4 · Spec Kit 联合**，标注 S0–S4 状态与回退；CHECKLIST 增加 VD-052/053/054。
+- 新增 4 项启动包测试（56 → 60）。
+
 ## 2026-12-03 · v2.9.4 · Spec Kit 联合部署评估与跨仓检查
 
 - 安装 `specify-cli 1.4.7`（uv 用户级，可用 `uv tool uninstall specify-cli` 回退）；临时目录验证 `.specify` + `.github/skills/speckit-*` 结构。
