@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-03 · v2.9.3 · Ads automation 的 CLI-free SDD 部署
+
+- 评估：本机无 `specify`，但有 `uv`；官方 Spec Kit 部署需要 CLI（skills/presets/extensions），手工只能做到方法等价。
+- Ads 新增 `.specify/memory/constitution.md`（v1.0.0）与 `specs/001-duplicate-sku/`（spec/plan/tasks/requirements checklist），阶段齐全。
+- 新增 `scripts/sdd_check.py`（20 项：constitution/产物/待澄清/FR/任务映射/checklist），CI 与 `governance_selfcheck.py`（31 项）一起强制执行。
+- `docs/SDD-DEPLOYMENT.md` 记录手工版与官方 CLI 的差距、安装命令与迁移注意事项。
+- Ads 测试 10 → **11**；PR #4（`d7a8679`）合入；pilot 证据与盘点同步（人工约 1.5h）。
+
 ## 2026-12-03 · v2.9.2 · Ads automation 方法栈罗盘与自检
 
 - 新增 `governance/METHOD-STACK.md`：SDD/DDD/BDD/TDD 规则、T0/T1/T2 产物、成熟度与强化路线。
