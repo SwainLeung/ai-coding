@@ -49,6 +49,7 @@
 | VD-043 | 第三试点候选评估（AI sites bridge） | delivery-lead | done | VD-042 | T1、44 测试、无 CI、落后 25；建议暂缓；规划 1.03h | `reports/pilot/ai-sites-bridge/ASSESSMENT.md`, `reports/planning/next-pilot.md` | 同步+加 CI 后再上架 |
 | VD-044 | Ads automation 初始化 git + 私有远端 | delivery-lead | done | VD-043 | 51 文件；secrets 扫描干净；私有 repo | `reports/pilot/ads-automation/transplant.json` | - |
 | VD-045 | Ads automation T1：重复库存 SKU | delivery-lead | done | VD-044 | RED 03:20:43Z → GREEN 03:20:48Z；9/9；PR #1 合入 b54137f；Ruleset 403 | `reports/pilot/ads-automation/transplant.json` | 升级 Pro/转 public 后启用保护 |
+| VD-046 | 第三个估算基线 + T1 区间校准 | delivery-lead | done | VD-045 | ADS-T1 0.5h/0.011s；样本 3；T1 ±60%；建议 0.977 暂不采用 | `config/estimates.json`, `docs/ESTIMATION.md` | 样本 ≥5 后重估 |
 
 ## 当前阻断/风险
 

@@ -7,6 +7,7 @@
 | 基线 | 分级 | 人工 | 测试 | 文件 | 行数 | 场景 | 测试数 | 样本 |
 |---|---|---|---|---|---|---|---|---|
 | `SSOT-T1` | T1 | **1.0h** | **0.125s** | 2 | 24 | 1 | 10 | 1 |
+| `ADS-T1` | T1 | **0.5h** | **0.011s** | 2 | 12 | 1 | 9 | 1 |
 | `AINOVEL-T2` | T2 | 3.5h | 0.25s | 17 | 714 | 5 | 8 | 1 |
 
 数据在 [`config/estimates.json`](../config/estimates.json)，来源是 `reports/pilot/*/transplant.json`。
@@ -22,7 +23,7 @@ hours = base[tier]
 
 hours = hours × calibration_factor(1.05)
 test_seconds = tests × 0.02
-区间 = hours × (1 ± 0.35)，下限 0.2h
+区间：T0/T2 ±35%，T1 ±60%，下限 0.2h
 ```
 
 `base`：T0 0.2h、T1 0.5h、T2 1.0h。样本 <3 时置信度固定 `low`。
