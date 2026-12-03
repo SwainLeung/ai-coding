@@ -46,6 +46,7 @@
 | VD-040 | 试点成本基线估算器 | delivery-lead | done | VD-039 | SSOT T1 1.0h/0.125s 入配置；估算器 5 项测试；脚手架附带估算 | `config/estimates.json`, `scripts/estimate_change.py`, `docs/ESTIMATION.md` | 新试点后回填基线 |
 | VD-041 | 估算系数校准闭环 | delivery-lead | done | VD-040 | 残差 +14.4%/+3.1%；系数 1.05；平均绝对残差 8.8%；3 项测试 | `scripts/calibrate_estimates.py`, `tests/test_calibrate.py` | 样本 ≥3 后重跑 |
 | VD-042 | Backlog 批量规划 | delivery-lead | done | VD-041 | 逐项估算+排序+合计；md 输出；4 项测试 | `scripts/plan_changes.py`, `docs/PLANNING.md` | 换真实 backlog |
+| VD-043 | 第三试点候选评估（AI sites bridge） | delivery-lead | done | VD-042 | T1、44 测试、无 CI、落后 25；建议暂缓；规划 1.03h | `reports/pilot/ai-sites-bridge/ASSESSMENT.md`, `reports/planning/next-pilot.md` | 同步+加 CI 后再上架 |
 
 ## 当前阻断/风险
 
