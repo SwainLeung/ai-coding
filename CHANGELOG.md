@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-03 · v2.9.2 · Ads automation 方法栈罗盘与自检
+
+- 新增 `governance/METHOD-STACK.md`：SDD/DDD/BDD/TDD 规则、T0/T1/T2 产物、成熟度与强化路线。
+- 新增 `scripts/governance_selfcheck.py`：产物完整性、spec 级别、BDD @req/@test 映射、TDD 红绿哈希、trace 覆盖，共 31 项；CI 已接入。
+- CI 在 Linux 上发现 CRLF/LF 导致测试哈希不一致：自检改为归一化哈希，证据同步更新，并补 `.gitattributes`（text eol=lf，二进制资产例外）。
+- Ads 测试 9 → **10**；PR #2（`15d173b`）与 #3（`7fc16d3`）合入；盘点与 pilot 证据同步（人工约 1.0h）。
+
 ## 2026-12-03 · v2.9.1 · 估算纳入 Ads 基线并放宽 T1 区间
 
 - `estimates.json` 增加 `ADS-T1`（0.5h / 0.011s / 9 tests / 2 文件 / 12 行），样本从 2 增至 3。

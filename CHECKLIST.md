@@ -50,6 +50,8 @@
 | VD-044 | Ads automation 初始化 git + 私有远端 | delivery-lead | done | VD-043 | 51 文件；secrets 扫描干净；私有 repo | `reports/pilot/ads-automation/transplant.json` | - |
 | VD-045 | Ads automation T1：重复库存 SKU | delivery-lead | done | VD-044 | RED 03:20:43Z → GREEN 03:20:48Z；9/9；PR #1 合入 b54137f；Ruleset 403 | `reports/pilot/ads-automation/transplant.json` | 升级 Pro/转 public 后启用保护 |
 | VD-046 | 第三个估算基线 + T1 区间校准 | delivery-lead | done | VD-045 | ADS-T1 0.5h/0.011s；样本 3；T1 ±60%；建议 0.977 暂不采用 | `config/estimates.json`, `docs/ESTIMATION.md` | 样本 ≥5 后重估 |
+| VD-047 | Ads 方法栈罗盘 + 自检 | delivery-lead | done | VD-046 | METHOD-STACK + 31 项自检；CI 接入；PR #2 合入 15d173b | `https://github.com/SwainLeung/ads-automation/pull/2` | BDD 可执行化 |
+| VD-048 | 修复 CRLF/LF 哈希不一致 | delivery-lead | done | VD-047 | 自检归一化哈希 + 证据更新 + .gitattributes；PR #3 合入 7fc16d3 | `https://github.com/SwainLeung/ads-automation/pull/3` | - |
 
 ## 当前阻断/风险
 
