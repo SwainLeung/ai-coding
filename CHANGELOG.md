@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-03 · v2.9.4 · Spec Kit 联合部署评估与跨仓检查
+
+- 安装 `specify-cli 1.4.7`（uv 用户级，可用 `uv tool uninstall specify-cli` 回退）；临时目录验证 `.specify` + `.github/skills/speckit-*` 结构。
+- 评估结论：ai-coding **暂不执行 `specify init`**——现有 JSON 契约 + 14 道门禁是门禁事实源，Spec Kit 作为叙述层双轨更稳。
+- 新增 `docs/SPEC-KIT-ASSESSMENT.md`：现状、双轨模型、FR↔REQ 桥接、init 时机与成本。
+- 新增 `scripts/sdd_joint_check.py`：检查 ai-coding 示例 spec 与 Ads 的 `sdd_check`/`governance_selfcheck`，当前 PASS。
+- 新增 1 项测试（55 → 56）。
+
 ## 2026-12-03 · v2.9.3 · Ads automation 的 CLI-free SDD 部署
 
 - 评估：本机无 `specify`，但有 `uv`；官方 Spec Kit 部署需要 CLI（skills/presets/extensions），手工只能做到方法等价。
