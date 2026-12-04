@@ -17,5 +17,6 @@
   "branch_protection": "blocked（私有 + 免费，403）",
   "notes": "首次将无 git 项目纳入：初始化仓库、私有远端、T1 真实 TDD 与最小 CI。",
   "method_stack": "METHOD-STACK.md + selfcheck 31 checks（CI 强制）；SDD/DDD 部分、BDD 映射、TDD 已机检",
-  "sdd": "constitution + specs/001（spec/plan/tasks/checklist）+ sdd_check 20；无 specify CLI"
+  "sdd": "constitution + specs/001（spec/plan/tasks/checklist）+ sdd_check 20；无 specify CLI",
+  "bdd": "executable: 1 scenario(s) bound"
 }

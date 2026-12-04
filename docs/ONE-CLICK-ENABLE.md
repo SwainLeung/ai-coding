@@ -23,6 +23,7 @@ python scripts\enable_method_stack.py --root "D:\NewProject" --id new-project --
 | 方法栈 | `governance/METHOD-STACK.md` | T0/T1/T2 产物与判定标准 |
 | 机检 | `scripts/sdd_check.py` | SDD 产物/FR/任务/checklist |
 | 机检 | `scripts/governance_selfcheck.py` | 变更包/BDD 映射/TDD 哈希/trace |
+| BDD 执行 | `scripts/bdd_run.py` | 按 `@test` 绑定运行场景 |
 | CI | `.github/workflows/method-stack.yml` | 两个检查 + 单元测试 |
 | 换行 | `.gitattributes` | `text eol=lf`，二进制例外 |
 
@@ -54,6 +55,7 @@ python "D:\AI coding\vibe-delivery\scripts\onboard_project.py" --root . --id PIL
 ```powershell
 python scripts\sdd_check.py
 python scripts\governance_selfcheck.py
+python scripts\bdd_run.py
 python -m unittest discover -s tests -v
 ```
 

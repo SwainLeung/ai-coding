@@ -110,7 +110,9 @@ jobs:
       - name: SDD artifacts
         run: python scripts/sdd_check.py
       - name: Governance self-check
-        run: python scripts/governance_selfcheck.py{tests}
+        run: python scripts/governance_selfcheck.py
+      - name: BDD scenarios
+        run: python scripts/bdd_run.py{tests}
 """
 
 
@@ -226,6 +228,7 @@ def enable(root: Path, project_id: str, write: bool = False) -> dict:
     )
     add("scripts/sdd_check.py", source=SPEC / "sdd_check.py")
     add("scripts/governance_selfcheck.py", source=METHOD / "governance_selfcheck.py")
+    add("scripts/bdd_run.py", source=METHOD / "bdd_run.py")
     add(".github/workflows/method-stack.yml", content=_workflow(bool(tests)))
     add(
         ".gitattributes",
