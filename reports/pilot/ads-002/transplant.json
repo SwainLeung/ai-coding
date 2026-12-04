@@ -1,0 +1,38 @@
+{
+  "schema_version": "vibe-delivery-transplant@1.0.0",
+  "generated_at": "2026-12-04T06:55:00Z",
+  "target": "D:\\Ads automation",
+  "repo": "SwainLeung/ads-automation",
+  "visibility": "private",
+  "base_commit": "90f3e8b",
+  "branches": [
+    {
+      "name": "pilot/ads-002-budget-config",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/ads-automation/pull/6",
+      "merge_commit": "1405bca",
+      "scope": "资金类配置 fail-closed；T2 oracle + 变异 + 决策",
+      "diff_stat": {"files": 18, "insertions": 420, "deletions": 4},
+      "implementation_modified": ["src/ads_automation/main.py"]
+    }
+  ],
+  "tier": "T2",
+  "tests": {"total": 13, "passed": 13, "seconds": 0.018},
+  "tdd": {
+    "mode": "tdd-real",
+    "tests": ["test_plan_rejects_non_positive_budget_cap", "test_plan_rejects_non_positive_max_daily_actions"],
+    "red_at": "2026-12-04T06:49:09.798546Z",
+    "green_at": "2026-12-04T06:49:17.685386Z",
+    "red_failure": "ValueError not raised for budget_cap=0 / max_daily_actions=0",
+    "green_result": "13 tests OK"
+  },
+  "oracle": {"files": 4, "truth_registry": "oracle/truth-oracle.json", "agent_writable": false},
+  "mutation": {"total": 3, "killed": 3, "survived": 0, "score": 1.0, "evidence": "governance/changes/PILOT-ADS-002/evidence/mutation.json"},
+  "bdd": {"scenarios": 3, "passed": 3, "missing": 0},
+  "decision": "governance/changes/PILOT-ADS-002/decisions/DECISION-2026-12-04-ADS-002.json",
+  "ci": {"workflow": ".github/workflows/tests.yml", "runs": [47284431169]},
+  "branch_protection": {"status": "blocked", "reason": "private + free (403)"},
+  "human_effort_hours": 1.0,
+  "false_positives": 0,
+  "rollback": "revert 1405bca；实现改动约 6 行"
+}

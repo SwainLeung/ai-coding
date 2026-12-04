@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-04 · v2.12.0 · 首个真实 T2（Ads 资金配置）
+
+- Ads [PR #6](https://github.com/SwainLeung/ads-automation/pull/6) 合入（`1405bca`）：`validate_config` 拒绝 `budget_cap`/`max_daily_actions`/`default_price` 非正值，防止生成预算为 0 的动作。
+- 真实 RED `06:49:09Z` → GREEN `06:49:17Z`，13 tests；BDD 3/3。
+- T2 产物齐全：`oracle/` 4 文件 + 哈希登记、3 个变异体 **3/3 killed**、决策记录绑定 manifest/truth。
+- 盘点 `04` 增至 6 行；结构检查 859 → **870**。
+
 ## 2026-12-04 · v2.11.0 · BDD 场景可执行
 
 - 新增 `templates/method-stack/bdd_run.py`：按 `@test` 标签把 Gherkin 场景绑定到 unittest，跳过模板目录；场景通过 = 绑定测试通过。
