@@ -67,6 +67,7 @@
 | S3a | 一键方法栈赋能工具 | ✅ 本次（enable_method_stack） | - |
 | S3b | 其他项目验证（HTML-PPT） | ✅ 2026-12-03（3 tests，PR #1） | - |
 | S4 | ai-coding 自身 init | ⏸ 暂缓 | 接受双轨且需要产品发现技能 |
+| S5 | 真实 T2 演练（oracle+变异） | ✅ 2026-12-04（Ads PR #6，3/3） | - |
 
 **S3 流程**：`uv tool install specify-cli` → `specify init . --integration <agent> --ignore-agent-tools` → `python scripts\bootstrap_spec_kit.py --root <项目> --write` → 首个 `specs/001-*` → CI 加 `sdd_check`。
 

@@ -1,0 +1,22 @@
+{
+  "schema_version": "vibe-delivery-pilot-metrics@1.0.0",
+  "pilot_id": "ads-002",
+  "change_id": "PILOT-ADS-002",
+  "tier": "T2",
+  "status": "closed",
+  "tests_total": 13,
+  "tests_passed": 13,
+  "test_seconds": 0.018,
+  "tdd_mode": "tdd-real",
+  "failures": 1,
+  "false_positives": 0,
+  "human_effort_hours": 1.0,
+  "mutation_score": 1.0,
+  "mutation_killed": 3,
+  "mutation_total": 3,
+  "oracle_files": 4,
+  "artifact_readiness": "9/9",
+  "ci": "ads-automation tests.yml；run 47284431169 成功",
+  "branch_protection": "blocked（私有 + 免费，403）",
+  "notes": "首个 T2 真实演练：资金配置 fail-closed、oracle、变异 3/3、决策绑定、BDD 3/3。"
+}

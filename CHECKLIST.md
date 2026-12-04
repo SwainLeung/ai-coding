@@ -64,6 +64,8 @@
 | VD-058 | HTML-PPT 纳入盘点 | delivery-lead | done | VD-057 | 04 五行；859 checks；Ruleset 403 已记录 | `reports/pilot/htmlppt/protection.json` | 升级 Pro/public 后启用保护 |
 | VD-059 | BDD 场景可执行（bdd_run） | delivery-lead | done | VD-058 | 按 @test 绑定 unittest；模板跳过；2 项测试；CI 接入 | `templates/method-stack/bdd_run.py` | 可选 steps DSL |
 | VD-060 | BDD 在 HTML/Ads 落地 | delivery-lead | done | VD-059 | HTML 2/2、Ads 1/1 scenarios；两仓 CI 通过 | `https://github.com/SwainLeung/HTML-PPT/pull/2`, `https://github.com/SwainLeung/ads-automation/pull/5` | 扩展到更多项目 |
+| VD-061 | 首个真实 T2（Ads 资金配置） | delivery-lead | done | VD-060 | RED 06:49:09Z → GREEN 06:49:17Z；13 tests；变异 3/3；oracle 4 | `reports/pilot/ads-002/transplant.json` | - |
+| VD-062 | T2 纳入盘点 | delivery-lead | done | VD-061 | 04 六行；870 checks；Ruleset 403 记录 | `reports/pilot/ads-002/metrics.json` | 保护待 Pro/public |
 
 ## 当前阻断/风险
 
