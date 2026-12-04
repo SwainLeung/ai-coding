@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-04 · v2.11.0 · BDD 场景可执行
+
+- 新增 `templates/method-stack/bdd_run.py`：按 `@test` 标签把 Gherkin 场景绑定到 unittest，跳过模板目录；场景通过 = 绑定测试通过。
+- 一键赋能默认注入该脚本并在 CI 的单测前执行；`tests/test_bdd_run.py` 覆盖解析、缺失映射与失败测试（2 项）。
+- HTML-PPT [PR #2](https://github.com/SwainLeung/HTML-PPT/pull/2)：2 scenarios pass、0 missing。
+- Ads [PR #5](https://github.com/SwainLeung/ads-automation/pull/5)：1 scenario pass、0 missing。
+- 测试 64 → **66**；盘点 859 checks；两个试点证据标记 `bdd.executable=true`。
+
 ## 2026-12-03 · v2.10.1 · 一键赋能首个验证（HTML-PPT）
 
 - 对 `D:\1HTMLPPT` 执行 `enable_method_stack.py --write`：注入 constitution/specs/DDD/BDD/TDD 模板、两个检查器、CI、`.gitattributes`，共 12 类产物。

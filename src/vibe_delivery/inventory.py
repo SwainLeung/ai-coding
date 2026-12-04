@@ -351,8 +351,8 @@ def build(root: Path = ROOT) -> dict:
         ["SSOT 试点", "10/10 tests；1 条真实 RED→GREEN", "10/10", "0", "reports/pilot/ssot/transplant.json", "delivery-lead"],
         ["试点误报", "AI novel 0；SSOT 0", "0", "0", "reports/pilot/*/metrics.json", "delivery-lead"],
         ["T1 测试耗时", "SSOT 10 tests 0.125s", "≤1s", "0.875s", "reports/pilot/ssot/transplant.json", "delivery-lead"],
-        ["Ads automation 试点", "11/11 tests；SDD 20 项 + 自检 31 项", "11/11", "0", "reports/pilot/ads-automation/transplant.json", "delivery-lead"],
-        ["HTML-PPT 试点", "3/3 tests；一键注入 SDD 20 + 自检 27", "3/3", "0", "reports/pilot/htmlppt/transplant.json", "delivery-lead"],
+        ["Ads automation 试点", "11/11 tests；SDD 20 + 自检 31 + BDD 1", "11/11", "0", "reports/pilot/ads-automation/transplant.json", "delivery-lead"],
+        ["HTML-PPT 试点", "3/3 tests；SDD 20 + 自检 27 + BDD 2", "3/3", "0", "reports/pilot/htmlppt/transplant.json", "delivery-lead"],
         ["工作表结构", f"{len(sheets_cfg['sheets'])}/{len(sheets_cfg['sheets'])} 已生成", f"{len(sheets_cfg['sheets'])}/{len(sheets_cfg['sheets'])}", "0", "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx", "delivery-lead"],
     ]
 

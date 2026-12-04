@@ -12,12 +12,29 @@
       "pr": "https://github.com/SwainLeung/HTML-PPT/pull/1",
       "merge_commit": "2d68296",
       "scope": "一键方法栈注入 + deck 本地资源边界",
-      "diff_stat": {"files": 25, "insertions": 700, "deletions": 10},
-      "implementation_modified": ["build/scripts/validate_deck.py"]
+      "diff_stat": {
+        "files": 25,
+        "insertions": 700,
+        "deletions": 10
+      },
+      "implementation_modified": [
+        "build/scripts/validate_deck.py"
+      ]
+    },
+    {
+      "name": "feat/bdd-executable",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/HTML-PPT/pull/2",
+      "merge_commit": "9bc0952",
+      "scope": "Gherkin 场景绑定 unittest 执行"
     }
   ],
   "tier": "T1",
-  "tests": {"total": 3, "passed": 3, "seconds": 0.013},
+  "tests": {
+    "total": 3,
+    "passed": 3,
+    "seconds": 0.013
+  },
   "tdd": {
     "mode": "tdd-real",
     "test": "test_local_asset_cannot_escape_deck_directory",
@@ -28,12 +45,36 @@
   },
   "method_stack": {
     "enabled": true,
-    "sdd": {"features": 1, "constitution": true, "checker": "scripts/sdd_check.py", "checks": 20},
-    "ddd": {"contexts": 1, "seed": "governance/ddd/context-map.json"},
-    "bdd": {"features": 1, "mapping": true, "executable": false},
-    "tdd": {"real_red_green": true, "checker": "scripts/governance_selfcheck.py", "checks": 27}
+    "sdd": {
+      "features": 1,
+      "constitution": true,
+      "checker": "scripts/sdd_check.py",
+      "checks": 20
+    },
+    "ddd": {
+      "contexts": 1,
+      "seed": "governance/ddd/context-map.json"
+    },
+    "bdd": {
+      "features": 1,
+      "mapping": true,
+      "executable": true,
+      "scenarios": 2,
+      "runner": "scripts/bdd_run.py"
+    },
+    "tdd": {
+      "real_red_green": true,
+      "checker": "scripts/governance_selfcheck.py",
+      "checks": 27
+    }
   },
-  "ci": {"workflow": ".github/workflows/method-stack.yml", "runs": [47053615948, 47053617688]},
+  "ci": {
+    "workflow": ".github/workflows/method-stack.yml",
+    "runs": [
+      47053615948,
+      47053617688
+    ]
+  },
   "branch_protection": {
     "status": "blocked",
     "reason": "HTTP 403: private repo on free plan",

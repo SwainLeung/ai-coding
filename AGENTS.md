@@ -60,7 +60,7 @@ python scripts\check_project.py
 ```
 
 - 工具链（`verdict.toolkit`）必须 `pass`：0 条工作表结构失败。
-- 64 个测试必须通过；新增门禁/工作表规则需同时补测试。
+- 66 个测试必须通过；新增门禁/工作表规则需同时补测试。
 - 示例变更包允许 `blocked`，但必须在 `09_问题台账` 有对应条目；不允许把 fail 静默降级为 warn。
 - `STATUS.json` 的 `last_verified_at` 必须是本次运行时间，证据路径可解析。
 

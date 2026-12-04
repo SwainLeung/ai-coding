@@ -42,6 +42,13 @@
       "pr": "https://github.com/SwainLeung/ads-automation/pull/4",
       "merge_commit": "d7a8679",
       "scope": "手工 SDD 部署：constitution + specs/001 + sdd_check"
+    },
+    {
+      "name": "feat/bdd-executable",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/ads-automation/pull/5",
+      "merge_commit": "90f3e8b",
+      "scope": "Gherkin 场景绑定 unittest 执行"
     }
   ],
   "tier": "T1",
@@ -63,7 +70,8 @@
     "runs": [
       47027011441,
       47032012668,
-      47032065722
+      47032065722,
+      47283714406
     ]
   },
   "branch_protection": {
@@ -95,6 +103,13 @@
       "checker": "scripts/sdd_check.py",
       "checks": 20,
       "official_cli": false
+    },
+    "bdd": {
+      "features": 1,
+      "mapping": true,
+      "executable": true,
+      "scenarios": 1,
+      "runner": "scripts/bdd_run.py"
     }
   }
 }

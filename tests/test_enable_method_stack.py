@@ -40,6 +40,7 @@ class EnableMethodStackTests(unittest.TestCase):
             "governance/templates/tdd.json",
             "scripts/sdd_check.py",
             "scripts/governance_selfcheck.py",
+            "scripts/bdd_run.py",
             ".github/workflows/method-stack.yml",
             ".gitattributes",
         ):

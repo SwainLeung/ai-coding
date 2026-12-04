@@ -1,8 +1,8 @@
 {
   "schema_version": "vibe-delivery-ledger@1.0.0",
   "project_id": "vibe-delivery",
-  "run_id": "20261203T065523Z-2b0073",
-  "generated_at": "2026-12-03T06:55:23Z",
+  "run_id": "20261204T064540Z-9077dc",
+  "generated_at": "2026-12-04T06:45:40Z",
   "status": "pass",
   "verdict": {
     "overall": "pass",
@@ -518,13 +518,13 @@
   },
   "workbook": {
     "path": "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx",
-    "sha256": "89d350fb39b95a1467027a76b683eb0411e2b644570ffb0a1cb1c0081e0efd3c",
+    "sha256": "96b329376108c0ad8b456935bef3daae2887190f60ced8dc1bf5fb85dccb587a",
     "sheets": 13
   },
   "reconciliation": {
     "status": "matched",
-    "workbook_sha256": "89d350fb39b95a1467027a76b683eb0411e2b644570ffb0a1cb1c0081e0efd3c",
-    "checked_at": "2026-12-03T06:55:23Z",
+    "workbook_sha256": "96b329376108c0ad8b456935bef3daae2887190f60ced8dc1bf5fb85dccb587a",
+    "checked_at": "2026-12-04T06:45:40Z",
     "evidence_ref": "reports/reconciliation.json"
   }
 }
