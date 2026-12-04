@@ -1,0 +1,530 @@
+{
+  "schema_version": "vibe-delivery-ledger@1.0.0",
+  "project_id": "vibe-delivery",
+  "run_id": "20261204T085636Z-c4ffdd",
+  "generated_at": "2026-12-04T08:56:36Z",
+  "status": "pass",
+  "verdict": {
+    "overall": "pass",
+    "toolkit": "pass",
+    "package": "pass",
+    "change_id": "CHG-2026-001"
+  },
+  "metrics": {
+    "sheets": 13,
+    "gates": 14,
+    "layers": 5,
+    "tiers": 3,
+    "gate_pass": 14,
+    "gate_warn": 0,
+    "gate_fail": 0,
+    "issues": 0,
+    "gate_issues": 0,
+    "adoption_gaps": 0,
+    "mutation_score": 1.0,
+    "mutation_killed": 6,
+    "mutation_total": 6,
+    "trace_coverage": 1.0,
+    "spec_level": "L3",
+    "bdd_covered": 4,
+    "bdd_required": 4,
+    "gate_costs": {
+      "T0": 10,
+      "T1": 70,
+      "T2": 209
+    },
+    "gate_budgets": {
+      "T0": 60,
+      "T1": 300,
+      "T2": 900
+    },
+    "change_status": "pass",
+    "checks": 870,
+    "check_fail": 0,
+    "check_warn": 0,
+    "workbook_findings": 0,
+    "package_status": "pass",
+    "toolkit_status": "pass",
+    "pass_rate": 1.0,
+    "structure_pass_rate": 1.0,
+    "gate_pass_rate": 1.0
+  },
+  "gates": [
+    {
+      "gate_id": "G-META-01",
+      "layer": "VIBE",
+      "name": "变更清单完整",
+      "status": "pass",
+      "cost_seconds": 1,
+      "blocking": true,
+      "detail": "files=4, diff_lines=186",
+      "findings": []
+    },
+    {
+      "gate_id": "G-TIER-01",
+      "layer": "VIBE",
+      "name": "分级可解释",
+      "status": "pass",
+      "cost_seconds": 2,
+      "blocking": true,
+      "detail": "declared=T2, computed=T2; 命中受保护信号 ['api_contract', 'money']",
+      "findings": []
+    },
+    {
+      "gate_id": "G-SPEC-L1",
+      "layer": "SDD",
+      "name": "规范最小字段",
+      "status": "pass",
+      "cost_seconds": 2,
+      "blocking": true,
+      "detail": "level=L3",
+      "findings": []
+    },
+    {
+      "gate_id": "G-SPEC-L2",
+      "layer": "SDD",
+      "name": "故事与边缘案例",
+      "status": "pass",
+      "cost_seconds": 5,
+      "blocking": true,
+      "detail": "level=L3",
+      "findings": []
+    },
+    {
+      "gate_id": "G-SPEC-L3",
+      "layer": "SDD",
+      "name": "非功能与规范演进",
+      "status": "pass",
+      "cost_seconds": 4,
+      "blocking": true,
+      "detail": "level=L3",
+      "findings": []
+    },
+    {
+      "gate_id": "G-DDD-01",
+      "layer": "DDD",
+      "name": "边界与统一语言",
+      "status": "pass",
+      "cost_seconds": 8,
+      "blocking": true,
+      "detail": "context=pricing.coupon, terms=4",
+      "findings": []
+    },
+    {
+      "gate_id": "G-BDD-01",
+      "layer": "BDD",
+      "name": "场景可执行",
+      "status": "pass",
+      "cost_seconds": 12,
+      "blocking": true,
+      "detail": "scenarios=4, covered=4/4",
+      "findings": []
+    },
+    {
+      "gate_id": "G-TDD-01",
+      "layer": "TDD",
+      "name": "RED 先于 GREEN",
+      "status": "pass",
+      "cost_seconds": 15,
+      "blocking": true,
+      "detail": "tasks=5",
+      "findings": []
+    },
+    {
+      "gate_id": "G-TRACE-01",
+      "layer": "SDD",
+      "name": "追踪链完整",
+      "status": "pass",
+      "cost_seconds": 20,
+      "blocking": true,
+      "detail": "coverage=1.0, code_files=2",
+      "findings": []
+    },
+    {
+      "gate_id": "G-ORACLE-01",
+      "layer": "Oracle",
+      "name": "真值包隔离",
+      "status": "pass",
+      "cost_seconds": 5,
+      "blocking": true,
+      "detail": "files=4, agent_writable=False",
+      "findings": []
+    },
+    {
+      "gate_id": "G-MUT-01",
+      "layer": "Oracle",
+      "name": "变异测试门禁",
+      "status": "pass",
+      "cost_seconds": 120,
+      "blocking": true,
+      "detail": "score=1.0 (6/6), threshold=0.9",
+      "findings": []
+    },
+    {
+      "gate_id": "G-COST-01",
+      "layer": "Cost",
+      "name": "门禁成本预算",
+      "status": "pass",
+      "cost_seconds": 3,
+      "blocking": true,
+      "detail": "T0=10s T1=70s T2=209s",
+      "findings": []
+    },
+    {
+      "gate_id": "G-COST-02",
+      "layer": "Cost",
+      "name": "门禁价值审计",
+      "status": "pass",
+      "cost_seconds": 2,
+      "blocking": true,
+      "detail": "gates=14",
+      "findings": []
+    },
+    {
+      "gate_id": "G-REVIEW-01",
+      "layer": "Human",
+      "name": "人工签核",
+      "status": "pass",
+      "cost_seconds": 10,
+      "blocking": true,
+      "detail": "accepted=3, manifest_sha=d3c45f824e68…",
+      "findings": []
+    }
+  ],
+  "findings": [],
+  "sheet_results": [
+    {
+      "sheet": "00_总览",
+      "owner": "delivery-lead",
+      "checks": 15,
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "sheet": "01_方法栈",
+      "owner": "delivery-lead",
+      "checks": 56,
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "sheet": "02_门禁矩阵",
+      "owner": "delivery-lead",
+      "checks": 154,
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "sheet": "03_分级规则",
+      "owner": "delivery-lead",
+      "checks": 43,
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "sheet": "04_变更包盘点",
+      "owner": "spec-owner",
+      "checks": 69,
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "sheet": "05_追踪链",
+      "owner": "spec-owner",
+      "checks": 43,
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "sheet": "06_真值Oracle与变异",
+      "owner": "oracle-owner",
+      "checks": 63,
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "sheet": "07_成本与风险",
+      "owner": "delivery-lead",
+      "checks": 60,
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "sheet": "08_落地路线图",
+      "owner": "delivery-lead",
+      "checks": 36,
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "sheet": "09_问题台账",
+      "owner": "delivery-lead",
+      "checks": 30,
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "sheet": "10_角色与权限",
+      "owner": "delivery-lead",
+      "checks": 52,
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "sheet": "11_指标与证据",
+      "owner": "delivery-lead",
+      "checks": 103,
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    },
+    {
+      "sheet": "12_字典与规则",
+      "owner": "delivery-lead",
+      "checks": 146,
+      "fail": 0,
+      "warn": 0,
+      "findings": []
+    }
+  ],
+  "package": {
+    "change_id": "CHG-2026-001",
+    "title": "新用户首单满减券规则落地",
+    "owner": "impl-owner",
+    "declared_tier": "T2",
+    "computed_tier": "T2",
+    "tier_reasons": [
+      "命中受保护信号 ['api_contract', 'money']"
+    ],
+    "spec_level": "L3",
+    "context": "pricing.coupon",
+    "requirements": 4,
+    "scenarios": 4,
+    "tasks": 5,
+    "trace_coverage": 1.0,
+    "mutation": {
+      "total": 6,
+      "killed": 6,
+      "survived": 0,
+      "errors": 0,
+      "score": 1.0,
+      "results": [
+        {
+          "id": "MUT-01",
+          "description": "新用户窗口 7 天放宽到 14 天",
+          "waiver": null,
+          "status": "killed",
+          "detail": "FAILED (failures=1)"
+        },
+        {
+          "id": "MUT-02",
+          "description": "满减门槛 100 元降到 80 元",
+          "waiver": null,
+          "status": "killed",
+          "detail": "FAILED (failures=1)"
+        },
+        {
+          "id": "MUT-03",
+          "description": "优惠金额 20 元改成 15 元",
+          "waiver": null,
+          "status": "killed",
+          "detail": "FAILED (failures=2)"
+        },
+        {
+          "id": "MUT-04",
+          "description": "新用户年龄比较 <= 改成 <（边界 7 天被排除）",
+          "waiver": null,
+          "status": "killed",
+          "detail": "FAILED (failures=1)"
+        },
+        {
+          "id": "MUT-05",
+          "description": "每用户累计上限被忽略",
+          "waiver": null,
+          "status": "killed",
+          "detail": "FAILED (failures=1)"
+        },
+        {
+          "id": "MUT-06",
+          "description": "移除“已支付订单”校验（只测了超窗口老用户，窗口内已支付用户未测）",
+          "waiver": null,
+          "status": "killed",
+          "detail": "FAILED (failures=1)"
+        }
+      ]
+    },
+    "status": "pass",
+    "gates": [
+      {
+        "gate_id": "G-META-01",
+        "layer": "VIBE",
+        "name": "变更清单完整",
+        "status": "pass",
+        "cost_seconds": 1,
+        "blocking": true,
+        "detail": "files=4, diff_lines=186",
+        "findings": []
+      },
+      {
+        "gate_id": "G-TIER-01",
+        "layer": "VIBE",
+        "name": "分级可解释",
+        "status": "pass",
+        "cost_seconds": 2,
+        "blocking": true,
+        "detail": "declared=T2, computed=T2; 命中受保护信号 ['api_contract', 'money']",
+        "findings": []
+      },
+      {
+        "gate_id": "G-SPEC-L1",
+        "layer": "SDD",
+        "name": "规范最小字段",
+        "status": "pass",
+        "cost_seconds": 2,
+        "blocking": true,
+        "detail": "level=L3",
+        "findings": []
+      },
+      {
+        "gate_id": "G-SPEC-L2",
+        "layer": "SDD",
+        "name": "故事与边缘案例",
+        "status": "pass",
+        "cost_seconds": 5,
+        "blocking": true,
+        "detail": "level=L3",
+        "findings": []
+      },
+      {
+        "gate_id": "G-SPEC-L3",
+        "layer": "SDD",
+        "name": "非功能与规范演进",
+        "status": "pass",
+        "cost_seconds": 4,
+        "blocking": true,
+        "detail": "level=L3",
+        "findings": []
+      },
+      {
+        "gate_id": "G-DDD-01",
+        "layer": "DDD",
+        "name": "边界与统一语言",
+        "status": "pass",
+        "cost_seconds": 8,
+        "blocking": true,
+        "detail": "context=pricing.coupon, terms=4",
+        "findings": []
+      },
+      {
+        "gate_id": "G-BDD-01",
+        "layer": "BDD",
+        "name": "场景可执行",
+        "status": "pass",
+        "cost_seconds": 12,
+        "blocking": true,
+        "detail": "scenarios=4, covered=4/4",
+        "findings": []
+      },
+      {
+        "gate_id": "G-TDD-01",
+        "layer": "TDD",
+        "name": "RED 先于 GREEN",
+        "status": "pass",
+        "cost_seconds": 15,
+        "blocking": true,
+        "detail": "tasks=5",
+        "findings": []
+      },
+      {
+        "gate_id": "G-TRACE-01",
+        "layer": "SDD",
+        "name": "追踪链完整",
+        "status": "pass",
+        "cost_seconds": 20,
+        "blocking": true,
+        "detail": "coverage=1.0, code_files=2",
+        "findings": []
+      },
+      {
+        "gate_id": "G-ORACLE-01",
+        "layer": "Oracle",
+        "name": "真值包隔离",
+        "status": "pass",
+        "cost_seconds": 5,
+        "blocking": true,
+        "detail": "files=4, agent_writable=False",
+        "findings": []
+      },
+      {
+        "gate_id": "G-MUT-01",
+        "layer": "Oracle",
+        "name": "变异测试门禁",
+        "status": "pass",
+        "cost_seconds": 120,
+        "blocking": true,
+        "detail": "score=1.0 (6/6), threshold=0.9",
+        "findings": []
+      },
+      {
+        "gate_id": "G-COST-01",
+        "layer": "Cost",
+        "name": "门禁成本预算",
+        "status": "pass",
+        "cost_seconds": 3,
+        "blocking": true,
+        "detail": "T0=10s T1=70s T2=209s",
+        "findings": []
+      },
+      {
+        "gate_id": "G-COST-02",
+        "layer": "Cost",
+        "name": "门禁价值审计",
+        "status": "pass",
+        "cost_seconds": 2,
+        "blocking": true,
+        "detail": "gates=14",
+        "findings": []
+      },
+      {
+        "gate_id": "G-REVIEW-01",
+        "layer": "Human",
+        "name": "人工签核",
+        "status": "pass",
+        "cost_seconds": 10,
+        "blocking": true,
+        "detail": "accepted=3, manifest_sha=d3c45f824e68…",
+        "findings": []
+      }
+    ],
+    "findings": [],
+    "gate_costs": {
+      "T0": 10,
+      "T1": 70,
+      "T2": 209
+    },
+    "files": 4,
+    "diff_lines": 186
+  },
+  "workbook": {
+    "path": "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx",
+    "sha256": "3bad6df01d70839807852f31ed2c19cd59a7ad2b02c59ed25e981708c827c945",
+    "sheets": 13
+  },
+  "reconciliation": {
+    "status": "matched",
+    "workbook_sha256": "3bad6df01d70839807852f31ed2c19cd59a7ad2b02c59ed25e981708c827c945",
+    "checked_at": "2026-12-04T08:56:36Z",
+    "evidence_ref": "reports/reconciliation.json"
+  }
+}

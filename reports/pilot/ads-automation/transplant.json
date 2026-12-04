@@ -3,7 +3,7 @@
   "generated_at": "2026-12-03T03:25:00Z",
   "target": "D:\\Ads automation",
   "repo": "SwainLeung/ads-automation",
-  "visibility": "private",
+  "visibility": "public",
   "initialized_git": true,
   "base_commit": "4b9cc65",
   "branches": [
@@ -49,6 +49,13 @@
       "pr": "https://github.com/SwainLeung/ads-automation/pull/5",
       "merge_commit": "90f3e8b",
       "scope": "Gherkin 场景绑定 unittest 执行"
+    },
+    {
+      "name": "docs/ruleset",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/ads-automation/pull/7",
+      "merge_commit": "04a035a",
+      "scope": "转 public 并启用 main Ruleset"
     }
   ],
   "tier": "T1",
@@ -75,8 +82,11 @@
     ]
   },
   "branch_protection": {
-    "status": "blocked",
-    "reason": "HTTP 403: private repo on free plan; upgrade or make public",
+    "status": "active",
+    "visibility": "public",
+    "ruleset_id": 28733621,
+    "required_check": "test",
+    "direct_push": "rejected (GH013)",
     "evidence": "reports/pilot/ads-automation/protection.json"
   },
   "human_effort_hours": 1.5,
