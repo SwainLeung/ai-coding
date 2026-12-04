@@ -14,7 +14,7 @@
   "human_effort_hours": 1.5,
   "artifact_readiness": "7/9（T1 不需要 oracle/truth_registry）",
   "ci": "ads-automation tests.yml；PR run 47027011441 成功",
-  "branch_protection": "blocked（私有 + 免费，403）",
+  "branch_protection": "active（public，ruleset 28733621，required test）",
   "notes": "首次将无 git 项目纳入：初始化仓库、私有远端、T1 真实 TDD 与最小 CI。",
   "method_stack": "METHOD-STACK.md + selfcheck 31 checks（CI 强制）；SDD/DDD 部分、BDD 映射、TDD 已机检",
   "sdd": "constitution + specs/001（spec/plan/tasks/checklist）+ sdd_check 20；无 specify CLI",

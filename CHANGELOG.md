@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-04 · v2.12.1 · Ads automation 转 public 并启用 Ruleset
+
+- `SwainLeung/ads-automation` 由 private 转 **public**（97 文件 / 2.3MB；密钥扫描干净；演示数据保留）。
+- 创建 Ruleset `main-protection`（id `28733621`）：必须 PR、必需检查 `test`、禁删除/禁强推、无绕过角色。
+- 直推 `main` 被 GH013 拒绝；[PR #7](https://github.com/SwainLeung/ads-automation/pull/7) 检查通过后合入 `04a035a`。
+- 证据：`reports/pilot/ads-automation/protection.json` 状态 `active`。
+
 ## 2026-12-04 · v2.12.0 · 首个真实 T2（Ads 资金配置）
 
 - Ads [PR #6](https://github.com/SwainLeung/ads-automation/pull/6) 合入（`1405bca`）：`validate_config` 拒绝 `budget_cap`/`max_daily_actions`/`default_price` 非正值，防止生成预算为 0 的动作。

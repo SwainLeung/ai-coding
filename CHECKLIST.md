@@ -66,6 +66,7 @@
 | VD-060 | BDD 在 HTML/Ads 落地 | delivery-lead | done | VD-059 | HTML 2/2、Ads 1/1 scenarios；两仓 CI 通过 | `https://github.com/SwainLeung/HTML-PPT/pull/2`, `https://github.com/SwainLeung/ads-automation/pull/5` | 扩展到更多项目 |
 | VD-061 | 首个真实 T2（Ads 资金配置） | delivery-lead | done | VD-060 | RED 06:49:09Z → GREEN 06:49:17Z；13 tests；变异 3/3；oracle 4 | `reports/pilot/ads-002/transplant.json` | - |
 | VD-062 | T2 纳入盘点 | delivery-lead | done | VD-061 | 04 六行；870 checks；Ruleset 403 记录 | `reports/pilot/ads-002/metrics.json` | 保护待 Pro/public |
+| VD-063 | Ads 转 public 并启用 Ruleset | delivery-lead | done | VD-062 | ruleset 28733621；必需 test；直推 GH013；PR #7 合入 04a035a | `reports/pilot/ads-automation/protection.json` | - |
 
 ## 当前阻断/风险
 
