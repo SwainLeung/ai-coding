@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-17 · v2.13.0 · 五种模型的有选择补齐（PDM+TDM 定位）
+
+- 依据 `idea/261217 vb的5大模型.txt`：定位为 PDM+TDM 参考实现，CEM 增强，UAM/ICCM 仅做边界与迁移对照。
+- 新增 `docs/MODEL-MAPPING.md`：五模型逐项映射、适用范围、决策树、学术表述边界。
+- 新增 CEM 上下文索引：`src/vibe_delivery/context_index.py`、`scripts/build_context_index.py`、`reports/context-index.json`（约 60 条）；新增 3 项测试。
+- 新增 `docs/MIGRATION-UAM-TO-PDM-TDM.md`：UAM 原型 → 受约束 PDM/TDM 的迁移步骤与前后对比（示例包 8 tests / 14 gates / 变异 6/6）。
+- README 顶部加入定位声明；不新增 UAM/ICCM 执行模式，不改既有门禁语义。
+
 ## 2026-12-04 · v2.12.2 · HTML-PPT 转 public 并启用 Ruleset
 
 - `SwainLeung/HTML-PPT` 转 **public**（440 文件 / 651KB；密钥扫描干净；子模块 html-ppt-skill 本身已 public）。

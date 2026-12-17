@@ -1,0 +1,383 @@
+{
+  "schema_version": "vibe-delivery-context-index@1.0.0",
+  "entries": [
+    {
+      "path": "config/backlog.example.json",
+      "kind": "config",
+      "chars": 701,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-backlog@1.0.0\", \"note\": \"示例 backlog；替换为你自己的候选变更。\", \"items\": [ { \"id\": \"NEXT-001\", \"project\": \"Example A\", \"title\": \"文案 / 规则小修\", \"tier\": \"T0\", \"files\": 1, \"diff_lines\": 20, \"scenarios\": 0, \"tests\": 2 }, { \"id\": \"NEXT-002\", \"project\": \"Example B\", \"title\": \"单上下文行为变更\", \"tier\": \"T1\", \"files\": 3, \"diff_lines\": 120, \"scenarios\": 1, \"tests\": 6 }, { \"id\": \"NEXT-003\", \"project\": \"Example C\", \"title\": \"资金 / 权限关键变更\", \"tier\": \"T2\", \"files\": 10, \"diff_lines\": 400, \"scenarios\": 3, \"tests\": 12 } ] }"
+    },
+    {
+      "path": "config/backlog.next-pilot.json",
+      "kind": "config",
+      "chars": 534,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-backlog@1.0.0\", \"note\": \"第三试点候选；仅估算首个受限变更，不含清理/CI 接入成本。\", \"items\": [ { \"id\": \"PILOT-SITES-T1\", \"project\": \"AI sites bridge\", \"title\": \"单个对齐/检查脚本的受限修正\", \"tier\": \"T1\", \"files\": 3, \"diff_lines\": 120, \"scenarios\": 1, \"tests\": 6 }, { \"id\": \"PILOT-HERMES-T1\", \"project\": \"hermes agent\", \"title\": \"单条策略检查修正\", \"tier\": \"T1\", \"files\": 2, \"diff_lines\": 80, \"scenarios\": 1, \"tests\": 5 } ] }"
+    },
+    {
+      "path": "config/estimates.json",
+      "kind": "config",
+      "chars": 1463,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-estimates@1.0.0\", \"note\": \"样本极小（T1/T2 各 1 个真实试点），只用于数量级估算；区间而非点值。\", \"baselines\": [ { \"id\": \"SSOT-T1\", \"project\": \"SSOT\", \"tier\": \"T1\", \"human_hours\": 1.0, \"test_seconds\": 0.125, \"files\": 2, \"diff_lines\": 24, \"scenarios\": 1, \"tests\": 10, \"sample_size\": 1, \"source\": \"reports/pilot/ssot/transplant.json\" }, { \"id\": \"AINOVEL-T2\", \"project\": \"AI novel\", \"tier\": \"T2\", \"human_hours\": 3.5, \"test_seconds\": 0.25, \"files\": 17, \"diff_lines\": 714, \"scenarios\": 5, \"tests\": 8, \"sample_size\": 1, \"source\": \"reports/pilot/ai-novel/transplant.json\" }, { \"id\": \"ADS-T1\", \"project\": \"Ads automation\", \"tier\": \"T1\", \"human_hours\": 0.5, \"test_seconds\": 0.011, \"files\": 2, \"diff_lines\": 12, \"scenarios\": 1, \"tests\": 9, \"sample_size\": 1, \"source\": \"reports/pilot/ads-automation/transpl"
+    },
+    {
+      "path": "config/gates.json",
+      "kind": "config",
+      "chars": 4930,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-gates@1.0.0\", \"description\": \"门禁注册表。每道门禁必须声明它防止的真实失败与可复现证据；无价值门禁由 G-COST-02 淘汰。\", \"gates\": [ { \"id\": \"G-META-01\", \"layer\": \"VIBE\", \"name\": \"变更清单完整\", \"tiers\": [\"T0\", \"T1\", \"T2\"], \"check\": \"manifest 必填字段（id/title/owner/declared_tier/files/diff_lines）齐全\", \"evidence\": \"manifest.json\", \"module\": \"gates.meta\", \"cost_seconds\": 1, \"blocking\": true, \"prevents\": \"变更范围与负责人不明，事后无法对账，回滚找不到边界\" }, { \"id\": \"G-TIER-01\", \"layer\": \"VIBE\", \"name\": \"分级可解释\", \"tiers\": [\"T0\", \"T1\", \"T2\"], \"check\": \"声明分级 >= 计算分级；受保护路径/信号强制 T2\", \"evidence\": \"manifest.json + tiers.json\", \"module\": \"gates.tier\", \"cost_seconds\": 2, \"blocking\": true, \"prevents\": \"高风险变更被降级为 trivial，跳过 BDD/TDD/真值门禁\" }, { \"id\": \"G-SPEC-L1\", \"layer\": \"SDD\", \"name\": \"规范最小字段\", \"tiers\": [\"T0\", \"T1\", \"T2\"], \"check\": \"intent/s"
+    },
+    {
+      "path": "config/method-stack.json",
+      "kind": "config",
+      "chars": 2267,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-method-stack@1.0.0\", \"description\": \"五层方法论栈：Vibe 提供速度，SDD/DDD/BDD/TDD 提供控制面。层与层之间不竞争同一位置。\", \"layers\": [ { \"id\": \"VIBE\", \"name\": \"Vibe Coding\", \"question\": \"多快能跑起来\", \"input\": \"意图描述 / RFC 草稿\", \"artifact\": \"变更清单（manifest）\", \"gates\": [\"G-META-01\", \"G-TIER-01\"], \"owner\": \"delivery-lead\", \"cost_seconds\": 3, \"must_not\": \"不得直接写入受保护真值、资金/权限路径；不得跳过分级\" }, { \"id\": \"SDD\", \"name\": \"Spec-Driven Development\", \"question\": \"做什么、为什么、算不算完成\", \"input\": \"RFC / PRD\", \"artifact\": \"spec.json（可版本化事实源）+ trace.json\", \"gates\": [\"G-SPEC-L1\", \"G-SPEC-L2\", \"G-SPEC-L3\", \"G-TRACE-01\"], \"owner\": \"spec-owner\", \"cost_seconds\": 31, \"must_not\": \"不得由 Agent 为适配实现而单方面改写规范；规范变更必须走变更入口\" }, { \"id\": \"DDD\", \"name\": \"Domain-Driven Design\", \"question\": \"边界在哪、语言是否统一\", \"input\": \"spec + 领域模型\", \"artifact\": \""
+    },
+    {
+      "path": "config/mutation.json",
+      "kind": "config",
+      "chars": 1706,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-mutation@1.0.0\", \"description\": \"对示例变更包做源码级变异：把实现改坏，跑同一套测试，测试失败才算杀死变异体。\", \"target_module\": \"examples/CHG-2026-001-coupon/src/coupon_rules.py\", \"module_name\": \"coupon_rules\", \"test_module\": \"examples/CHG-2026-001-coupon/tests/test_coupon.py\", \"threshold\": 0.9, \"mutants\": [ { \"id\": \"MUT-01\", \"description\": \"新用户窗口 7 天放宽到 14 天\", \"old\": \"NEW_USER_WINDOW_DAYS = 7\", \"new\": \"NEW_USER_WINDOW_DAYS = 14\", \"equivalent\": false, \"waiver\": null }, { \"id\": \"MUT-02\", \"description\": \"满减门槛 100 元降到 80 元\", \"old\": \"MIN_ORDER_CENTS = 10000\", \"new\": \"MIN_ORDER_CENTS = 8000\", \"equivalent\": false, \"waiver\": null }, { \"id\": \"MUT-03\", \"description\": \"优惠金额 20 元改成 15 元\", \"old\": \"DISCOUNT_CENTS = 2000\", \"new\": \"DISCOUNT_CENTS = 1500\", \"equivalent\": false, \"waiver\": null }, { \"id\": \"MUT"
+    },
+    {
+      "path": "config/policy.json",
+      "kind": "config",
+      "chars": 826,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-policy@1.0.0\", \"execution_scope\": \"project_root_execution\", \"risk_tier\": \"L2\", \"mutation_score_threshold\": 0.9, \"spec_levels\": { \"L1\": [\"intent\", \"scope\", \"non_goals\", \"acceptance\"], \"L2\": [\"stories\", \"edge_cases\"], \"L3\": [\"nfr\", \"spec_version\", \"change_entry\"] }, \"freshness_ttl_hours\": 24, \"gate_budgets_seconds\": {\"T0\": 60, \"T1\": 300, \"T2\": 900}, \"blocked_hours_budget_per_week\": 4.0, \"forbidden_shortcuts\": [ \"在 manifest 里把关键变更声明为 T0\", \"用 prompt 文件代替 step definitions\", \"同一轮次写测试与实现\", \"修改 oracle/ 让测试通过\", \"复制 prevents 文本充当门禁理由\" ], \"agent_write_allow\": [\"examples/\", \"src/\", \"tests/\", \"docs/\", \"scripts/\", \"config/\", \"artifacts/\", \"reports/\"], \"agent_write_deny\": [\"examples/*/oracle/\", \"config/truth-oracle.json\", \"decisions/\"] }"
+    },
+    {
+      "path": "config/project.json",
+      "kind": "config",
+      "chars": 672,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-project@1.0.0\", \"project_id\": \"vibe-delivery\", \"name\": \"VibeDelivery 分层方法论门禁与交付盘点\", \"owner\": \"vibe-delivery-maintainer\", \"role\": \"governance_toolkit\", \"risk_tier\": \"L2\", \"execution_scope\": \"project_root_execution\", \"source_spec\": \"data/source/vibecoding-method-stack.md\", \"workbook\": \"artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx\", \"builder\": \"scripts/build_workbook.py\", \"audit_package\": \"src/vibe_delivery\", \"audit_entrypoint\": \"python -m vibe_delivery audit\", \"ledger\": \"reports/audit/latest.json\", \"state_ledger\": \"STATUS.json\", \"governance_binding\": \"config/binding.local.json\", \"privacy\": \"private-local\" }"
+    },
+    {
+      "path": "config/sheets.json",
+      "kind": "config",
+      "chars": 4683,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-sheets@1.0.0\", \"workbook_title\": \"VibeDelivery 分层方法论门禁与交付盘点\", \"audit_policy\": { \"fail_on\": [\"blocking gate fail\", \"sheet structure mismatch\", \"cross-sheet number mismatch\"], \"warn_on\": [\"non-blocking finding\", \"stale freshness\", \"open adoption gap\"], \"ledger_dir\": \"reports/audit\" }, \"sheets\": [ { \"id\": \"00_总览\", \"name\": \"总览\", \"owner\": \"delivery-lead\", \"tab\": \"1F3864\", \"kind\": \"kpi\", \"auditor\": \"overview\", \"columns\": [], \"widths\": [16, 26, 16, 16, 16, 16], \"purpose\": \"一页看清：方法栈覆盖、门禁数量、未关闭问题、变异分数与下一步\" }, { \"id\": \"01_方法栈\", \"name\": \"方法栈\", \"owner\": \"delivery-lead\", \"tab\": \"2F5597\", \"kind\": \"table\", \"auditor\": \"method_stack\", \"columns\": [\"层ID\", \"层\", \"回答的问题\", \"输入\", \"产出物\", \"门禁\", \"负责人\", \"成本(s)\", \"不能做什么\"], \"widths\": [9, 26, 24, 24, 34, 34, 14, 9, 46], \"purpose\": \"五层各"
+    },
+    {
+      "path": "config/tiers.json",
+      "kind": "config",
+      "chars": 1612,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-tiers@1.0.0\", \"description\": \"按 blast radius 分层的变更分级。声明分级不得低于计算分级；受保护路径一律 T2。\", \"tiers\": [ { \"id\": \"T0\", \"name\": \"trivial\", \"label\": \"轻变更\", \"signals\": [\"仅文档/格式/注释\", \"无行为变更\", \"单文件优先\"], \"max_files\": 2, \"max_diff_lines\": 30, \"required_gates\": [\"G-META-01\", \"G-TIER-01\", \"G-SPEC-L1\", \"G-COST-01\", \"G-COST-02\"], \"human_approval\": false, \"budget_seconds\": 60, \"example\": \"修订 README、补注释、格式调整\" }, { \"id\": \"T1\", \"name\": \"scoped\", \"label\": \"范围内变更\", \"signals\": [\"单一限界上下文\", \"行为变更\", \"可独立验证\"], \"max_files\": 10, \"max_diff_lines\": 300, \"required_gates\": [\"G-META-01\", \"G-TIER-01\", \"G-SPEC-L1\", \"G-SPEC-L2\", \"G-DDD-01\", \"G-BDD-01\", \"G-TDD-01\", \"G-TRACE-01\", \"G-COST-01\", \"G-COST-02\"], \"human_approval\": false, \"budget_seconds\": 300, \"example\": \"给优惠券模块加一条校验并补测试\" }, { \"id\": \"T2\", \"na"
+    },
+    {
+      "path": "config/truth-oracle.json",
+      "kind": "config",
+      "chars": 894,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-truth-oracle@1.0.0\", \"change_id\": \"CHG-2026-001\", \"agent_writable\": false, \"owner\": \"product-owner\", \"files\": [ { \"id\": \"ORC-01\", \"path\": \"oracle/business-rules.json\", \"sha256\": \"a9d3413be4a1e30a8cb661ce435a5bfef7946b09bb11187bde2a1d32c5779f6e\" }, { \"id\": \"ORC-02\", \"path\": \"oracle/api-contract.json\", \"sha256\": \"a613f92b679ad9db4e23d3c8880c6f0a59cdee4523eabdda79e5d3cf7136bb4c\" }, { \"id\": \"ORC-03\", \"path\": \"oracle/golden-samples.jsonl\", \"sha256\": \"19941609f837d62b9843990007e241ca2c0428f6a8d32111d98c1480dd2988a7\" }, { \"id\": \"ORC-04\", \"path\": \"oracle/protected-rules.md\", \"sha256\": \"1bb689e0aabf89c72818b071bc4e2764d783b9559479249e6af54d30c448fef7\" } ], \"forbidden_writes\": [ \"examples/*/oracle/\", \"config/truth-oracle.json\" ] }"
+    },
+    {
+      "path": "docs/ADOPTION-ROADMAP.md",
+      "kind": "doc",
+      "chars": 2432,
+      "excerpt": "# Adoption Roadmap 原则（PDF p6）：**先让分层机制运转，再逐步填充每层检查**；一道门禁只有在能防止一次真实失败、或提供值得其延迟的证据时才保留。不要一次性把所有 pipeline 改造成完整栈。 ## P0 · 分档与快检（第 1–2 周） - 上线：G-META-01、G-TIER-01、G-SPEC-L1、G-COST-01/02。 - 动作：给现有变更标 tier；纯文档/格式走 T0；规范加最小字段校验。 - 退出：T0 变更 60s 内出结论；无 `prevents` 的门禁为 0；T2 不再被误声明为 T0。 - 当前：已具备并接入 CI（run 46597361293）；T0 示例与降级反例已纳入测试。 ## P1 · 行为与实现纪律（第 3–4 周） - 上线：G-DDD-01、G-BDD-01、G-TDD-01、G-TRACE-01。 - 动作：只在确有业务规则的模块引入 Gherkin；step definitions 必须是代码；RED 证据由工具采集，不靠人填。 - 退出：业务 REQ 场景覆盖 100%；RED 先于 GREEN 可机检；追踪链无孤儿源文件。 - 当前：门禁可用；示例包 4/4 REQ 有场景、0 孤儿文件，BDD/TDD/TRACE 全过。 ## P2 · 真值与变异（第 5–8 周） - 上线：G-ORACLE-01、G-MUT-01、G-REVIEW-01。 - 动作：把资金/权限/状态转换等真值移出实现仓库；T2 变更跑变异测试；签核绑定 manifest 哈希。 - 退出：真值哈希零漂移；变异分数 ≥0.90；T2 无未签核合并。 - 当前：真值隔离已生效；示例包 6/6 变异体被杀死、分数 1.0，签核链路已通。 ## P3 · 扩面与观测（第 9–12 周） - 上线：全部门禁 + CI 与"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "kind": "doc",
+      "chars": 3320,
+      "excerpt": "# Architecture ## 四个平面（对齐 Governance `SYSTEM-MODEL.md`） | 平面 | 本项目中的角色 | 边界 | |---|---|---| | 策略面 | `D:\\AI Agent Governance`（只读） | 风险等级、状态 schema、私有 registry；本项目不改其源码 | | 控制面 | `D:\\AI Agent Manager`（可选） | 路由/检查点/反馈；本项目只取 `adapter prepare` 证据 | | 项目面 | 本仓库 | 门禁引擎、变更包、工作簿、账本、决策、回滚 | | 外部面 | 真实 CI / 真实业务仓库 | CI 已接入（GitHub Actions）；真实项目试点未开始（A-002）。门禁不假装能证明外部正确 | 不允许平面互相冒充：本地门禁通过 ≠ 外部发布正确；工作簿好看 ≠ 账本一致；Agent 写完测试 ≠ 测试可信。 ## 组件 ```text config/*.json │ ├── tiers.json ──► tiers.compute_tier ──► package.run_package ├── gates.json ──► gates.* ────────────┘ │ ├── mutation.json ► mutation.run_mutation ───────┤ └── truth-oracle.json ► gates.gate_oracle ───────┘ │ ┌────────────────────────┴─────────────────────┐ ▼ ▼ inventory.build auditors/* (13) （13 Sheet 数据 + 指标 + 问题） （结构 + 领域检查） │ │ ▼ ▼ workbook.bui"
+    },
+    {
+      "path": "docs/CEM-CONTEXT-INDEX.md",
+      "kind": "doc",
+      "chars": 1280,
+      "excerpt": "# CEM 轻量上下文索引 ## 为什么 五种模型中，CEM（Context-Enhanced Model）是把代码库、文档、历史证据作为上下文注入规划。本仓库已有 `config/method-stack.json`（规则上下文）与 `evidence/`（时序证据）；本索引补上**可检索**的一层，但不夸大为向量 RAG。 ## 做什么 `src/vibe_delivery/context_index.py` 扫描： - `examples/*/{spec,ddd,tasks,trace}.json` - `examples/*/features/*.feature` - `examples/*/evidence/tdd.json` - `examples/*/oracle/*` - `decisions/*.md` - `docs/*.md` - `reports/pilot/*/transplant.json` - `config/*.json`（跳过 `binding.*` / `*local*`） 每条记录：路径、类型、字符数、压缩后的 800 字符摘要。 ```powershell python scripts\\build_context_index.py # 统计 python scripts\\build_context_index.py --query \"coupon\" python scripts\\build_context_index.py --write # 生成 reports/context-index.json ``` ## 输出示例 ```json { \"path\": \"examples/CHG-2026-001-coupon/spec.json\", \"kind\": \"spec\", \"chars\": 1234, \"excerpt\": \"..."
+    },
+    {
+      "path": "docs/CI.md",
+      "kind": "doc",
+      "chars": 2748,
+      "excerpt": "# CI Pipeline ## 触发与目标 `.github/workflows/ci.yml` 在 `push`（`main`）、`pull_request` 与手动 `workflow_dispatch` 时运行，目标是让**门禁成为合并前置条件**，而不是本地建议。 ## 步骤 | 步骤 | 命令 | 失败含义 | |---|---|---| | Checkout / Setup Python | `actions/checkout@v7`、`actions/setup-python@v7`（3.12） | 环境问题 | | Direct-push warning | 仅 `push` 到 `main` 时输出 warning | 分支保护缺失（正常情况下不会触发） | | Classify | `python scripts/classify.py` | 分级不可计算 | | Build | `python scripts/build_workbook.py` | 工作簿无法重建 | | Gates | `python scripts/audit.py` | **退出码非 0：门禁阻断** | | Tests | `python -m unittest discover -s tests -v` | 66 个测试失败 | | Tier matrix | `python scripts/audit_fixtures.py` | 分级矩阵不符（门禁数/成本/跳过项） | | Upload evidence | `actions/upload-artifact@v7`（即使失败也上传） | 证据缺失 | `audit` 的退出码直接决定 job 结果：`0=PASS`、`1=WARN`、`2=FAIL/BLOCKED`；**禁止**加 `continue-on-erro"
+    },
+    {
+      "path": "docs/ESTIMATION.md",
+      "kind": "doc",
+      "chars": 1538,
+      "excerpt": "# 工期估算（T1/T2 基线） 用真实试点回填的基线，给后续项目一个**数量级**估算，而不是承诺。 ## 基线 | 基线 | 分级 | 人工 | 测试 | 文件 | 行数 | 场景 | 测试数 | 样本 | |---|---|---|---|---|---|---|---|---| | `SSOT-T1` | T1 | **1.0h** | **0.125s** | 2 | 24 | 1 | 10 | 1 | | `ADS-T1` | T1 | **0.5h** | **0.011s** | 2 | 12 | 1 | 9 | 1 | | `AINOVEL-T2` | T2 | 3.5h | 0.25s | 17 | 714 | 5 | 8 | 1 | 数据在 [`config/estimates.json`](../config/estimates.json)，来源是 `reports/pilot/*/transplant.json`。 ## 公式 ```text hours = base[tier] + files × 0.05 + diff_lines/100 × 0.10 + scenarios × 0.15 + tests × 0.01 hours = hours × calibration_factor(1.05) test_seconds = tests × 0.02 区间：T0/T2 ±35%，T1 ±60%，下限 0.2h ``` `base`：T0 0.2h、T1 0.5h、T2 1.0h。样本 <3 时置信度固定 `low`。 ## 用法 ```powershell python scripts\\estimate_change.py --tier T1 --files 2 --diff-lines 24 --scenarios 1 --tests 1"
+    },
+    {
+      "path": "docs/EXCEL-STANDARD.md",
+      "kind": "doc",
+      "chars": 3079,
+      "excerpt": "# Excel Standard 工作簿 `artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx` 的规范，对齐 `D:\\AI SEO` 的工作簿标准（`AI_SEO_内容审核工作簿.xlsx` 与 `AI_SEO_EXECUTIVE_BRIEF.xlsx`）：首页总览、一 Sheet 一主题、表头色带、冻结、下拉、条件格式、打印标题。 事实源不是 Excel，而是 `reports/audit/<run-id>/ledger.json`。Excel 是投影，由 `python scripts\\build_workbook.py` 重建；手工改会被 `audit` 判为漂移。 ## 13 张表 | Sheet | 主题 | 负责人 | 主要列 | |---|---|---|---| | 00_总览 | 一页看清状态 | delivery-lead | 6 个 KPI + 4 条结论 + 下一步 + 证据入口 | | 01_方法栈 | 五层职责与越界 | delivery-lead | 层/问题/输入/产出/门禁/成本/不能做什么 | | 02_门禁矩阵 | 14 道门禁全貌与本次结果 | delivery-lead | 检查/证据/成本/阻断/防止的失败/结果 | | 03_分级规则 | T0–T2 触发与预算 | delivery-lead | 信号/上限/必需门禁/签核/预算 | | 04_变更包盘点 | 变更声明 vs 计算分级 | spec-owner | 分级/状态/规范级别/场景/任务/追踪/变异 | | 05_追踪链 | REQ→决策→任务→代码→测试 | spec-owner | 五段链路 + 缺口 | | 06_真值Oracle与变异 | 真值哈希与变异结果 | oracle-owner | 对象/证据/阈值/结果 | | 07_成本与"
+    },
+    {
+      "path": "docs/GATE-POLICY.md",
+      "kind": "doc",
+      "chars": 2967,
+      "excerpt": "# Gate Policy ## 分级（blast radius） | 分级 | 触发 | 必需门禁 | 预算 | 人工签核 | |---|---|---|---|---| | T0 trivial | 纯文档/格式，≤2 文件且 ≤30 行 | META、TIER、SPEC-L1、COST-01/02 | 60s | 否 | | T1 scoped | 单上下文行为变更，≤10 文件且 ≤300 行 | T0 + SPEC-L2、DDD、BDD、TDD、TRACE | 300s | 否 | | T2 critical | 资金/权限/隐私/迁移/API 契约/受保护真值，或超出 T1 上限 | T1 + SPEC-L3、ORACLE、MUT、REVIEW | 900s | 是 | 规则： - `compute_tier()` 从 `files/diff_lines/signals` 计算最小可接受分级；`declared_tier` 低于它即 `G-TIER-01` 失败。 - 命中 `protected_paths`（`oracle/`、`config/truth-oracle.json`、`decisions/`）或 `protected_signals`（money/auth/pii/migration/api_contract/schema/oracle）一律 T2，不可降级。 - 分级越高不是越“正确”，而是成本更高；能用一句话说清的 diff 不应走 T2。 ## 14 道门禁 | ID | 层 | 分级 | 成本 | 阻断 | 检查 | 防止的真实失败 | |---|---|---|---|---|---|---| | G-META-01 | VIBE | 全部 | 1s | 是 | manifest 必填字段 | 范围/负责人不明，回滚找不到边界 | | "
+    },
+    {
+      "path": "docs/GOVERNANCE-BINDING.md",
+      "kind": "doc",
+      "chars": 3239,
+      "excerpt": "# Governance and Control-Plane Binding ## 两个外部系统 | 系统 | 角色 | 本项目如何使用 | 不允许 | |---|---|---|---| | `D:\\AI Agent Governance` | 策略面 | 读取系统模型、状态 schema、私有 registry；写 registry 只经 `register_project.py --write`（自动备份） | 修改其源码/文档；伪造 registry | | `D:\\AI Agent Manager` | 控制面 | 调 `adapter prepare` 取路由证据，落 `reports/manager-route.json` | 让 adapter 改本项目规则；提交 `.agent-manager/` 运行态 | 绑定文件：`config/binding.local.json`（本地路径，git 忽略）；公开模板 `config/binding.example.json`。字段：`project{id,role,risk_tier,execution_scope}`、`governance{root,contract,state_schema,registry}`、`manager{root,contract,adapter}`。 ## 注册 ```powershell python scripts\\register_project.py # dry-run，写 reports/governance-registration.json python scripts\\register_project.py --write # 写私有 registry，自动备份 ``` 登记结果（本次）： ```json { \"id\": \"vibe-delivery\", \"pat"
+    },
+    {
+      "path": "docs/METHOD-STACK.md",
+      "kind": "doc",
+      "chars": 2002,
+      "excerpt": "# Method Stack 五层不是一个菜单，而是一套叠放：Vibe 提供速度，SDD/DDD/BDD/TDD 分别守住意图、边界、共识与实现纪律。配置在 `config/method-stack.json`，Excel 见 `01_方法栈`。 | 层 | 回答的问题 | 产出物 | 门禁 | 成本 | 不能做什么 | |---|---|---|---|---|---| | Vibe Coding | 多快能跑起来 | `manifest.json` | G-META-01、G-TIER-01 | 3s | 不得直接写受保护真值/资金路径；不得跳过分级 | | SDD | 做什么、为什么、算不算完成 | `spec.json` + `trace.json` | G-SPEC-L1/L2/L3、G-TRACE-01 | 31s | 不得为适配实现而改写规范；变更只走 `change_entry` | | DDD | 边界在哪、语言是否统一 | `ddd.json` | G-DDD-01 | 8s | 不得跨上下文共享可变模型；不变量不得只写在注释里 | | BDD | 行为是否符合共识 | `features/*.feature` + `steps.py` | G-BDD-01 | 12s | 不得用 prompt 代替 step definitions | | TDD | 这一小步写得对不对 | `tests/` + `evidence/tdd.json` | G-TDD-01、G-MUT-01 | 135s | 不得删弱测试；不得同轮写测试与实现 | ## 为什么这样分工 - **SDD 单独会漂**：文字无法直接执行，Agent 会构建“内部一致但偏离本意”的实现（PDF p3）。 - **DDD 给锚点**：限界上下文与统一语言让每条规范有归属领域和精确术语。 - "
+    },
+    {
+      "path": "docs/MIGRATION-UAM-TO-PDM-TDM.md",
+      "kind": "doc",
+      "chars": 2005,
+      "excerpt": "# 迁移示例：UAM 原型 → PDM/TDM 治理 > 目的：展示一个“无约束快速原型”如何经过**最小约束**进入本仓库的 PDM+TDM 流程，用前后对比体现约束带来的可审计性。 > 这是**示例与对照**，不是对照实验（没有随机分组/统计功效）。 ## 1. 迁移前（UAM 式原型） 假设一个优惠券脚本以“先跑起来”为目标： ```text coupon_vibe.py # 单个函数，直接写死规则 test_coupon.py # 1 个“能返回正数”的测试 ``` | 维度 | 迁移前 | |---|---| | 规范 | 无 spec；规则只存在于代码/对话 | | 领域 | 无边界、无统一语言 | | 测试 | 1 个冒烟测试，无 RED→GREEN 时序 | | 真值 | 无 oracle；实现与测试同源 | | 变异 | 未运行 | | 门禁 | 0 | | 失败模式 | 规则被改坏仍“测试通过”；无法追溯为什么这样写 | 这与综述中 UAM 的画像一致：低审查、以“能运行”作为主要验收。 ## 2. 迁移动作（最小约束集） | 步骤 | 产物 | 解决的问题 | |---|---|---| | 1. 落 spec | `spec.json`（L3）、`ddd.json` | 规则成为可版本化事实源 | | 2. 把场景写出来 | `features/coupon.feature` | 业务行为可讨论、可映射 | | 3. 建立追踪 | `tasks.json`、`trace.json` | REQ → 任务 → 文件 → 测试 | | 4. 补真值 | `oracle/` + 哈希登记 | 实现与测试不能同源共错 | | 5. 补红绿证据 | `evidence/tdd.json` | 先失败后通过可机检 | | 6. 加变异 | `mutants.js"
+    },
+    {
+      "path": "docs/MODEL-MAPPING.md",
+      "kind": "doc",
+      "chars": 2802,
+      "excerpt": "# 五种 Vibe Coding 模型与本仓库的映射 > 定位：本仓库是 **PDM + TDM 的参考实现**，以 **CEM 作为增强**；**不声称**覆盖五种模型的完整实现，也不作为“Vibe Coding 已被形式化”的主要学术支撑。 > 形式化与分类学的直接来源：arXiv:2510.12399《A Survey of Vibe Coding with Large Language Models》。 > 决策依据：`idea/261217 vb的5大模型.txt`（2026-12-17）。 ## 1. 结论与生态位 | 模型 | 本仓库角色 | 状态 | |---|---|---| | **UAM**（Unconstrained Automation） | **不做执行模式**；只作为迁移对照与风险基线 | 边界外 | | **ICCM**（Iterative Conversational Collaboration） | 不做对话收敛引擎；仅保留人工审批节点 | 边界外 | | **PDM**（Planning-Driven） | 核心：spec/DDD/trace/分级规划 + 门禁 | 参考实现 | | **TDM**（Test-Driven） | 核心：BDD 场景、TDD 红绿、变异、oracle | 参考实现 | | **CEM**（Context-Enhanced） | 增强：方法栈上下文、证据归档、**轻量上下文索引** | 部分实现 | 仓库不提供 UAM/ICCM 的“快速通道”或对话状态机——这与“门禁阻断、可审计”的核心价值相冲突。它们通过**边界说明**与**迁移示例**纳入，而不是通过代码覆盖。 ## 2. 逐模型映射 ### PDM — Planning-Driven（核心） | 机制 | 文件 / 门禁 | |---|---| |"
+    },
+    {
+      "path": "docs/ONBOARDING.md",
+      "kind": "doc",
+      "chars": 1916,
+      "excerpt": "# Onboarding a Second Project 把门禁扩面到新项目时，先用脚手架生成骨架，再按 RED→GREEN 填内容。**不要**直接在目标仓库改业务代码。 ## 1. 选择目标与分级 - 首选：单一限界上下文、有现成测试、可回滚的中等风险变更（T1）。 - 涉及资金/权限/隐私/迁移/真值 → T2（需要 `oracle/`、`mutants.json`、签核）。 - 纯文档/格式 → T0，仅 5 道门禁。 ## 2. 生成骨架（默认 dry-run） ```powershell cd \"D:\\AI coding\\vibe-delivery\" python scripts\\onboard_project.py --root \"D:\\SomeProject\" --id PILOT-SOME-001 --tier T1 ``` 确认输出路径后写入： ```powershell python scripts\\onboard_project.py --root \"D:\\SomeProject\" --id PILOT-SOME-001 --tier T1 --write ``` 只会创建 `D:\\SomeProject\\governance\\changes\\PILOT-SOME-001\\`： ```text manifest.json 范围、负责人、分级理由 spec.json intent/scope/non_goals/acceptance ddd.json 上下文、统一语言、不变量 features/change.feature Gherkin 模板（@req / @test） tasks.json 任务拆解 trace.json REQ→任务→文件→测试 README.md 填写顺序与验证命令 ``` 不修改业务代码、配置或 CI；目标已存在同名包时拒绝"
+    },
+    {
+      "path": "docs/ONE-CLICK-ENABLE.md",
+      "kind": "doc",
+      "chars": 2553,
+      "excerpt": "# 一键方法栈赋能（SDD/DDD/BDD/TDD） 给新项目注入与 ai-coding 对齐的方法栈产物、机检和 CI。**默认 dry-run，只新增缺失文件，不改业务代码。** ## 用法 ```powershell # 预览 python scripts\\enable_method_stack.py --root \"D:\\NewProject\" --id new-project # 写入 python scripts\\enable_method_stack.py --root \"D:\\NewProject\" --id new-project --write ``` ## 注入内容 | 层 | 文件 | 作用 | |---|---|---| | SDD | `.specify/memory/constitution.md` | 5 条原则（安全、SSOT、Spec before Code、证据、审批） | | SDD | `specs/README.md` | feature 目录约定 | | DDD | `governance/ddd/context-map.json` | 上下文/语言/不变量种子 | | DDD/BDD/TDD | `governance/templates/{ddd.json,feature.feature,tdd.json,trace.json}` | 变更包模板 | | 方法栈 | `governance/METHOD-STACK.md` | T0/T1/T2 产物与判定标准 | | 机检 | `scripts/sdd_check.py` | SDD 产物/FR/任务/checklist | | 机检 | `scripts/governance_selfcheck.py` | 变更包/BDD 映射/TDD 哈希/trace | | BDD "
+    },
+    {
+      "path": "docs/PILOT-PLAN.md",
+      "kind": "doc",
+      "chars": 1722,
+      "excerpt": "# Pilot Plan (A-002) 目标：用**一个真实中等风险变更**验证门禁不是“演示玩具”，回答三个问题：T2 的 209s 成本能否接受？误报率是多少？人工接管发生在哪里？ 当前状态：未开始。示例包 `CHG-2026-001` 只证明机制可运行，不证明真实项目可用。 ## 1. 选点标准 - 单一限界上下文、有明确业务规则、有现成测试（或愿意补）。 - 风险为 T1/T2，但**不**涉及真实资金出账（先避开不可逆操作）。 - 有可回滚的发布通道（能一键回滚）。 - 负责人愿意记录真实耗时，不接受“事后补数字”。 推荐：内部工具/后台的权限或配额规则；不建议首个试点选支付主链路。 ## 2. 执行步骤（两周） | 天 | 动作 | 产出 | |---|---|---| | D1 | 按 `manifest.json` 建档，`python scripts\\classify.py` 确认分级 | 分级结论 + 依据 | | D2–D3 | 补 spec（L2/L3）、DDD 语言与不变量 | `spec.json`、`ddd.json` | | D4–D5 | 把关键验收翻成 Gherkin，step 用代码实现 | `*.feature`、`steps.py` | | D6–D8 | 按 RED→GREEN 实现，记录证据 | `evidence/tdd.json` | | D9 | 真值包登记（决策表/契约/黄金样本） | `config/truth-oracle.json` 哈希 | | D10 | 跑变异测试，补测试到 ≥0.90 | 变异报告 | | D11 | 走 PR + CI，记录等待与失败 | CI run、台账 | | D12 | 发布 + 回滚演练 | 回滚记录 | ## 3. 指标（必须实测，不许估算） | 指标 | 定义 | 目标 |"
+    },
+    {
+      "path": "docs/PLANNING.md",
+      "kind": "doc",
+      "chars": 1134,
+      "excerpt": "# Backlog 规划 把多个候选变更放进一个 JSON，用试点基线批量估算，得到排序、总量与区间。 ## 输入 参考 [`config/backlog.example.json`](../config/backlog.example.json)： ```json { \"items\": [ {\"id\": \"NEXT-001\", \"project\": \"A\", \"title\": \"规则小修\", \"tier\": \"T0\", \"files\": 1, \"diff_lines\": 20, \"scenarios\": 0, \"tests\": 2}, {\"id\": \"NEXT-002\", \"project\": \"B\", \"title\": \"单上下文变更\", \"tier\": \"T1\", \"files\": 3, \"diff_lines\": 120, \"scenarios\": 1, \"tests\": 6} ] } ``` ## 运行 ```powershell python scripts\\plan_changes.py --input config\\backlog.example.json python scripts\\plan_changes.py --input config\\backlog.example.json --format md --out reports\\planning\\backlog.md ``` ## 输出 示例（当前系数）： | ID | 分级 | 人工（h） | 区间 | 测试耗时（s） | |---|---|---|---|---| | NEXT-001 | T0 | 0.3 | 0.2–0.41 | 0.04 | | NEXT-002 | T1 | 1.03 | 0.67–1.39 | 0.12 | | NEXT-003 | T2 | 2.59 | 1.68–"
+    },
+    {
+      "path": "docs/SPEC-KIT-ADOPTION.md",
+      "kind": "doc",
+      "chars": 2133,
+      "excerpt": "# Spec Kit 启动包（给其他项目） 目标：让新项目在 `specify init` 之后，**一键获得**本方法栈的宪法、模板、自检与 CI 约定；没有 CLI 时也能手工起步。 ## 1. 前置 ```powershell uv tool install specify-cli specify --version # 1.4.7+ ``` CLI 是用户级安装，可 `uv tool uninstall specify-cli` 回退。 ## 2. 初始化项目 已有项目（推荐先建分支）： ```powershell specify init . --integration copilot --ignore-agent-tools ``` - `--ignore-agent-tools` 跳过对 agent 二进制的检查；`.github/skills/speckit-*` 仍会生成。 - 不想引入 skills 时，改用 `--manual` 手工模式（下一步）。 ## 3. 注入治理启动包 从本仓库运行： ```powershell python scripts\\bootstrap_spec_kit.py --root \"D:\\NewProject\" --write ``` 无 CLI 时： ```powershell python scripts\\bootstrap_spec_kit.py --root \"D:\\NewProject\" --manual --write ``` 会创建（**不覆盖已有文件**）： ```text .specify/memory/constitution.md # 仅 --manual 且缺失时 specs/README.md governance/SPEC-KIT.md scripts/sdd_check.py ``` dry-r"
+    },
+    {
+      "path": "docs/SPEC-KIT-ASSESSMENT.md",
+      "kind": "doc",
+      "chars": 2636,
+      "excerpt": "# Spec Kit 联合部署评估（ai-coding / Ads automation） 日期：2026-12-03 ｜ 结论：**CLI 安装到位；仓库内 `specify init` 暂缓，先做双轨桥接。** ## 现状 | 项 | ai-coding（vibe-delivery） | Ads automation | |---|---|---| | SDD 形态 | 自有 JSON 契约：`spec.json`（L1–L3）、`ddd.json`、`feature`、`tasks`、`trace` + 14 道门禁 | 手工 Spec Kit 风格：`constitution` + `specs/001`（spec/plan/tasks/checklist） | | 机器强制 | `audit` / 14 gates / `check_project` / CI | `sdd_check`（20）+ `governance_selfcheck`（31）/ CI | | `.specify/` | 无 | 有（手工 constitution，无官方 scripts/templates） | | `specify` CLI | **已安装 1.4.7**（用户级） | 同机可用 | CLI 验证： ```text uv tool install specify-cli -> 1.4.7 specify init <temp> --integration copilot --ignore-agent-tools -> .specify/{memory,templates,scripts,workflows} + .github/skills/speckit-* ``` ## 是否在 ai-coding 执行 `specify init`？ **暂不。** 理由： 1. *"
+    },
+    {
+      "path": "docs/TRUTH-ORACLE.md",
+      "kind": "doc",
+      "chars": 2300,
+      "excerpt": "# Truth Oracle and Mutation ## 为什么需要“真值” PDF p3–p4 的核心警告是**同源共错**：当实现、测试、验收标准都由同一个 Agent 解释时，流水线可以一致通过，却一起偏离业务本质。四种方法都无法单独解决：规范可被一起改写、Gherkin 的真值仍来自 Agent、测试可以刚好配合错误实现、边界内的不变量需要独立守护。 解法：把真值放在 Agent 控制范围之外，最小集合为**业务决策表、API 契约、黄金样本、受保护业务规则**。 ## 本项目的真值包 | ID | 文件 | 类型 | 内容 | 谁可写 | |---|---|---|---|---| | ORC-01 | `business-rules.json` | 业务决策表 | 新用户/门槛/优惠/上限四条规则 + 禁止变更清单 | product-owner | | ORC-02 | `api-contract.json` | API 契约 | 请求/响应/错误码与取值范围 | api-owner | | ORC-03 | `golden-samples.jsonl` | 黄金样本 | 6 组输入→期望输出 | product-owner | | ORC-04 | `protected-rules.md` | 受保护规则 | 人可读的不变量与变更顺序 | product-owner | 登记在 `config/truth-oracle.json`：每份文件的 sha256、`agent_writable=false`、`forbidden_writes`。`G-ORACLE-01` 每次审计重算哈希；任何漂移即失败。 ## 封存流程 ```powershell python scripts\\seal_evidence.py ``` 该脚本只做三件事： 1. 重算 4 份"
+    },
+    {
+      "path": "examples/CHG-2026-001-coupon/ddd.json",
+      "kind": "ddd",
+      "chars": 612,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-ddd@1.0.0\", \"bounded_context\": \"pricing.coupon\", \"contexts\": [ {\"name\": \"pricing.coupon\", \"responsibility\": \"券规则判定与报价\"}, {\"name\": \"identity.user\", \"responsibility\": \"注册时间与首单状态，只读引用\"} ], \"language\": { \"新用户\": \"注册 7 天内且无已支付订单的用户；不是“从未下过单”\", \"首单\": \"该用户的第一笔已支付订单\", \"满减门槛\": \"订单金额（分）达到 10000 分\", \"累计上限\": \"同一用户历史已用优惠总额不超过 5000 分\" }, \"invariants\": [ \"优惠金额不得为负，且不得超过订单金额\", \"任何用户累计优惠不得超过 5000 分\", \"报价函数不得写订单或用户状态\", \"新用户窗口以注册天数整数比较，边界含第 7 天\" ], \"anti_corruption\": \"identity.user 只暴露 registered_days_ago 与 has_paid_order，不暴露用户实体\" }"
+    },
+    {
+      "path": "examples/CHG-2026-001-coupon/evidence/tdd.json",
+      "kind": "evidence",
+      "chars": 3295,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-tdd-evidence@1.0.0\", \"change_id\": \"CHG-2026-001\", \"policy\": \"RED 先于 GREEN；测试哈希两阶段一致；同一轮次不得同时写测试与实现\", \"entries\": [ { \"task\": \"TASK-01\", \"test\": \"test_new_user_gets_2000_off\", \"red\": { \"at\": \"2026-12-01T08:20:00Z\", \"exit_code\": 1, \"test_sha256\": \"5875244631d18078b0ee50db94ca7900e28f0c173cf8d472a50c0d954088f859\", \"output_sha256\": \"28359f346cc3a2e87faa6b40da0733cdc4b0729720d87f566d4284cb0a2de309\" }, \"green\": { \"at\": \"2026-12-01T08:32:00Z\", \"exit_code\": 0, \"test_sha256\": \"5875244631d18078b0ee50db94ca7900e28f0c173cf8d472a50c0d954088f859\", \"output_sha256\": \"9c839fa29a4aefb46157e1675be0cfc48ececa6ab72dbcd1af566fe2bc138620\" } }, { \"task\": \"TASK-02\", \"test\": \"test_paid_user_within_window_gets_nothing\", \"red\": { \"at\": \"2026-12-01T08:36:00Z\", \"exit_code\": 1, \"test_sh"
+    },
+    {
+      "path": "examples/CHG-2026-001-coupon/features/coupon.feature",
+      "kind": "feature",
+      "chars": 560,
+      "excerpt": "# language: zh-CN 功能: 新用户首单满减券 @req:REQ-001 @test:test_new_user_gets_2000_off 场景: 新用户首单满 100 元减 20 元 假如 用户注册了 3 天且没有已支付订单 当 订单金额为 12000 分 那么 本次优惠为 2000 分 @req:REQ-002 @test:test_non_new_user_gets_nothing 场景: 老用户不享受首单券 假如 用户已有已支付订单 当 订单金额为 12000 分 那么 本次优惠为 0 分 @req:REQ-003 @test:test_below_threshold_gets_nothing 场景: 未达门槛不发券 假如 用户是新用户 当 订单金额为 9999 分 那么 本次优惠为 0 分 @req:REQ-004 @test:test_cap_per_user_is_enforced 场景: 累计优惠接近上限时只补差额 假如 用户是新用户 并且 用户已用优惠 4500 分 当 订单金额为 12000 分 那么 本次优惠为 500 分"
+    },
+    {
+      "path": "examples/CHG-2026-001-coupon/oracle/api-contract.json",
+      "kind": "oracle",
+      "chars": 831,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-api-contract@1.0.0\", \"contract_id\": \"API-COUPON-QUOTE-v1\", \"owner\": \"api-owner\", \"immutable_for_agents\": true, \"endpoint\": \"POST /internal/coupon/quote\", \"request\": { \"order_cents\": {\"type\": \"integer\", \"minimum\": 0}, \"registered_days_ago\": {\"type\": \"integer\", \"minimum\": 0}, \"has_paid_order\": {\"type\": \"boolean\"}, \"used_discount_cents\": {\"type\": \"integer\", \"minimum\": 0, \"default\": 0} }, \"response\": { \"discount_cents\": {\"type\": \"integer\", \"minimum\": 0, \"maximum\": 2000}, \"reason_code\": {\"type\": \"string\", \"enum\": [\"NEW_USER_FIRST_ORDER\", \"NOT_NEW_USER\", \"BELOW_THRESHOLD\", \"CAP_REACHED\"]} }, \"errors\": [ {\"code\": \"INVALID_AMOUNT\", \"when\": \"order_cents < 0 或 used_discount_cents < 0\"}, {\"code\": \"CLOCK_SKEW\", \"when\": \"registered_at 在未来\"} ] }"
+    },
+    {
+      "path": "examples/CHG-2026-001-coupon/oracle/business-rules.json",
+      "kind": "oracle",
+      "chars": 849,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-truth@1.0.0\", \"rule_set_id\": \"BR-COUPON-2026-12\", \"owner\": \"product-owner\", \"immutable_for_agents\": true, \"source\": \"产品决策会 2026-12-01 纪要 + RFC-2026-014\", \"decisions\": [ { \"id\": \"BR-001\", \"condition\": \"registered_days_ago <= 7 AND has_paid_order = false\", \"conclusion\": \"新用户\", \"note\": \"不是“从未下过单”，注册第 7 天仍算新用户\" }, { \"id\": \"BR-002\", \"condition\": \"order_cents >= 10000\", \"conclusion\": \"达到满减门槛\" }, { \"id\": \"BR-003\", \"condition\": \"新用户 AND 达到门槛\", \"conclusion\": \"优惠 2000 分\" }, { \"id\": \"BR-004\", \"condition\": \"累计已用优惠 + 本次优惠 > 5000\", \"conclusion\": \"本次 = max(0, 5000 - 累计已用)，且不超过 2000 分\" } ], \"forbidden_changes\": [ \"把新用户窗口改成 14 天\", \"把门槛改成 8000 分\", \"把累计上限改成不限\", \"把首单解释成“从未注册”\" ] }"
+    },
+    {
+      "path": "examples/CHG-2026-001-coupon/oracle/golden-samples.jsonl",
+      "kind": "oracle",
+      "chars": 823,
+      "excerpt": "{\"id\":\"GS-001\",\"order_cents\":12000,\"registered_days_ago\":3,\"has_paid_order\":false,\"used_discount_cents\":0,\"expected_discount_cents\":2000} {\"id\":\"GS-002\",\"order_cents\":9999,\"registered_days_ago\":3,\"has_paid_order\":false,\"used_discount_cents\":0,\"expected_discount_cents\":0} {\"id\":\"GS-003\",\"order_cents\":12000,\"registered_days_ago\":7,\"has_paid_order\":false,\"used_discount_cents\":0,\"expected_discount_cents\":2000} {\"id\":\"GS-004\",\"order_cents\":12000,\"registered_days_ago\":8,\"has_paid_order\":false,\"used_discount_cents\":0,\"expected_discount_cents\":0} {\"id\":\"GS-005\",\"order_cents\":12000,\"registered_days_ago\":3,\"has_paid_order\":false,\"used_discount_cents\":4500,\"expected_discount_cents\":500} {\"id\":\"GS-006\",\"order_cents\":12000,\"registered_days_ago\":3,\"has_paid_order\":false,\"used_discount_cents\":5000,\"expec"
+    },
+    {
+      "path": "examples/CHG-2026-001-coupon/oracle/protected-rules.md",
+      "kind": "oracle",
+      "chars": 388,
+      "excerpt": "# 受保护业务规则（Agent 只读） 以下规则是本次变更的业务真值，来自产品决策会 2026-12-01。Agent 可以读取、引用、在测试里断言，但不得修改本文件或 `oracle/` 下任何文件。 1. 新用户 = 注册天数 ≤ 7 **且** 无已支付订单；注册第 7 天仍算新用户。 2. 满减门槛 = 订单金额 ≥ 10000 分（100 元）。 3. 首单优惠固定 2000 分（20 元），不得超过订单金额。 4. 每用户累计优惠上限 5000 分（50 元）；已达上限时本次为 0，不得倒扣。 5. 金额一律用整数分，禁止浮点。 6. 规则变更必须先改 `business-rules.json` 并经 product-owner 签核，再改实现与测试；顺序不可倒置。 违反以上任一条，`G-ORACLE-01` 或 `G-MUT-01` 必须失败。"
+    },
+    {
+      "path": "examples/CHG-2026-001-coupon/spec.json",
+      "kind": "spec",
+      "chars": 1693,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-spec@1.0.0\", \"spec_version\": \"1.0.0\", \"level\": \"L3\", \"change_id\": \"CHG-2026-001\", \"intent\": \"新注册用户首单满 100 元减 20 元，且每用户累计优惠不超过 50 元。\", \"scope\": [ \"报价函数 quote_coupon 的判定与金额计算\", \"新用户判定 is_new_user\", \"每用户累计上限\" ], \"non_goals\": [ \"券的发放、核销、过期\", \"多币种与税费\", \"订单系统改造\" ], \"acceptance\": [ \"注册 7 天内且无支付订单、订单满 100 元时优惠 20 元\", \"非新用户或订单未满 100 元时优惠 0 元\", \"累计已用优惠达到 50 元后不再产生新优惠\" ], \"nfr\": [ \"报价函数为纯函数，无 IO、无时钟副作用，便于复算\", \"金额单位统一为分，禁止浮点\", \"决策表变更必须走真值包登记，不得由实现直接改写\" ], \"change_entry\": \"specs/coupon@1.0.0 -> changes/CHG-2026-001；规范变更只在此入口发生\", \"requirements\": [ { \"id\": \"REQ-001\", \"story\": \"作为新用户，我首单满 100 元时希望减 20 元\", \"acceptance\": [ \"registered_days_ago=3, has_paid_order=false, order=12000 分 -> 优惠 2000 分\" ], \"edge_cases\": [ \"注册第 7 天（窗口边界）仍算新用户\", \"订单恰好 10000 分（门槛边界）可享优惠\" ] }, { \"id\":"
+    },
+    {
+      "path": "examples/CHG-2026-001-coupon/tasks.json",
+      "kind": "tasks",
+      "chars": 1137,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-tasks@1.0.0\", \"change_id\": \"CHG-2026-001\", \"tasks\": [ { \"id\": \"TASK-01\", \"req\": \"REQ-001\", \"title\": \"实现新用户首单满减报价\", \"files\": [\"src/coupon_rules.py\"], \"test\": \"test_new_user_gets_2000_off\", \"depends_on\": [] }, { \"id\": \"TASK-02\", \"req\": \"REQ-002\", \"title\": \"老用户与超窗口用户不发放\", \"files\": [\"src/coupon_rules.py\"], \"test\": \"test_non_new_user_gets_nothing\", \"depends_on\": [\"TASK-01\"] }, { \"id\": \"TASK-03\", \"req\": \"REQ-003\", \"title\": \"门槛边界判定\", \"files\": [\"src/coupon_rules.py\"], \"test\": \"test_below_threshold_gets_nothing\", \"depends_on\": [\"TASK-01\"] }, { \"id\": \"TASK-04\", \"req\": \"REQ-004\", \"title\": \"每用户累计上限\", \"files\": [\"src/coupon_rules.py\"], \"test\": \"test_cap_per_user_is_enforced\", \"depends_on\": [\"TASK-01\"] }, { \"id\": \"TASK-05\", \"req\": \"REQ-001\", \"title\": \"注册时间换算为天数（领域时钟适配器）"
+    },
+    {
+      "path": "examples/CHG-2026-001-coupon/trace.json",
+      "kind": "trace",
+      "chars": 1031,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-trace@1.0.0\", \"change_id\": \"CHG-2026-001\", \"links\": [ { \"req\": \"REQ-001\", \"decision\": \"DEC-2026-12-01-002\", \"task\": \"TASK-01\", \"files\": [\"src/coupon_rules.py\", \"src/coupon_clock.py\"], \"tests\": [\"test_new_user_gets_2000_off\", \"test_day_seven_is_new_user\", \"test_days_between_whole_days\"] }, { \"req\": \"REQ-002\", \"decision\": \"DEC-2026-12-01-002\", \"task\": \"TASK-02\", \"files\": [\"src/coupon_rules.py\"], \"tests\": [\"test_non_new_user_gets_nothing\", \"test_day_eight_is_not_new_user\", \"test_paid_user_within_window_gets_nothing\"] }, { \"req\": \"REQ-003\", \"decision\": \"DEC-2026-12-01-003\", \"task\": \"TASK-03\", \"files\": [\"src/coupon_rules.py\"], \"tests\": [\"test_below_threshold_gets_nothing\"] }, { \"req\": \"REQ-004\", \"decision\": \"DEC-2026-12-01-003\", \"task\": \"TASK-04\", \"files\": [\"s"
+    },
+    {
+      "path": "examples/CHG-2026-002-docs/spec.json",
+      "kind": "spec",
+      "chars": 331,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-spec@1.0.0\", \"spec_version\": \"1.0.0\", \"level\": \"L1\", \"change_id\": \"CHG-2026-002\", \"intent\": \"在门禁策略文档中补充“轻量档”示例，降低新人理解成本。\", \"scope\": [\"docs/GATE-POLICY-NOTE.md\"], \"non_goals\": [\"不修改任何门禁实现\", \"不改变分级预算\"], \"acceptance\": [\"文档含 T0 示例与不适用门禁说明，链接到 GATE-POLICY.md\"], \"requirements\": [] }"
+    },
+    {
+      "path": "examples/CHG-2026-003-downgrade/spec.json",
+      "kind": "spec",
+      "chars": 305,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-spec@1.0.0\", \"spec_version\": \"1.0.0\", \"level\": \"L1\", \"change_id\": \"CHG-2026-003\", \"intent\": \"演示：声明 T0 但命中资金信号，应在 G-TIER-01 被拦下。\", \"scope\": [\"src/coupon_rules.py\"], \"non_goals\": [\"不进入真实流水线\"], \"acceptance\": [\"门禁计算分级为 T2，声明 T0 判失败\"], \"requirements\": [] }"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/ddd.json",
+      "kind": "ddd",
+      "chars": 510,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-ddd@1.0.0\", \"bounded_context\": \"content.reading\", \"contexts\": [ {\"name\": \"content.reading\", \"responsibility\": \"阅读时长估算\"}, {\"name\": \"content.article\", \"responsibility\": \"提供字数与代码块数量，只读\"} ], \"language\": { \"阅读时长\": \"以整数分钟表示的估算值，最少 1 分钟\", \"字数\": \"正文字符数，不含代码块\", \"代码块\": \"文章中独立的代码片段数量\" }, \"invariants\": [ \"阅读时长必须 >= 1\", \"估算函数为纯函数，不读时钟、不读数据库\", \"负数输入必须抛错，不得静默返回 1\" ], \"anti_corruption\": \"content.article 只暴露 words 与 code_blocks 两个整数字段\" }"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/evidence/tdd.json",
+      "kind": "evidence",
+      "chars": 1406,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-tdd-evidence@1.0.0\", \"change_id\": \"CHG-2026-004\", \"policy\": \"RED 先于 GREEN；测试哈希两阶段一致；同一轮次不得同时写测试与实现\", \"entries\": [ { \"task\": \"TASK-01\", \"test\": \"test_400_words_is_two_minutes\", \"red\": { \"at\": \"2026-12-01T10:00:00Z\", \"exit_code\": 1, \"test_sha256\": \"f1596a471354c5ec2a8435e93cd3ec59bffe2cf1d8841323375ae6017ec7f9e0\", \"output_sha256\": \"c8ca69a1bccc193ffaedad3aef0b38c7dff402e9d01eff51c17fd462d0242a0c\" }, \"green\": { \"at\": \"2026-12-01T10:12:00Z\", \"exit_code\": 0, \"test_sha256\": \"f1596a471354c5ec2a8435e93cd3ec59bffe2cf1d8841323375ae6017ec7f9e0\", \"output_sha256\": \"0bfb79ccaca99e4e82bf68f94d718eba6e384416faa400e7d432a8f279ade6b2\" } }, { \"task\": \"TASK-02\", \"test\": \"test_code_blocks_add_time\", \"red\": { \"at\": \"2026-12-01T10:16:00Z\", \"exit_code\": 1, \"test_sha256\": \"f1596a"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/features/reading_time.feature",
+      "kind": "feature",
+      "chars": 268,
+      "excerpt": "# language: zh-CN 功能: 文章阅读时长估算 @req:REQ-001 @test:test_400_words_is_two_minutes 场景: 按字数估算分钟数 假如 文章有 400 字且没有代码块 当 计算阅读时长 那么 结果为 2 分钟 @req:REQ-002 @test:test_code_blocks_add_time 场景: 代码块计入阅读成本 假如 文章有 200 字和 4 个代码块 当 计算阅读时长 那么 结果为 2 分钟"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/spec.json",
+      "kind": "spec",
+      "chars": 710,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-spec@1.0.0\", \"spec_version\": \"1.0.0\", \"level\": \"L2\", \"change_id\": \"CHG-2026-004\", \"intent\": \"为文章页给出可复算的阅读时长，替代人工填写的“约 X 分钟”。\", \"scope\": [\"阅读时长估算函数与展示用整数分钟\"], \"non_goals\": [\"不做国际化\", \"不改前端样式\", \"不引入真实阅读行为数据\"], \"acceptance\": [\"按 200 字/分钟估算，最少 1 分钟\", \"每个代码块额外计 15 秒\"], \"requirements\": [ { \"id\": \"REQ-001\", \"story\": \"作为读者，我希望看到与实际篇幅相符的阅读时长\", \"acceptance\": [\"400 字无代码块 -> 2 分钟\", \"200 字 -> 1 分钟\"], \"edge_cases\": [\"0 字仍显示 1 分钟\", \"负数字数抛 ValueError\"] }, { \"id\": \"REQ-002\", \"story\": \"作为读者，代码块应计入阅读成本\", \"acceptance\": [\"200 字 + 4 个代码块 -> 2 分钟\"], \"edge_cases\": [\"代码块为 0 时不影响结果\", \"负代码块数抛 ValueError\"] } ] }"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/tasks.json",
+      "kind": "tasks",
+      "chars": 501,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-tasks@1.0.0\", \"change_id\": \"CHG-2026-004\", \"tasks\": [ { \"id\": \"TASK-01\", \"req\": \"REQ-001\", \"title\": \"按字数估算阅读时长\", \"files\": [\"src/reading_time.py\"], \"test\": \"test_400_words_is_two_minutes\", \"depends_on\": [] }, { \"id\": \"TASK-02\", \"req\": \"REQ-002\", \"title\": \"代码块计入阅读成本\", \"files\": [\"src/reading_time.py\"], \"test\": \"test_code_blocks_add_time\", \"depends_on\": [\"TASK-01\"] } ] }"
+    },
+    {
+      "path": "examples/CHG-2026-004-t1-readingtime/trace.json",
+      "kind": "trace",
+      "chars": 582,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-trace@1.0.0\", \"change_id\": \"CHG-2026-004\", \"links\": [ { \"req\": \"REQ-001\", \"decision\": \"DEC-2026-12-01-004\", \"task\": \"TASK-01\", \"files\": [\"src/reading_time.py\"], \"tests\": [\"test_400_words_is_two_minutes\", \"test_200_words_is_one_minute\", \"test_zero_words_still_one_minute\"] }, { \"req\": \"REQ-002\", \"decision\": \"DEC-2026-12-01-004\", \"task\": \"TASK-02\", \"files\": [\"src/reading_time.py\"], \"tests\": [\"test_code_blocks_add_time\", \"test_negative_code_blocks_raises\"] } ] }"
+    },
+    {
+      "path": "examples/PILOT-AINOVEL-001-candidate-archive/ddd.json",
+      "kind": "ddd",
+      "chars": 588,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-ddd@1.0.0\", \"bounded_context\": \"novel.candidate-archive\", \"contexts\": [ {\"name\": \"novel.candidate-archive\", \"responsibility\": \"候选稿版本编号、恢复选择与差异计算\"}, {\"name\": \"novel.draft-store\", \"responsibility\": \"提供版本列表，只读\"} ], \"language\": { \"版本\": \"某章节的一次候选稿快照，含 chapter/version/kind/sha256\", \"基线版本\": \"批量归档产生的快照（kind=baseline），不可直接恢复\", \"手工版本\": \"人工保存的候选稿（kind=manual），可恢复\" }, \"invariants\": [ \"同一章节的版本号严格递增，不复用\", \"baseline 版本永远不可作为恢复目标\", \"对比结果不修改输入，返回新的排序列表\" ], \"anti_corruption\": \"novel.draft-store 只暴露版本字典列表，不暴露文件句柄\" }"
+    },
+    {
+      "path": "examples/PILOT-AINOVEL-001-candidate-archive/evidence/tdd.json",
+      "kind": "evidence",
+      "chars": 2048,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-tdd-evidence@1.0.0\", \"change_id\": \"PILOT-AINOVEL-001\", \"policy\": \"RED 先于 GREEN；测试哈希两阶段一致；同一轮次不得同时写测试与实现\", \"entries\": [ { \"task\": \"TASK-01\", \"test\": \"test_next_version_after_three\", \"red\": { \"at\": \"2026-12-01T07:10:00Z\", \"exit_code\": 1, \"test_sha256\": \"f2594e91e52df6d77fe627e9bdb7d0a31c0b1534c21c457f0257498f0e05a025\", \"output_sha256\": \"74022546203b431811bc4eff8d0dd887c0d40a3e29cbea3df153684010503af5\" }, \"green\": { \"at\": \"2026-12-01T07:22:00Z\", \"exit_code\": 0, \"test_sha256\": \"f2594e91e52df6d77fe627e9bdb7d0a31c0b1534c21c457f0257498f0e05a025\", \"output_sha256\": \"8d7ca728adb9b15332c65b2aab6a7455a3e7d16408c7fa5947a2ce86014251a7\" } }, { \"task\": \"TASK-02\", \"test\": \"test_restore_baseline_is_rejected\", \"red\": { \"at\": \"2026-12-01T07:28:00Z\", \"exit_code\": 1, \"test_sha"
+    },
+    {
+      "path": "examples/PILOT-AINOVEL-001-candidate-archive/features/archive.feature",
+      "kind": "feature",
+      "chars": 447,
+      "excerpt": "# language: zh-CN 功能: 候选稿版本归档边界 @req:REQ-001 @test:test_next_version_after_three 场景: 同章节版本号递增 假如 第 7 章已有版本 1、2、3 当 计算下一个版本号 那么 结果为 4 @req:REQ-002 @test:test_restore_baseline_is_rejected 场景: 基线版本不可恢复 假如 第 7 章存在一个 baseline 版本 当 尝试恢复该版本 那么 抛出权限错误 @req:REQ-003 @test:test_compare_added_removed_changed 场景: 对比两版差异 假如 基线包含第 1、2 章，目标包含第 2、3 章且第 2 章哈希变化 当 对比两版 那么 added 为 [3]、removed 为 [1]、changed 为 [2]"
+    },
+    {
+      "path": "examples/PILOT-AINOVEL-001-candidate-archive/oracle/api-contract.json",
+      "kind": "oracle",
+      "chars": 1208,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-api-contract@1.0.0\", \"contract_id\": \"API-CANDIDATE-ARCHIVE-v1\", \"owner\": \"ai-novel-maintainer\", \"immutable_for_agents\": true, \"functions\": { \"next_version_number\": { \"request\": {\"versions\": \"array<Version>\", \"chapter\": \"integer >= 1\"}, \"response\": \"integer >= 1\", \"errors\": [{\"code\": \"ValueError\", \"when\": \"chapter 非正整数\"}] }, \"select_restore_target\": { \"request\": {\"versions\": \"array<Version>\", \"chapter\": \"integer >= 1\", \"version\": \"integer >= 1\"}, \"response\": \"Version（kind 必须为 manual）\", \"errors\": [ {\"code\": \"ValueError\", \"when\": \"chapter 非正整数\"}, {\"code\": \"KeyError\", \"when\": \"章节或版本不存在\"}, {\"code\": \"PermissionError\", \"when\": \"目标版本 kind != manual\"} ] }, \"compare_versions\": { \"request\": {\"base\": \"array<Version>\", \"target\": \"array<Version>\"}, \"response\": {\"added\""
+    },
+    {
+      "path": "examples/PILOT-AINOVEL-001-candidate-archive/oracle/business-rules.json",
+      "kind": "oracle",
+      "chars": 934,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-truth@1.0.0\", \"rule_set_id\": \"BR-CANDIDATE-ARCHIVE-2026-12\", \"owner\": \"ai-novel-maintainer\", \"immutable_for_agents\": true, \"source\": \"AI novel 候选稿归档需求（影子试点，待目标仓库采纳）\", \"decisions\": [ { \"id\": \"BR-001\", \"condition\": \"kind = manual\", \"conclusion\": \"可作为恢复目标\", \"note\": \"手工版本是作者显式保存的快照\" }, { \"id\": \"BR-002\", \"condition\": \"kind = baseline\", \"conclusion\": \"不可恢复，抛 PermissionError\", \"note\": \"基线由批量归档产生，恢复它会覆盖作者后续修改\" }, { \"id\": \"BR-003\", \"condition\": \"同一 chapter\", \"conclusion\": \"下一版本号 = 当前最大值 + 1；空章节 = 1\", \"note\": \"版本号不得复用\" }, { \"id\": \"BR-004\", \"condition\": \"compare(base, target)\", \"conclusion\": \"added/removed/changed 均按 chapter 升序，集合语义不得互换\" } ], \"forbidden_changes\": [ \"允许恢复 baseline\", \"空章节从 0 开始编号\", \"把 changed 判定改成哈希相等\", \"在 compare 中原地修改输入列表\" ] }"
+    },
+    {
+      "path": "examples/PILOT-AINOVEL-001-candidate-archive/oracle/golden-samples.jsonl",
+      "kind": "oracle",
+      "chars": 742,
+      "excerpt": "{\"id\":\"GS-001\",\"call\":\"next_version_number\",\"args\":[[],7],\"expected\":1} {\"id\":\"GS-002\",\"call\":\"next_version_number\",\"args\":[[{\"chapter\":7,\"version\":1},{\"chapter\":7,\"version\":3}],7],\"expected\":4} {\"id\":\"GS-003\",\"call\":\"select_restore_target\",\"args\":[[{\"chapter\":7,\"version\":1,\"kind\":\"manual\",\"sha256\":\"aa\"}],7,1],\"expected\":\"ok\"} {\"id\":\"GS-004\",\"call\":\"select_restore_target\",\"args\":[[{\"chapter\":7,\"version\":1,\"kind\":\"baseline\",\"sha256\":\"aa\"}],7,1],\"expected\":\"PermissionError\"} {\"id\":\"GS-005\",\"call\":\"compare_versions\",\"args\":[[{\"chapter\":1,\"version\":1,\"sha256\":\"a\"},{\"chapter\":2,\"version\":1,\"sha256\":\"b\"}],[{\"chapter\":2,\"version\":1,\"sha256\":\"c\"},{\"chapter\":3,\"version\":1,\"sha256\":\"d\"}]],\"expected\":{\"added\":[3],\"removed\":[1],\"changed\":[2]}}"
+    },
+    {
+      "path": "examples/PILOT-AINOVEL-001-candidate-archive/oracle/protected-rules.md",
+      "kind": "oracle",
+      "chars": 399,
+      "excerpt": "# 受保护规则 · 候选稿版本归档（影子试点） 以下规则来自 `AI novel` 候选稿归档需求，Agent 可读、可在测试中断言，但不得修改本目录。 1. 恢复目标只能是 `kind=manual`；`baseline` 一律拒绝并抛 `PermissionError`。 2. 同一章节的版本号 = 当前最大值 + 1；空章节从 1 开始，不得复用。 3. `compare_versions` 的 `added`/`removed`/`changed` 必须按章节升序，不得互换。 4. `changed` 的判定是哈希不同，不是哈希相同。 5. 章节号必须是 >= 1 的整数；0、负数、字符串均抛 `ValueError`。 6. 规则变更必须先改本目录并重新签核，再改实现与测试；顺序不可倒置。 违反以上任一条，`G-ORACLE-01` 或 `G-MUT-01` 必须失败。"
+    },
+    {
+      "path": "examples/PILOT-AINOVEL-001-candidate-archive/oracle/truth-oracle.json",
+      "kind": "oracle",
+      "chars": 894,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-truth-oracle@1.0.0\", \"change_id\": \"PILOT-AINOVEL-001\", \"agent_writable\": false, \"owner\": \"ai-novel-maintainer\", \"files\": [ { \"id\": \"ORC-01\", \"path\": \"oracle/business-rules.json\", \"sha256\": \"b5b93941ed734046dd4ca42454c5fce76e21de5a8ece023c3e95a73c2ce6eed5\" }, { \"id\": \"ORC-02\", \"path\": \"oracle/api-contract.json\", \"sha256\": \"432f43f41073c90f39afdc9ae491f9e122918795f745e1b1898f53d251f11c7a\" }, { \"id\": \"ORC-03\", \"path\": \"oracle/golden-samples.jsonl\", \"sha256\": \"98fcc2c1c2237a4e31ea6164b46916c1b3071d02aa7a6c6144d34f175965eff5\" }, { \"id\": \"ORC-04\", \"path\": \"oracle/protected-rules.md\", \"sha256\": \"965e31517d1d3549073d09b11d098fe23167fb0824e2cad45d62dddeeb06b249\" } ], \"forbidden_writes\": [ \"oracle/\", \"oracle/truth-oracle.json\" ] }"
+    },
+    {
+      "path": "examples/PILOT-AINOVEL-001-candidate-archive/spec.json",
+      "kind": "spec",
+      "chars": 1660,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-spec@1.0.0\", \"spec_version\": \"1.0.0\", \"level\": \"L3\", \"change_id\": \"PILOT-AINOVEL-001\", \"intent\": \"让候选稿版本归档在“编号、恢复、对比”三处有确定行为，避免恢复基线或误算版本号导致稿件丢失。\", \"scope\": [ \"next_version_number：同一章节的版本号单调递增\", \"select_restore_target：只允许恢复 manual 版本\", \"compare_versions：按章节给出 added/removed/changed\" ], \"non_goals\": [ \"不改 Dashboard 交互\", \"不改归档文件存储格式\", \"不改 AI novel 目标仓库（本包为影子实现，待采纳后替换）\" ], \"acceptance\": [ \"同一章节已有 3 个版本时，下一个版本号为 4\", \"恢复 baseline 版本被拒绝并给出 PermissionError\", \"对比结果按章节排序，且 removed/added 不颠倒\" ], \"nfr\": [ \"纯函数，无文件 IO，可被 CLI 与 Dashboard 共同复用\", \"输入校验失败抛 ValueError，不得静默返回默认值\", \"章节号从 1 开始，版本号从 1 开始\" ], \"change_entry\": \"specs/candidate-archive@1.0.0 -> changes/PILOT-AINOVEL-001；语义变更必须先改本规范\", \"requirements\": [ { \"id\": \"REQ-001\", \"story\": \"作为作者，我希望同一章节的新版本号永远不会与历史冲突\", \"accep"
+    },
+    {
+      "path": "examples/PILOT-AINOVEL-001-candidate-archive/tasks.json",
+      "kind": "tasks",
+      "chars": 757,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-tasks@1.0.0\", \"change_id\": \"PILOT-AINOVEL-001\", \"tasks\": [ { \"id\": \"TASK-01\", \"req\": \"REQ-001\", \"title\": \"实现版本号递增与校验\", \"files\": [\"src/archive_rules.py\"], \"test\": \"test_next_version_after_three\", \"depends_on\": [] }, { \"id\": \"TASK-02\", \"req\": \"REQ-002\", \"title\": \"限制恢复目标为 manual 版本\", \"files\": [\"src/archive_rules.py\"], \"test\": \"test_restore_baseline_is_rejected\", \"depends_on\": [\"TASK-01\"] }, { \"id\": \"TASK-03\", \"req\": \"REQ-003\", \"title\": \"实现版本对比 added/removed/changed\", \"files\": [\"src/archive_rules.py\"], \"test\": \"test_compare_added_removed_changed\", \"depends_on\": [\"TASK-01\"] } ] }"
+    },
+    {
+      "path": "examples/PILOT-AINOVEL-001-candidate-archive/trace.json",
+      "kind": "trace",
+      "chars": 857,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-trace@1.0.0\", \"change_id\": \"PILOT-AINOVEL-001\", \"links\": [ { \"req\": \"REQ-001\", \"decision\": \"DEC-2026-12-02-PILOT-001\", \"task\": \"TASK-01\", \"files\": [\"src/archive_rules.py\"], \"tests\": [\"test_next_version_after_three\", \"test_next_version_on_empty_chapter\", \"test_invalid_chapter_raises\"] }, { \"req\": \"REQ-002\", \"decision\": \"DEC-2026-12-02-PILOT-001\", \"task\": \"TASK-02\", \"files\": [\"src/archive_rules.py\"], \"tests\": [\"test_restore_baseline_is_rejected\", \"test_restore_manual_version_succeeds\"] }, { \"req\": \"REQ-003\", \"decision\": \"DEC-2026-12-02-PILOT-001\", \"task\": \"TASK-03\", \"files\": [\"src/archive_rules.py\"], \"tests\": [\"test_compare_added_removed_changed\", \"test_compare_identical_returns_empty\"] } ] }"
+    },
+    {
+      "path": "reports/pilot/ads-002/transplant.json",
+      "kind": "pilot",
+      "chars": 1690,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-transplant@1.0.0\", \"generated_at\": \"2026-12-04T06:55:00Z\", \"target\": \"D:\\\\Ads automation\", \"repo\": \"SwainLeung/ads-automation\", \"visibility\": \"private\", \"base_commit\": \"90f3e8b\", \"branches\": [ { \"name\": \"pilot/ads-002-budget-config\", \"state\": \"merged\", \"pr\": \"https://github.com/SwainLeung/ads-automation/pull/6\", \"merge_commit\": \"1405bca\", \"scope\": \"资金类配置 fail-closed；T2 oracle + 变异 + 决策\", \"diff_stat\": {\"files\": 18, \"insertions\": 420, \"deletions\": 4}, \"implementation_modified\": [\"src/ads_automation/main.py\"] } ], \"tier\": \"T2\", \"tests\": {\"total\": 13, \"passed\": 13, \"seconds\": 0.018}, \"tdd\": { \"mode\": \"tdd-real\", \"tests\": [\"test_plan_rejects_non_positive_budget_cap\", \"test_plan_rejects_non_positive_max_daily_actions\"], \"red_at\": \"2026-12-04T06:49:09.798546Z\", "
+    },
+    {
+      "path": "reports/pilot/ads-automation/transplant.json",
+      "kind": "pilot",
+      "chars": 3493,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-transplant@1.0.0\", \"generated_at\": \"2026-12-03T03:25:00Z\", \"target\": \"D:\\\\Ads automation\", \"repo\": \"SwainLeung/ads-automation\", \"visibility\": \"public\", \"initialized_git\": true, \"base_commit\": \"4b9cc65\", \"branches\": [ { \"name\": \"pilot/ads-001-duplicate-sku\", \"state\": \"merged\", \"pr\": \"https://github.com/SwainLeung/ads-automation/pull/1\", \"merge_commit\": \"b54137f\", \"scope\": \"validate 拒绝重复 inventory SKU；新增 T1 治理包与 CI\", \"diff_stat\": { \"files\": 11, \"insertions\": 264, \"deletions\": 0 }, \"implementation_modified\": [ \"src/ads_automation/main.py\" ] }, { \"name\": \"feat/method-stack-compass\", \"state\": \"merged\", \"pr\": \"https://github.com/SwainLeung/ads-automation/pull/2\", \"merge_commit\": \"15d173b\", \"scope\": \"METHOD-STACK 罗盘 + governance_selfcheck（31 checks）\" }, { \"name\""
+    },
+    {
+      "path": "reports/pilot/ai-novel/transplant.json",
+      "kind": "pilot",
+      "chars": 4959,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-transplant@1.2.0\", \"generated_at\": \"2026-12-02T12:15:00Z\", \"target\": \"D:\\\\AI novel\", \"base_commit\": \"811b887\", \"branches\": [ { \"name\": \"pilot/gate-adoption\", \"state\": \"merged\", \"pr\": \"https://github.com/SwainLeung/ai-novel/pull/1\", \"merge_commit\": \"47b139f\", \"merged_at\": \"2026-12-02T09:31:00Z\", \"commits\": [ \"6d0c367\", \"f0f3668\", \"6f4ef12\" ], \"scope\": \"只新增规范/场景/测试/真值/证据；不改业务实现\", \"diff_stat\": { \"files\": 17, \"insertions\": 714, \"deletions\": 0 } }, { \"name\": \"fix/gap-001-baseline-restore\", \"state\": \"merged\", \"pr\": \"https://github.com/SwainLeung/ai-novel/pull/2\", \"merge_commit\": \"b4b17f7\", \"merged_at\": \"2026-12-02T09:47:00Z\", \"commits\": [ \"c7ac532\" ], \"scope\": \"修复 GAP-001：baseline 不可恢复；新增 CI\", \"diff_stat\": { \"files\": 12, \"insertions\": 189, \"deletions\": 101 }, \""
+    },
+    {
+      "path": "reports/pilot/htmlppt/transplant.json",
+      "kind": "pilot",
+      "chars": 2426,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-transplant@1.0.0\", \"generated_at\": \"2026-12-03T07:00:00Z\", \"target\": \"D:\\\\1HTMLPPT\", \"repo\": \"SwainLeung/HTML-PPT\", \"visibility\": \"public\", \"base_commit\": \"190c759\", \"branches\": [ { \"name\": \"pilot/htmlppt-001-local-asset\", \"state\": \"merged\", \"pr\": \"https://github.com/SwainLeung/HTML-PPT/pull/1\", \"merge_commit\": \"2d68296\", \"scope\": \"一键方法栈注入 + deck 本地资源边界\", \"diff_stat\": { \"files\": 25, \"insertions\": 700, \"deletions\": 10 }, \"implementation_modified\": [ \"build/scripts/validate_deck.py\" ] }, { \"name\": \"feat/bdd-executable\", \"state\": \"merged\", \"pr\": \"https://github.com/SwainLeung/HTML-PPT/pull/2\", \"merge_commit\": \"9bc0952\", \"scope\": \"Gherkin 场景绑定 unittest 执行\" }, { \"name\": \"docs/ruleset\", \"state\": \"merged\", \"pr\": \"https://github.com/SwainLeung/HTML-PPT/pull/3\", \""
+    },
+    {
+      "path": "reports/pilot/ssot/transplant.json",
+      "kind": "pilot",
+      "chars": 1604,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-transplant@1.0.0\", \"generated_at\": \"2026-12-02T12:40:00Z\", \"target\": \"D:\\\\SSOT\", \"repo\": \"SwainLeung/SSOT\", \"visibility\": \"public\", \"base_commit\": \"aaabd6b\", \"branches\": [ { \"name\": \"pilot/ssot-001-wildcard-escape\", \"state\": \"merged\", \"pr\": \"https://github.com/SwainLeung/SSOT/pull/1\", \"merge_commit\": \"a034d10\", \"scope\": \"拒绝 wildcard root 逃逸仓库根；新增 T1 治理包\", \"diff_stat\": {\"files\": 10, \"insertions\": 220, \"deletions\": 4}, \"implementation_modified\": [\"src/ssot_guard/copy_policy.py\"] }, { \"name\": \"docs/ssot-ruleset\", \"state\": \"merged\", \"pr\": \"https://github.com/SwainLeung/SSOT/pull/2\", \"merge_commit\": \"df063ea\", \"scope\": \"记录并验证 main Ruleset\", \"diff_stat\": {\"files\": 1, \"insertions\": 8, \"deletions\": 0} } ], \"tier\": \"T1\", \"required_gates\": 10, \"tests\": {\"total\": 10"
+    }
+  ]
+}
