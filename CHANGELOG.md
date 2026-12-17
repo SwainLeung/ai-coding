@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-04 · v2.12.2 · HTML-PPT 转 public 并启用 Ruleset
+
+- `SwainLeung/HTML-PPT` 转 **public**（440 文件 / 651KB；密钥扫描干净；子模块 html-ppt-skill 本身已 public）。
+- 创建 Ruleset `main-protection`（id `29781403`）：PR + 必需检查 `checks` + 禁删除/禁强推，无绕过角色。
+- 直推 `main` 被 GH013 拒绝；[PR #3](https://github.com/SwainLeung/HTML-PPT/pull/3) 合入 `ee2eb6a`。
+- 五个试点仓库现均 public；保护矩阵全部 active。
+
 ## 2026-12-04 · v2.12.1 · Ads automation 转 public 并启用 Ruleset
 
 - `SwainLeung/ads-automation` 由 private 转 **public**（97 文件 / 2.3MB；密钥扫描干净；演示数据保留）。

@@ -1,9 +1,9 @@
 {
   "schema_version": "vibe-delivery-rollback@1.0.0",
   "project_id": "vibe-delivery",
-  "created_at": "2026-12-04T08:56:38Z",
-  "baseline": "VIBE_DELIVERY-baseline-20261204.zip",
-  "baseline_sha256": "075b9d32daa63adc4dd995e01c32a3f5f08b5781e1b3c8a8b0adf451f81c1b4b",
+  "created_at": "2026-12-17T07:11:51Z",
+  "baseline": "VIBE_DELIVERY-baseline-20261217.zip",
+  "baseline_sha256": "fe57575578457f16d04e3bded315b90b98b66cedb7ff8d4b2711e3697322df1a",
   "file_count": 156,
   "excluded": [
     "config/*.local.json",
@@ -586,7 +586,7 @@
     },
     {
       "path": "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx",
-      "sha256": "a1475d4665f23d8bbb09bd559611c447e19128ba785fa4935662599b84c14899"
+      "sha256": "8d1714beb26be4ea1697bed9905dacbcc90ea3dee91a5c29b296f81e31bccad1"
     },
     {
       "path": "README.md",
@@ -598,11 +598,11 @@
     },
     {
       "path": "CHECKLIST.md",
-      "sha256": "83f6447a3a2a1d0d5a9c81f1e1f42da687d6962e40b8f882c9c75390c9704b1f"
+      "sha256": "91fc2f85fbd9f779dc785575e448997857b73276a42a16718736f01c09aed062"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "9c0fc597f8cee7fa91959764831d5d0fabb98ca581854cb54f257b6dfcab1ce8"
+      "sha256": "923d0c4f65e5d89e69877fef45bbbd796eac82e0e2ee9301fb214e339fb4c457"
     },
     {
       "path": "SECURITY.md",
@@ -614,15 +614,15 @@
     },
     {
       "path": "STATUS.json",
-      "sha256": "fccac5444ac45b1fddcae7426e3f426ea559877f2fbc67f43c83ada2aeea0658"
+      "sha256": "fd3ba1bf65b0a6c03ec1bd3c1b8ac5ff1010db705551b63aed72ab0f3b35cb7b"
     },
     {
       "path": "dashboard.html",
-      "sha256": "ccd12273fe8a94fcb808eeffc8999fb6a75ae467302ff26732803ac4c0a2c283"
+      "sha256": "1077b62a80fe33df5736b913adaa38fbf1818ca779c085a217af7ea1ed01e4b7"
     },
     {
       "path": "dashboard.json",
-      "sha256": "97d9a62177350b6f50ce203b6ef802cb787e11ff3ef59e7f7d20f35dc6e4c8f0"
+      "sha256": "aef90dbf7420109c9888936050be0eecb569b259273d5399943104c6a757ddf8"
     },
     {
       "path": "pyproject.toml",
@@ -637,7 +637,7 @@
       "sha256": "50b90f2a61c6898965e354eed9a83eda039e8e23b2ef697107f538400db70ff3"
     }
   ],
-  "restore": "Expand-Archive rollback/VIBE_DELIVERY-baseline-20261204.zip -DestinationPath . -Force",
+  "restore": "Expand-Archive rollback/VIBE_DELIVERY-baseline-20261217.zip -DestinationPath . -Force",
   "verified": true,
   "note": "恢复后重跑 python scripts/check_project.py 校验账本与工作簿一致。"
 }

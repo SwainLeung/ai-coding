@@ -3,9 +3,35 @@
   "generated_at": "2026-12-03T07:00:00Z",
   "repo": "SwainLeung/HTML-PPT",
   "target": "main",
-  "status": "blocked",
+  "status": "active",
   "reason": "HTTP 403: Upgrade to GitHub Pro or make this repository public",
-  "visibility": "private",
-  "ci": {"workflow": ".github/workflows/method-stack.yml", "enforced": false},
-  "next_action": "升级 Pro 或确认可 public 后创建 Ruleset：PR + checks 必过 + 禁强推/删除"
+  "visibility": "public",
+  "ci": {
+    "workflow": ".github/workflows/method-stack.yml",
+    "enforced": false
+  },
+  "next_action": "无需操作；变更走 PR + checks",
+  "ruleset_id": 29781403,
+  "ruleset_name": "main-protection",
+  "rules": [
+    "deletion",
+    "non_fast_forward",
+    "pull_request",
+    "required_status_checks"
+  ],
+  "required_check": "checks",
+  "bypass_actors": [],
+  "direct_push_test": {
+    "command": "git push origin HEAD:main",
+    "result": "rejected",
+    "message": "GH013: Changes must be made through a pull request; Required status check \"checks\" is expected."
+  },
+  "pr_proof": {
+    "pr": "https://github.com/SwainLeung/HTML-PPT/pull/3",
+    "merge_commit": "ee2eb6a",
+    "check": "pass"
+  },
+  "ci_runs": [
+    49998379156
+  ]
 }

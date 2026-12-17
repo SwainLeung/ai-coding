@@ -4,7 +4,7 @@
   "change_id": "PILOT-HTMLPPT-001",
   "tier": "T1",
   "status": "closed",
-  "repo_visibility": "private",
+  "repo_visibility": "public",
   "tests_total": 3,
   "tests_passed": 3,
   "test_seconds": 0.013,
@@ -14,7 +14,7 @@
   "human_effort_hours": 0.5,
   "artifact_readiness": "7/9（T1 不需要 oracle/truth_registry）",
   "ci": "HTML-PPT method-stack；PR runs 47053615948 / 47053617688 成功",
-  "branch_protection": "blocked（私有 + 免费，403）",
+  "branch_protection": "active（public，ruleset 29781403，required checks）",
   "notes": "S3b 首个一键赋能验证：注入 12 类产物，真实 RED→GREEN，3 tests。",
   "bdd": "executable: 2 scenario(s) bound"
 }
