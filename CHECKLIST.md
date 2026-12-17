@@ -67,6 +67,7 @@
 | VD-061 | 首个真实 T2（Ads 资金配置） | delivery-lead | done | VD-060 | RED 06:49:09Z → GREEN 06:49:17Z；13 tests；变异 3/3；oracle 4 | `reports/pilot/ads-002/transplant.json` | - |
 | VD-062 | T2 纳入盘点 | delivery-lead | done | VD-061 | 04 六行；870 checks；Ruleset 403 记录 | `reports/pilot/ads-002/metrics.json` | 保护待 Pro/public |
 | VD-063 | Ads 转 public 并启用 Ruleset | delivery-lead | done | VD-062 | ruleset 28733621；必需 test；直推 GH013；PR #7 合入 04a035a | `reports/pilot/ads-automation/protection.json` | - |
+| VD-064 | HTML-PPT 转 public 并启用 Ruleset | delivery-lead | done | VD-063 | ruleset 29781403；必需 checks；直推 GH013；PR #3 合入 ee2eb6a | `reports/pilot/htmlppt/protection.json` | - |
 
 ## 当前阻断/风险
 

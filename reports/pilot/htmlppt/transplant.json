@@ -3,7 +3,7 @@
   "generated_at": "2026-12-03T07:00:00Z",
   "target": "D:\\1HTMLPPT",
   "repo": "SwainLeung/HTML-PPT",
-  "visibility": "private",
+  "visibility": "public",
   "base_commit": "190c759",
   "branches": [
     {
@@ -27,6 +27,13 @@
       "pr": "https://github.com/SwainLeung/HTML-PPT/pull/2",
       "merge_commit": "9bc0952",
       "scope": "Gherkin 场景绑定 unittest 执行"
+    },
+    {
+      "name": "docs/ruleset",
+      "state": "merged",
+      "pr": "https://github.com/SwainLeung/HTML-PPT/pull/3",
+      "merge_commit": "ee2eb6a",
+      "scope": "转 public 并启用 main Ruleset"
     }
   ],
   "tier": "T1",
@@ -76,8 +83,11 @@
     ]
   },
   "branch_protection": {
-    "status": "blocked",
-    "reason": "HTTP 403: private repo on free plan",
+    "status": "active",
+    "visibility": "public",
+    "ruleset_id": 29781403,
+    "required_check": "checks",
+    "direct_push": "rejected (GH013)",
     "evidence": "reports/pilot/htmlppt/protection.json"
   },
   "human_effort_hours": 0.5,
