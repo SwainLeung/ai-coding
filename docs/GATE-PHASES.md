@@ -63,3 +63,19 @@ PR 前 ────────► checkpoint verify (Oracle/MUT/Cost/Review)
      │
 合并前 ───────► audit + check_project（账本/工作簿/STATUS）
 ```
+
+
+## 模型工具与自动调用（B1/B2）
+
+- B1：`governance` 插件注册工具 `gate_checkpoint(phase, change?)`，返回精简的 `status / gates / findings`。模型可直接调用：
+
+```powershell
+python scripts\plugin_cli.py tool gate_checkpoint --args-file .\args.json
+# args.json: {"phase":"spec"}
+```
+
+- B2：触发规则写入 `AGENTS.md`：改 `specs/**`、spec/DDD 文件后调 `spec`；改 `features/**`、`evidence/tdd.json` 后调 `test`；开 PR 前调 `verify`。当前是**指令级自动**（代理按契约调用），不是 DSH 生命周期 hook。
+- 去重：工具按 package/config 内容哈希 + 5 秒 TTL 去重，完全相同的输入会返回 `deduplicated: true` 与上次结果；不缓存门禁结果到文件之外，TTL 过期或文件变化即重跑。
+- 窄版 A：`load_context_cached()` 在**同一进程内**缓存 `load_context`（key 含 package/decisions/config 内容哈希，命中返回深拷贝）；不缓存门禁结果、不跨进程共享。CLI 每次新进程时收益有限，长驻宿主/连续工具调用时有效。
+
+DSH hook（`dsh-hook-protocol`）监听文件写入实现真自动调用仍是后续项；当前指令级触发零侵入、可立即执行。

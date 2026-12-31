@@ -33,6 +33,14 @@ owner: vibe-delivery-maintainer
 - **STATUS 只由 status.py 写**：`STATUS.json`、`dashboard.json`、`dashboard.html` 由 `audit` 生成；手工改必须在 `CHANGELOG.md` 说明原因。
 - **测试哈希即证据**：`evidence/tdd.json` 的红绿两阶段 `test_sha256` 必须一致，且与当前测试文件一致（不一致至少 WARN）。
 
+## 阶段检查点（写后即查）
+
+- 修改 `specs/**`、`governance/changes/**/{manifest,spec,ddd,tasks,trace}.json` 后：调用工具 `gate_checkpoint`，`phase=spec`（或 `python scripts\plugin_cli.py checkpoint --phase spec`）。
+- 修改 `features/**`、`evidence/tdd.json` 后：`phase=test`。
+- 开 PR 前：`phase=verify`；合并前仍运行 `audit` + `check_project`（账本/工作簿/STATUS）。
+- 同一输入 5 秒内不重复调用（工具按 package/config 哈希去重）；不要每改一行跑全量 `audit`。
+- checkpoint 失败先修复再进入下一阶段；不要带失败继续写实现。
+
 ## Allowed / forbidden
 
 允许：
@@ -60,7 +68,7 @@ python scripts\check_project.py
 ```
 
 - 工具链（`verdict.toolkit`）必须 `pass`：0 条工作表结构失败。
-- 84 个测试必须通过；新增门禁/工作表规则需同时补测试。
+- 88 个测试必须通过；新增门禁/工作表规则需同时补测试。
 - 示例变更包允许 `blocked`，但必须在 `09_问题台账` 有对应条目；不允许把 fail 静默降级为 warn。
 - `STATUS.json` 的 `last_verified_at` 必须是本次运行时间，证据路径可解析。
 

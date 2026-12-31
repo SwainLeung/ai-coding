@@ -4,6 +4,8 @@
 from __future__ import annotations
 
 import ast
+import copy
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -174,8 +176,37 @@ PHASE_GATES = {
 }
 
 
-def run_package(root: Path = ROOT, change_dir: str = DEFAULT_CHANGE, phases: list[str] | None = None) -> dict:
+_CONTEXT_CACHE: dict[tuple[str, str], tuple[str, dict]] = {}
+
+
+def package_fingerprint(root: Path, change_dir: str = DEFAULT_CHANGE) -> str:
+    root = root.resolve()
+    digest = hashlib.sha256()
+    for base in (root / change_dir, root / "decisions", root / "config"):
+        if not base.is_dir():
+            continue
+        for path in sorted(base.rglob("*")):
+            if not path.is_file() or "__pycache__" in path.parts or path.suffix == ".pyc":
+                continue
+            digest.update(path.relative_to(root).as_posix().encode("utf-8"))
+            digest.update(path.read_bytes())
+    return digest.hexdigest()
+
+
+def load_context_cached(root: Path = ROOT, change_dir: str = DEFAULT_CHANGE) -> dict:
+    """进程内缓存 load_context；key 含 package/decisions/config 内容哈希，命中返回深拷贝。"""
+    key = (str(Path(root).resolve()), change_dir)
+    fingerprint = package_fingerprint(root, change_dir)
+    hit = _CONTEXT_CACHE.get(key)
+    if hit is not None and hit[0] == fingerprint:
+        return copy.deepcopy(hit[1])
     ctx = load_context(root, change_dir)
+    _CONTEXT_CACHE[key] = (fingerprint, copy.deepcopy(ctx))
+    return ctx
+
+
+def run_package(root: Path = ROOT, change_dir: str = DEFAULT_CHANGE, phases: list[str] | None = None) -> dict:
+    ctx = load_context_cached(root, change_dir)
     allowed = None
     if phases:
         for phase in phases:

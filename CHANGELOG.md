@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-17 · v2.16.0 · 检查点工具 + 去重 + 进程内上下文缓存
+
+- B1：新增 `governance` 插件与工具 `gate_checkpoint(phase, change?)`，返回精简的 status/gates/findings（spec 6 / test 9 / verify 14）。
+- B2：`AGENTS.md` 写入“写后即查”规则；工具按 package/config 哈希 + 5 秒 TTL 去重（`reports/checkpoint-dedupe.json`，gitignore）。
+- 窄版 A：`load_context_cached()` 同进程缓存（文件哈希失效 + 深拷贝），不缓存门禁结果、不跨进程共享。
+- 插件的加载器改为直接编译源码，规避 pyc 缓存导致热重载不生效。
+- 测试 84 → **88**（governance tool 2 + package cache 2）；插件 5 个、工具 7 个。
+
 ## 2026-12-17 · v2.15.0 · 热重载 / 审批记录 / 插件签名 / 门禁阶段化
 
 - 插件热重载：`fingerprint()`、`reload_if_changed()`、`watch()`（轮询）；CLI `watch`。

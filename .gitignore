@@ -20,3 +20,5 @@ Thumbs.db
 
 # generated but tracked intentionally:
 # artifacts/*.xlsx, reports/audit/**, STATUS.json, dashboard.html
+
+reports/checkpoint-dedupe.json
