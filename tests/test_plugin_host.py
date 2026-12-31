@@ -25,13 +25,13 @@ class PluginHostTests(unittest.TestCase):
 
     def test_loads_builtin_plugins_services_and_tools(self):
         host = PluginHost(ROOT, state_path=self.state).load()
-        self.assertEqual(set(host.records), {"estimator", "context-index", "planner"})
+        self.assertEqual(set(host.records), {"estimator", "context-index", "planner", "maintenance"})
         self.assertIn("estimate", host.services)
         self.assertIn("context", host.services)
         names = {t["name"] for t in host.list_tools()}
         self.assertEqual(
             names,
-            {"estimate_change", "plan_changes", "context_search", "context_index_stats", "contextual_estimate"},
+            {"estimate_change", "plan_changes", "context_search", "context_index_stats", "contextual_estimate", "refresh_context_index"},
         )
 
     def test_estimate_tool(self):

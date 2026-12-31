@@ -32,7 +32,7 @@ jobs:
           echo "::warning::main received a direct push. Branch protection is unavailable on this private free plan (A-003); PR + required check cannot be enforced yet."
 
       - name: Install dependencies
-        run: python -m pip install --upgrade pip openpyxl
+        run: python -m pip install --upgrade pip openpyxl cryptography
 
       - name: Classify change package
         run: python scripts/classify.py

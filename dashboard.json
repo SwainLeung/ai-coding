@@ -1,8 +1,8 @@
 {
   "schema_version": "vibe-delivery-dashboard@1.0.0",
   "project_id": "vibe-delivery",
-  "generated_at": "2026-12-31T08:58:11Z",
-  "run_id": "20261231T085811Z-467499",
+  "generated_at": "2026-12-31T09:13:38Z",
+  "run_id": "20261231T091338Z-ec4799",
   "status": "pass",
   "verdict": {
     "overall": "pass",
@@ -122,6 +122,6 @@
     }
   ],
   "findings": [],
-  "evidence": "reports/audit/20261231T085811Z-467499/ledger.json",
+  "evidence": "reports/audit/20261231T091338Z-ec4799/ledger.json",
   "read_only": true
 }

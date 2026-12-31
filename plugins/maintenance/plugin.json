@@ -1,0 +1,15 @@
+{
+  "id": "maintenance",
+  "name": "Maintenance",
+  "version": "1.0.0",
+  "api_version": 1,
+  "description": "Write tools requiring approval records (e.g. refresh context index).",
+  "entry": "plugin.py",
+  "requires": [],
+  "provides": [
+    "maintenance"
+  ],
+  "tools": [
+    "refresh_context_index"
+  ]
+}

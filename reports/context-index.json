@@ -38,6 +38,18 @@
       "excerpt": "{ \"schema_version\": \"vibe-delivery-mutation@1.0.0\", \"description\": \"对示例变更包做源码级变异：把实现改坏，跑同一套测试，测试失败才算杀死变异体。\", \"target_module\": \"examples/CHG-2026-001-coupon/src/coupon_rules.py\", \"module_name\": \"coupon_rules\", \"test_module\": \"examples/CHG-2026-001-coupon/tests/test_coupon.py\", \"threshold\": 0.9, \"mutants\": [ { \"id\": \"MUT-01\", \"description\": \"新用户窗口 7 天放宽到 14 天\", \"old\": \"NEW_USER_WINDOW_DAYS = 7\", \"new\": \"NEW_USER_WINDOW_DAYS = 14\", \"equivalent\": false, \"waiver\": null }, { \"id\": \"MUT-02\", \"description\": \"满减门槛 100 元降到 80 元\", \"old\": \"MIN_ORDER_CENTS = 10000\", \"new\": \"MIN_ORDER_CENTS = 8000\", \"equivalent\": false, \"waiver\": null }, { \"id\": \"MUT-03\", \"description\": \"优惠金额 20 元改成 15 元\", \"old\": \"DISCOUNT_CENTS = 2000\", \"new\": \"DISCOUNT_CENTS = 1500\", \"equivalent\": false, \"waiver\": null }, { \"id\": \"MUT"
     },
     {
+      "path": "config/plugin-trust.json",
+      "kind": "config",
+      "chars": 258,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-plugin-trust@1.0.0\", \"require_signature\": false, \"verify_if_signed\": true, \"allowed_sources\": [\"plugins\"], \"public_keys\": {}, \"note\": \"仓库内置插件默认本地信任（未签名）。启用 require_signature 并在 public_keys 填入公钥后，缺失或无效签名将被拒绝。\" }"
+    },
+    {
+      "path": "config/plugins.json",
+      "kind": "config",
+      "chars": 145,
+      "excerpt": "{ \"schema_version\": \"vibe-delivery-plugins@1.0.0\", \"enabled\": [ \"estimator\", \"context-index\", \"planner\", \"maintenance\" ] }"
+    },
+    {
       "path": "config/policy.json",
       "kind": "config",
       "chars": 826,
@@ -89,7 +101,7 @@
       "path": "docs/CI.md",
       "kind": "doc",
       "chars": 2748,
-      "excerpt": "# CI Pipeline ## 触发与目标 `.github/workflows/ci.yml` 在 `push`（`main`）、`pull_request` 与手动 `workflow_dispatch` 时运行，目标是让**门禁成为合并前置条件**，而不是本地建议。 ## 步骤 | 步骤 | 命令 | 失败含义 | |---|---|---| | Checkout / Setup Python | `actions/checkout@v7`、`actions/setup-python@v7`（3.12） | 环境问题 | | Direct-push warning | 仅 `push` 到 `main` 时输出 warning | 分支保护缺失（正常情况下不会触发） | | Classify | `python scripts/classify.py` | 分级不可计算 | | Build | `python scripts/build_workbook.py` | 工作簿无法重建 | | Gates | `python scripts/audit.py` | **退出码非 0：门禁阻断** | | Tests | `python -m unittest discover -s tests -v` | 66 个测试失败 | | Tier matrix | `python scripts/audit_fixtures.py` | 分级矩阵不符（门禁数/成本/跳过项） | | Upload evidence | `actions/upload-artifact@v7`（即使失败也上传） | 证据缺失 | `audit` 的退出码直接决定 job 结果：`0=PASS`、`1=WARN`、`2=FAIL/BLOCKED`；**禁止**加 `continue-on-erro"
+      "excerpt": "# CI Pipeline ## 触发与目标 `.github/workflows/ci.yml` 在 `push`（`main`）、`pull_request` 与手动 `workflow_dispatch` 时运行，目标是让**门禁成为合并前置条件**，而不是本地建议。 ## 步骤 | 步骤 | 命令 | 失败含义 | |---|---|---| | Checkout / Setup Python | `actions/checkout@v7`、`actions/setup-python@v7`（3.12） | 环境问题 | | Direct-push warning | 仅 `push` 到 `main` 时输出 warning | 分支保护缺失（正常情况下不会触发） | | Classify | `python scripts/classify.py` | 分级不可计算 | | Build | `python scripts/build_workbook.py` | 工作簿无法重建 | | Gates | `python scripts/audit.py` | **退出码非 0：门禁阻断** | | Tests | `python -m unittest discover -s tests -v` | 76 个测试失败 | | Tier matrix | `python scripts/audit_fixtures.py` | 分级矩阵不符（门禁数/成本/跳过项） | | Upload evidence | `actions/upload-artifact@v7`（即使失败也上传） | 证据缺失 | `audit` 的退出码直接决定 job 结果：`0=PASS`、`1=WARN`、`2=FAIL/BLOCKED`；**禁止**加 `continue-on-erro"
     },
     {
       "path": "docs/ESTIMATION.md",
@@ -156,6 +168,12 @@
       "kind": "doc",
       "chars": 1134,
       "excerpt": "# Backlog 规划 把多个候选变更放进一个 JSON，用试点基线批量估算，得到排序、总量与区间。 ## 输入 参考 [`config/backlog.example.json`](../config/backlog.example.json)： ```json { \"items\": [ {\"id\": \"NEXT-001\", \"project\": \"A\", \"title\": \"规则小修\", \"tier\": \"T0\", \"files\": 1, \"diff_lines\": 20, \"scenarios\": 0, \"tests\": 2}, {\"id\": \"NEXT-002\", \"project\": \"B\", \"title\": \"单上下文变更\", \"tier\": \"T1\", \"files\": 3, \"diff_lines\": 120, \"scenarios\": 1, \"tests\": 6} ] } ``` ## 运行 ```powershell python scripts\\plan_changes.py --input config\\backlog.example.json python scripts\\plan_changes.py --input config\\backlog.example.json --format md --out reports\\planning\\backlog.md ``` ## 输出 示例（当前系数）： | ID | 分级 | 人工（h） | 区间 | 测试耗时（s） | |---|---|---|---|---| | NEXT-001 | T0 | 0.3 | 0.2–0.41 | 0.04 | | NEXT-002 | T1 | 1.03 | 0.67–1.39 | 0.12 | | NEXT-003 | T2 | 2.59 | 1.68–"
+    },
+    {
+      "path": "docs/PLUGIN-ARCHITECTURE.md",
+      "kind": "doc",
+      "chars": 5541,
+      "excerpt": "# 插件架构（Everything is a plugin） 参考 DeepSeek Harness（Cordis）的思路：**能力以插件形式进入运行时，通过服务相互约定，通过工具暴露给模型，停用时退出运行时**。本仓库用 Python 标准库实现了一个最小版本，不引入新依赖。 ## 1. 与 DSH 的对应 | DSH / Cordis | 本仓库 | |---|---| | 插件模块导出 `apply(ctx)` / `dispose` | `plugins/<id>/plugin.py` 的 `apply(ctx)` / `dispose(ctx)` | | `inject: ['tools', ...]` | manifest 的 `requires` + `ctx.get_service(name)` | | `ctx.tools.register(defineTool({...}))` | `ctx.register_tool({name, description, parameters, handler, danger})` | | `ctx.<service>` | `ctx.register_service(name, version, obj)` / `ctx.get_service(name)` | | plugin manager（enable/disable/install） | `PluginHost.enable/disable/reload` + `config/plugins.json` | | profile 组合与重启生效 | 每次 `load()` 按状态文件启停；`reload()` 可热重载 | 差异：DSH 支持 npm 安装、版本兼容与 HMR；本仓库**只加载仓库内 `plugins/`**，不执行安装脚本，不做版本区间（只"
     },
     {
       "path": "docs/SPEC-KIT-ADOPTION.md",
