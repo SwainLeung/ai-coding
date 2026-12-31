@@ -10,9 +10,15 @@ from __future__ import annotations
 import hashlib
 import importlib.util
 import json
+import sys
+import time
+import types
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
+
+from .plugin_signing import public_from_hex, verify
 
 API_VERSION = 1
 
@@ -26,6 +32,10 @@ class ServiceError(PluginError):
 
 
 class ToolError(PluginError):
+    pass
+
+
+class ApprovalRequired(PluginError):
     pass
 
 
@@ -93,10 +103,21 @@ class PluginContext:
 
 
 class PluginHost:
-    def __init__(self, root: Path, *, plugins_dir: Path | None = None, state_path: Path | None = None) -> None:
+    def __init__(
+        self,
+        root: Path,
+        *,
+        plugins_dir: Path | None = None,
+        state_path: Path | None = None,
+        trust: dict | None = None,
+        approvals_path: Path | None = None,
+    ) -> None:
         self.root = root.resolve()
         self.plugins_dir = (plugins_dir or self.root / "plugins").resolve()
         self.state_path = (state_path or self.root / "config" / "plugins.json").resolve()
+        self.trust = trust
+        self.approvals_path = (approvals_path or self.root / "reports" / "plugin-approvals.jsonl").resolve()
+        self._fingerprint = ""
         self.manifests: dict[str, dict] = {}
         self.records: dict[str, PluginRecord] = {}
         self.services: dict[str, Service] = {}
@@ -139,6 +160,73 @@ class PluginHost:
             encoding="utf-8",
         )
 
+    # ---------- trust / watch ----------
+    def _trust_config(self) -> dict:
+        if self.trust is not None:
+            return self.trust
+        path = self.root / "config" / "plugin-trust.json"
+        if path.is_file():
+            return json.loads(path.read_text(encoding="utf-8-sig"))
+        return {}
+
+    def _check_trust(self, directory: Path, manifest: dict) -> None:
+        plugins_root = self.plugins_dir.resolve()
+        try:
+            directory.resolve().relative_to(plugins_root)
+        except ValueError as exc:
+            raise PluginError(f"{manifest['id']}: plugin source escapes plugins dir") from exc
+        trust = self._trust_config()
+        source = manifest.get("source")
+        if source and source not in trust.get("allowed_sources", ["plugins"]):
+            raise PluginError(f"{manifest['id']}: source not allowed: {source}")
+        sig = directory / "plugin.sig"
+        key_hex = (trust.get("public_keys") or {}).get(manifest["id"]) or trust.get("public_key")
+        if sig.is_file():
+            if not key_hex:
+                if trust.get("verify_if_signed", True):
+                    raise PluginError(f"{manifest['id']}: signature present but no public key configured")
+                return
+            ok, message = verify(directory, manifest, public_from_hex(key_hex))
+            if not ok:
+                raise PluginError(f"{manifest['id']}: {message}")
+        elif trust.get("require_signature"):
+            raise PluginError(f"{manifest['id']}: unsigned plugin rejected")
+
+    def fingerprint(self) -> str:
+        digest = hashlib.sha256()
+        if self.plugins_dir.is_dir():
+            for path in sorted(self.plugins_dir.rglob("*")):
+                if not path.is_file() or "__pycache__" in path.parts or path.suffix == ".pyc":
+                    continue
+                digest.update(path.relative_to(self.plugins_dir).as_posix().encode("utf-8"))
+                digest.update(path.read_bytes())
+        for extra in (self.state_path, self.root / "config" / "plugin-trust.json"):
+            if extra.is_file():
+                digest.update(extra.read_bytes())
+        return digest.hexdigest()
+
+    def reload_if_changed(self) -> bool:
+        current = self.fingerprint()
+        if current != self._fingerprint:
+            self.reload()
+            return True
+        return False
+
+    def watch(self, interval: float = 1.0, duration: float | None = None, max_reloads: int | None = None) -> list[str]:
+        started = time.monotonic()
+        reloads: list[str] = []
+        while True:
+            time.sleep(max(0.01, interval))
+            if self.reload_if_changed():
+                stamp = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+                reloads.append(stamp)
+                self.events.append({"plugin": "host", "message": f"reloaded at {stamp}"})
+            if max_reloads is not None and len(reloads) >= max_reloads:
+                break
+            if duration is not None and time.monotonic() - started >= duration:
+                break
+        return reloads
+
     # ---------- lifecycle ----------
     def load(self) -> "PluginHost":
         self.discover()
@@ -149,6 +237,7 @@ class PluginHost:
         order = self._resolve_order(enabled)
         for plugin_id in order:
             self._apply(self.manifests[plugin_id])
+        self._fingerprint = self.fingerprint()
         return self
 
     def _resolve_order(self, enabled: list[str]) -> list[str]:
@@ -175,13 +264,16 @@ class PluginHost:
     def _apply(self, manifest: dict) -> None:
         plugin_id = manifest["id"]
         directory = self.plugins_dir / plugin_id
+        self._check_trust(directory, manifest)
         entry = directory / manifest["entry"]
         module_name = f"_vibe_plugin_{plugin_id.replace('-', '_')}_{hashlib.sha1(str(entry).encode()).hexdigest()[:8]}"
-        spec = importlib.util.spec_from_file_location(module_name, entry)
-        if spec is None or spec.loader is None:
-            raise PluginError(f"{plugin_id}: cannot load {entry}")
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
+        module = types.ModuleType(module_name)
+        module.__file__ = str(entry)
+        try:
+            code = compile(entry.read_text(encoding="utf-8"), str(entry), "exec")
+            exec(code, module.__dict__)
+        except Exception as exc:
+            raise PluginError(f"{plugin_id}: cannot load {entry}: {exc}") from exc
         ctx = PluginContext(self, plugin_id, directory)
         record = PluginRecord(plugin_id, manifest, directory, module, ctx)
         self.records[plugin_id] = record
@@ -288,17 +380,39 @@ class PluginHost:
     def list_tools(self) -> list[dict]:
         return [tool.schema() for tool in self.tools.values()]
 
-    def call_tool(self, name: str, args: dict | None = None) -> Any:
+    def _record_approval(self, record: dict) -> None:
+        self.approvals_path.parent.mkdir(parents=True, exist_ok=True)
+        with self.approvals_path.open("a", encoding="utf-8") as handle:
+            handle.write(json.dumps(record, ensure_ascii=False, sort_keys=True) + "\n")
+
+    def call_tool(self, name: str, args: dict | None = None, approval: dict | None = None) -> Any:
         tool = self.tools.get(name)
         if tool is None:
             raise ToolError(f"unknown or disabled tool: {name}")
         args = args or {}
         _validate_args(tool.parameters, args)
+        is_write = tool.danger == "write"
+        base_record = {
+            "at": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+            "tool": name,
+            "plugin": tool.plugin,
+            "args_sha256": hashlib.sha256(json.dumps(args, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest(),
+        }
+        if is_write:
+            approved = isinstance(approval, dict) and approval.get("approved") is True
+            approver = str((approval or {}).get("approver", "")).strip()
+            reason = str((approval or {}).get("reason", "")).strip()
+            if not approved or not approver or not reason:
+                self._record_approval({**base_record, "decision": "denied", "approver": approver, "reason": reason})
+                raise ApprovalRequired(f"{name} is a write tool; approval with approver and reason is required")
+            self._record_approval({**base_record, "decision": "approved", "approver": approver, "reason": reason})
         try:
             result = tool.handler(args)
         except ToolError:
             raise
         except Exception as exc:
+            if is_write:
+                self._record_approval({**base_record, "decision": "error", "approver": approver, "reason": reason, "error": str(exc)})
             raise ToolError(f"{name} failed: {exc}") from exc
         try:
             json.dumps(result, ensure_ascii=False)

@@ -1,0 +1,8 @@
+{
+  "schema_version": "vibe-delivery-plugin-trust@1.0.0",
+  "require_signature": false,
+  "verify_if_signed": true,
+  "allowed_sources": ["plugins"],
+  "public_keys": {},
+  "note": "仓库内置插件默认本地信任（未签名）。启用 require_signature 并在 public_keys 填入公钥后，缺失或无效签名将被拒绝。"
+}

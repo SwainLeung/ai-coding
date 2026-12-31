@@ -191,3 +191,54 @@ plugins/<id>/
 | 沙箱 | 无（插件是受信代码） | 进程/权限隔离 |
 
 核心门禁（gates/auditors）仍保持内置；插件层是**能力扩展面**。是否把内置门禁也迁成插件，取决于是否需要第三方扩展门禁——当前不做“为插件而插件”的迁移。
+
+
+## 8. 生命周期增强（热重载 / 审批 / 签名）
+
+### 8.1 文件监听热重载
+
+- `PluginHost.fingerprint()`：对 `plugins/**` 文件内容 + `config/plugins.json` + `config/plugin-trust.json` 做 sha256。
+- `reload_if_changed()`：指纹变化则 `reload()`（dispose → 重新 apply），返回是否重载。
+- `watch(interval, duration, max_reloads)`：轮询实现（标准库，无 watchdog 依赖）。
+
+```powershell
+python scripts\plugin_cli.py watch --interval 1
+python scripts\plugin_cli.py watch --interval 0.5 --duration 5 --max-reloads 2
+```
+
+说明：这是**轮询热重载**，不是 inotify/HMR；变更后重启相关插件，停用/启用期间仍遵守依赖约束。
+
+### 8.2 工具级审批记录
+
+`danger=write` 的工具调用必须携带 `approval={approved, approver, reason}`（CLI：`--approve --approver X --reason "..."`）。宿主在 `reports/plugin-approvals.jsonl` 追加记录：
+
+```json
+{"at":"...","tool":"refresh_context_index","plugin":"maintenance","args_sha256":"...","approver":"tester","reason":"refresh context index","decision":"approved"}
+```
+
+- 未审批：记录 `decision=denied` 并抛 `ApprovalRequired`（退出码 2）。
+- 已审批执行失败：记录 `decision=error`。
+- 参数只存 sha256，不落敏感原文。
+
+示例写工具：`maintenance` 插件的 `refresh_context_index`（重写 `reports/context-index.json`）。因此插件清单现在为 4 个、工具 6 个。
+
+### 8.3 插件签名与来源校验
+
+- 算法：**Ed25519**（`cryptography`）；签名文件 `plugin.sig`，覆盖 manifest（去 signature）+ 插件目录全部文件摘要。
+- 配置：`config/plugin-trust.json`
+
+```json
+{"require_signature": false, "verify_if_signed": true, "allowed_sources": ["plugins"], "public_keys": {}}
+```
+
+- `require_signature=true`：未签名插件拒绝加载。
+- `public_keys.<id>`：填公钥 hex；有 `plugin.sig` 时校验，篡改任一文件即失败。
+- `source` 字段必须在 `allowed_sources` 内；目录解析后必须位于 `plugins/` 内。
+- 默认仓库插件未签名（本地信任）；生产可生成密钥并签名：
+
+```powershell
+python scripts\sign_plugin.py --keygen --key-file .\keys\plugin.key   # 输出 public_key_hex
+python scripts\sign_plugin.py --dir plugins\estimator --key-file .\keys\plugin.key
+```
+
+边界：私钥不入库；当前没有密钥轮换、吊销列表与公钥分发机制。

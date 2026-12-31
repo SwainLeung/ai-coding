@@ -54,7 +54,7 @@
 | VD-048 | 修复 CRLF/LF 哈希不一致 | delivery-lead | done | VD-047 | 自检归一化哈希 + 证据更新 + .gitattributes；PR #3 合入 7fc16d3 | `https://github.com/SwainLeung/ads-automation/pull/3` | - |
 | VD-049 | Ads 无 CLI 的 SDD 部署评估 | delivery-lead | done | VD-048 | 官方 CLI 缺失但 uv 可用；方法可等价、工具部署不可宣称 | `docs/SDD-DEPLOYMENT.md` | 可选安装 specify |
 | VD-050 | Ads SDD 产物与机检 | delivery-lead | done | VD-049 | constitution + specs/001；sdd_check 20；11 tests；PR #4 合入 d7a8679 | `https://github.com/SwainLeung/ads-automation/pull/4` | 迁移官方 CLI / 补 BDD steps |
-| VD-051 | Spec Kit 联合评估与跨仓检查 | delivery-lead | done | VD-050 | CLI 1.4.7 安装；ai-coding 暂不 init；双轨方案；joint check PASS；76 tests | `docs/SPEC-KIT-ASSESSMENT.md`, `scripts/sdd_joint_check.py` | 需要时再 init |
+| VD-051 | Spec Kit 联合评估与跨仓检查 | delivery-lead | done | VD-050 | CLI 1.4.7 安装；ai-coding 暂不 init；双轨方案；joint check PASS；84 tests | `docs/SPEC-KIT-ASSESSMENT.md`, `scripts/sdd_joint_check.py` | 需要时再 init |
 | VD-052 | Spec Kit 复用启动包 | delivery-lead | done | VD-051 | 模板 7 件 + bootstrap（dry-run/不覆盖）+ 4 tests；文档 | `templates/spec-kit/`, `scripts/bootstrap_spec_kit.py`, `docs/SPEC-KIT-ADOPTION.md` | 选新项目试跑 |
 | VD-053 | 其他项目 init + bootstrap | delivery-lead | pending | VD-052 | 新项目按 S3 流程接入；预计 0.5–1 天 | `docs/SPEC-KIT-ADOPTION.md` | 指定目标项目 |
 | VD-054 | ai-coding 自身 init | delivery-lead | pending | VD-053 | 暂缓；需先建 FR↔REQ 双轨桥接 | `docs/SPEC-KIT-ASSESSMENT.md` | 产品发现需求出现 |
@@ -74,6 +74,10 @@
 | VD-068 | 插件宿主（生命周期/服务/工具） | delivery-lead | done | VD-067 | manifest+apply/dispose；enable/disable/reload；工具 Schema 校验；7 项测试 | `src/vibe_delivery/plugin_host.py`, `docs/PLUGIN-ARCHITECTURE.md` | 安装/热重载/沙箱 |
 | VD-069 | 内置插件三件套 | delivery-lead | done | VD-068 | estimator/context-index/planner；服务依赖；5 个工具 | `plugins/`, `config/plugins.json` | 第三方插件来源校验 |
 | VD-070 | 实操：工具协同调用 | delivery-lead | done | VD-069 | contextual_estimate 返回估算+上下文；停用 planner 工具 5→4→5 | `scripts/plugin_cli.py` | - |
+| VD-071 | 插件文件监听热重载 | delivery-lead | done | VD-070 | fingerprint/reload_if_changed/watch；CLI watch；测试覆盖 | `src/vibe_delivery/plugin_host.py` | inotify/HMR |
+| VD-072 | 工具级审批记录 | delivery-lead | done | VD-071 | write 工具需 approver+reason；approved/denied/error 落 jsonl；maintenance 写工具 | `reports/plugin-approvals.jsonl` | 审批 UI/策略 |
+| VD-073 | 插件签名与来源校验 | delivery-lead | done | VD-072 | Ed25519 plugin.sig；trust 配置 require_signature/public_keys/allowed_sources；sign_plugin.py | `config/plugin-trust.json` | 密钥轮换/吊销 |
+| VD-074 | 门禁阶段化检查点 | delivery-lead | done | VD-073 | spec 6 / test 9 / verify 14；spec/test 跳过变异/oracle；4 项测试 | `src/vibe_delivery/package.py`, `docs/GATE-PHASES.md` | 跨阶段缓存 |
 
 ## 当前阻断/风险
 
@@ -81,7 +85,7 @@
 - **试点已关闭**：AI novel 采纳包 9/9、两次真实 TDD（GAP-001/REQ-004）、8 测试/7 变异、CI + Ruleset、回滚演练；历史 6 项 retrofit 已接受为例外。
 - **分支保护已生效**：Ruleset `main-protection`（PR + `candidate-archive / governance` + 禁强推/删除，无绕过角色）。
 - 历史：首轮 MUT-06 存活导致 `blocked`（0.833 < 0.90），已通过补测试关闭；完整记录见 `CHANGELOG.md` 与历史 run 账本。
-- 工具链：800+ 项结构检查 0 失败，76 个测试全绿，治理契约自检 15/15。
+- 工具链：800+ 项结构检查 0 失败，84 个测试全绿，治理契约自检 15/15。
 
 ## 下一动作
 

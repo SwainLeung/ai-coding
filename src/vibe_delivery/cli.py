@@ -84,6 +84,26 @@ def cmd_classify(args) -> int:
     return 0
 
 
+def cmd_checkpoint(args) -> int:
+    from .package import run_package
+
+    try:
+        result = run_package(ROOT, args.change or DEFAULT_CHANGE, phases=[args.phase])
+    except ValueError as exc:
+        print(f"checkpoint error: {exc}", file=sys.stderr)
+        return 2
+    _print(
+        {
+            "phase": args.phase,
+            "change_id": result["change_id"],
+            "status": result["status"],
+            "gates": [{"id": g["gate_id"], "status": g["status"]} for g in result["gates"] if g["status"] != "skip"],
+            "findings": [f["title"] for f in result["findings"]],
+        }
+    )
+    return {"pass": 0, "warn": 1, "fail": 2}[result["status"]]
+
+
 def _plugin_host():
     from .plugin_host import PluginHost
 
@@ -121,15 +141,25 @@ def cmd_tool(args) -> int:
         if tool is None:
             print(f"tool error: unknown or disabled tool: {args.name}", file=sys.stderr)
             return 2
-        if tool.get("danger") == "write" and not args.approve:
-            print(f"tool error: {args.name} is a write tool; pass --approve", file=sys.stderr)
-            return 2
+        approval = {"approved": True, "approver": args.approver, "reason": args.reason} if args.approve else None
         raw = Path(args.args_file).read_text(encoding="utf-8-sig") if getattr(args, "args_file", None) else (args.args or "{}")
-        result = host.call_tool(args.name, json.loads(raw))
+        result = host.call_tool(args.name, json.loads(raw), approval=approval)
     except (PluginError, json.JSONDecodeError) as exc:
         print(f"tool error: {exc}", file=sys.stderr)
         return 2
     _print(result)
+    return 0
+
+
+def cmd_watch(args) -> int:
+    from .plugin_host import PluginHost
+
+    host = PluginHost(ROOT).load()
+    try:
+        reloads = host.watch(interval=args.interval, duration=args.duration, max_reloads=args.max_reloads)
+    except KeyboardInterrupt:
+        reloads = []
+    _print({"reloads": reloads, "tools": [t["name"] for t in host.list_tools()]})
     return 0
 
 
@@ -155,6 +185,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--change", default=None)
     p.set_defaults(func=cmd_classify)
 
+    p = sub.add_parser("checkpoint", help="按阶段跑门禁：spec|test|verify")
+    p.add_argument("--phase", choices=["spec", "test", "verify"], required=True)
+    p.add_argument("--change", default=None)
+    p.set_defaults(func=cmd_checkpoint)
+
     p = sub.add_parser("plugins", help="列出/启用/停用插件")
     p.add_argument("--enable", default=None)
     p.add_argument("--disable", default=None)
@@ -168,7 +203,15 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--args", default="{}")
     p.add_argument("--args-file", default=None)
     p.add_argument("--approve", action="store_true")
+    p.add_argument("--approver", default="")
+    p.add_argument("--reason", default="")
     p.set_defaults(func=cmd_tool)
+
+    p = sub.add_parser("watch", help="监听 plugins/ 变更并热重载（轮询）")
+    p.add_argument("--interval", type=float, default=1.0)
+    p.add_argument("--duration", type=float, default=None)
+    p.add_argument("--max-reloads", type=int, default=None)
+    p.set_defaults(func=cmd_watch)
     return parser
 
 

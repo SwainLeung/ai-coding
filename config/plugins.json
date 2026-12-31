@@ -3,6 +3,7 @@
   "enabled": [
     "estimator",
     "context-index",
-    "planner"
+    "planner",
+    "maintenance"
   ]
 }

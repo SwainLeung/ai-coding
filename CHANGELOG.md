@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-17 · v2.15.0 · 热重载 / 审批记录 / 插件签名 / 门禁阶段化
+
+- 插件热重载：`fingerprint()`、`reload_if_changed()`、`watch()`（轮询）；CLI `watch`。
+- 工具级审批：`danger=write` 必须 `--approve --approver --reason`；`reports/plugin-approvals.jsonl` 记录 approved/denied/error，参数只存哈希；新增 maintenance 插件写工具 `refresh_context_index`。
+- 插件签名/来源：Ed25519 `plugin.sig`（覆盖 manifest + 全部文件摘要）、`config/plugin-trust.json`（require_signature/public_keys/allowed_sources）；`scripts/sign_plugin.py`。
+- 门禁阶段化：`checkpoint --phase spec|test|verify`（6/9/14 道），spec/test 不触发变异与 oracle；`docs/GATE-PHASES.md` 说明嵌入 SDD/DDD/BDD/TDD 与避免重复执行。
+- 测试 76 → **84**（插件安全 4 + 阶段检查点 4）；插件 4 个、工具 6 个。
+
 ## 2026-12-17 · v2.14.0 · Everything is a plugin（插件/服务/工具）
 
 - 新增 `src/vibe_delivery/plugin_host.py`：插件清单发现、`apply(ctx)`/`dispose(ctx)` 生命周期、`enable/disable/reload`、服务注册/注入、工具注册与 JSON Schema 校验；CLI 子命令 `plugins/tools/tool`。

@@ -1,0 +1,2 @@
+{"approver": "", "args_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "at": "2026-12-31T09:12:49Z", "decision": "denied", "plugin": "maintenance", "reason": "", "tool": "refresh_context_index"}
+{"approver": "tester", "args_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a", "at": "2026-12-31T09:12:50Z", "decision": "approved", "plugin": "maintenance", "reason": "refresh context index after docs update", "tool": "refresh_context_index"}

@@ -164,14 +164,30 @@ GATE_FUNCS = {
 }
 
 
-def run_package(root: Path = ROOT, change_dir: str = DEFAULT_CHANGE) -> dict:
+PHASE_GATES = {
+    "spec": ["G-META-01", "G-TIER-01", "G-SPEC-L1", "G-SPEC-L2", "G-SPEC-L3", "G-DDD-01"],
+    "test": [
+        "G-META-01", "G-TIER-01", "G-SPEC-L1", "G-SPEC-L2", "G-SPEC-L3", "G-DDD-01",
+        "G-BDD-01", "G-TDD-01", "G-TRACE-01",
+    ],
+    "verify": list(GATE_ORDER),
+}
+
+
+def run_package(root: Path = ROOT, change_dir: str = DEFAULT_CHANGE, phases: list[str] | None = None) -> dict:
     ctx = load_context(root, change_dir)
+    allowed = None
+    if phases:
+        for phase in phases:
+            if phase not in PHASE_GATES:
+                raise ValueError(f"unknown phase: {phase}")
+        allowed = set().union(*(PHASE_GATES[p] for p in phases))
     required = next(
         t["required_gates"] for t in ctx["tiers_cfg"]["tiers"] if t["id"] == ctx["manifest"]["declared_tier"]
     )
     results = []
     for gate_id in GATE_ORDER:
-        if gate_id not in required:
+        if gate_id not in required or (allowed is not None and gate_id not in allowed):
             results.append(
                 {
                     "gate_id": gate_id,
