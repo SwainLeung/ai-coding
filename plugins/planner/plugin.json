@@ -1,0 +1,18 @@
+{
+  "id": "planner",
+  "name": "Planner",
+  "version": "1.0.0",
+  "api_version": 1,
+  "description": "Combines estimate and context services into a contextual planning tool.",
+  "entry": "plugin.py",
+  "requires": [
+    "estimator",
+    "context-index"
+  ],
+  "provides": [
+    "planning"
+  ],
+  "tools": [
+    "contextual_estimate"
+  ]
+}

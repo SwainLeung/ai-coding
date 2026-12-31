@@ -1,0 +1,16 @@
+{
+  "id": "context-index",
+  "name": "Context Index",
+  "version": "1.0.0",
+  "api_version": 1,
+  "description": "CEM lightweight context index for specs, contracts, evidence and docs.",
+  "entry": "plugin.py",
+  "requires": [],
+  "provides": [
+    "context"
+  ],
+  "tools": [
+    "context_search",
+    "context_index_stats"
+  ]
+}

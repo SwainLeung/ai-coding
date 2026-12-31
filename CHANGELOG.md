@@ -2,6 +2,14 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-17 · v2.14.0 · Everything is a plugin（插件/服务/工具）
+
+- 新增 `src/vibe_delivery/plugin_host.py`：插件清单发现、`apply(ctx)`/`dispose(ctx)` 生命周期、`enable/disable/reload`、服务注册/注入、工具注册与 JSON Schema 校验；CLI 子命令 `plugins/tools/tool`。
+- 新增 3 个内置插件：`estimator`（estimate 服务 + 2 工具）、`context-index`（context 服务 + 2 工具）、`planner`（依赖前两者，`contextual_estimate` 工具）。
+- 新增 `config/plugins.json`（启用清单）与 `scripts/plugin_cli.py` 包装入口。
+- 新增 7 项测试（69 → 76）：加载、工具调用、参数校验、依赖拒绝、启停与 dispose。
+- 实操：`contextual_estimate` 一次调用返回估算 + 上下文；`plugins --disable planner` 后工具 5→4，再启用恢复 5。
+
 ## 2026-12-17 · v2.13.0 · 五种模型的有选择补齐（PDM+TDM 定位）
 
 - 依据 `idea/261217 vb的5大模型.txt`：定位为 PDM+TDM 参考实现，CEM 增强，UAM/ICCM 仅做边界与迁移对照。

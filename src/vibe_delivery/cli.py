@@ -84,6 +84,55 @@ def cmd_classify(args) -> int:
     return 0
 
 
+def _plugin_host():
+    from .plugin_host import PluginHost
+
+    return PluginHost(ROOT).load()
+
+
+def cmd_plugins(args) -> int:
+    from .plugin_host import PluginError
+
+    try:
+        host = _plugin_host()
+        if getattr(args, "enable", None):
+            host.enable(args.enable)
+        elif getattr(args, "disable", None):
+            host.disable(args.disable)
+        plugins = host.list_plugins()
+    except PluginError as exc:
+        print(f"plugin error: {exc}", file=sys.stderr)
+        return 2
+    _print(plugins)
+    return 0
+
+
+def cmd_tools(args) -> int:
+    _print(_plugin_host().list_tools())
+    return 0
+
+
+def cmd_tool(args) -> int:
+    from .plugin_host import PluginError
+
+    try:
+        host = _plugin_host()
+        tool = next((t for t in host.list_tools() if t["name"] == args.name), None)
+        if tool is None:
+            print(f"tool error: unknown or disabled tool: {args.name}", file=sys.stderr)
+            return 2
+        if tool.get("danger") == "write" and not args.approve:
+            print(f"tool error: {args.name} is a write tool; pass --approve", file=sys.stderr)
+            return 2
+        raw = Path(args.args_file).read_text(encoding="utf-8-sig") if getattr(args, "args_file", None) else (args.args or "{}")
+        result = host.call_tool(args.name, json.loads(raw))
+    except (PluginError, json.JSONDecodeError) as exc:
+        print(f"tool error: {exc}", file=sys.stderr)
+        return 2
+    _print(result)
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="vibe-delivery", description="VibeDelivery 分层方法论门禁")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -105,6 +154,21 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("classify", help="计算变更分级")
     p.add_argument("--change", default=None)
     p.set_defaults(func=cmd_classify)
+
+    p = sub.add_parser("plugins", help="列出/启用/停用插件")
+    p.add_argument("--enable", default=None)
+    p.add_argument("--disable", default=None)
+    p.set_defaults(func=cmd_plugins)
+
+    p = sub.add_parser("tools", help="列出模型可调用的工具（JSON Schema）")
+    p.set_defaults(func=cmd_tools)
+
+    p = sub.add_parser("tool", help="调用一个工具")
+    p.add_argument("name")
+    p.add_argument("--args", default="{}")
+    p.add_argument("--args-file", default=None)
+    p.add_argument("--approve", action="store_true")
+    p.set_defaults(func=cmd_tool)
     return parser
 
 
