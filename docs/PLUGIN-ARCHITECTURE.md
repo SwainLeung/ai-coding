@@ -242,3 +242,8 @@ python scripts\sign_plugin.py --dir plugins\estimator --key-file .\keys\plugin.k
 ```
 
 边界：私钥不入库；当前没有密钥轮换、吊销列表与公钥分发机制。
+
+
+## 9. 模型侧检查点工具
+
+`governance` 插件提供 `gate_checkpoint`（`phase=spec|test|verify`，可选 `change`），输出精简 gates/findings，替代模型直接跑全量 `audit`。5 秒内相同 package/config 哈希的重复调用返回 `deduplicated: true`。工具说明与 `AGENTS.md` 共同规定触发时机；真正的 DSH hook 自动触发暂未实现。

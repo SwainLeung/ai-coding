@@ -1,10 +1,10 @@
 {
   "schema_version": "vibe-delivery-rollback@1.0.0",
   "project_id": "vibe-delivery",
-  "created_at": "2026-12-31T09:13:40Z",
+  "created_at": "2026-12-31T12:26:06Z",
   "baseline": "VIBE_DELIVERY-baseline-20261231.zip",
-  "baseline_sha256": "dbb7ea82149404a270fa0a8d27f8d04772c4257e7e290f8e248e67a01bb43529",
-  "file_count": 173,
+  "baseline_sha256": "9707d3a1e6515196d74da1bcdd71457695c232dd86d648050372d37e2fe3c1dd",
+  "file_count": 175,
   "excluded": [
     "config/*.local.json",
     "reports/audit/**",
@@ -86,7 +86,7 @@
     },
     {
       "path": "src/vibe_delivery/cli.py",
-      "sha256": "f959e9cac2ed465f534535274d75198f4ee4902647980e0b47cc5df3eb4b7876"
+      "sha256": "ed56ee39ed1b1a5ea27233d2d36dcd814e5b463ef1d10b834df56162ee7fbb03"
     },
     {
       "path": "src/vibe_delivery/constants.py",
@@ -122,7 +122,7 @@
     },
     {
       "path": "src/vibe_delivery/package.py",
-      "sha256": "c39cd8429cebbf56b338c9291708b5fd04c882a85160ebe0000f04784de91593"
+      "sha256": "a4259a1166a0a188cf6bfdd8da37a079e0d16b924bc855401a73180ca22d731e"
     },
     {
       "path": "src/vibe_delivery/plan.py",
@@ -130,7 +130,7 @@
     },
     {
       "path": "src/vibe_delivery/plugin_host.py",
-      "sha256": "5ef7916fb201cb845366d26f3daeb5a2380391afe75e39357b30dcad9922a1c2"
+      "sha256": "27c34fcd0a8762c0c6d0d2aadfbd6c293f13026cb328f22d3e1951c124dcda16"
     },
     {
       "path": "src/vibe_delivery/plugin_signing.py",
@@ -293,12 +293,20 @@
       "sha256": "e4a933c5a8cbcbe27d63b59d5dd655350f7521e239c045d254ff018fd9d9f161"
     },
     {
+      "path": "tests/test_governance_tool.py",
+      "sha256": "81ade0543beac94b194dfe91e5771470caeca00ec882c75d47dbfd55ccda8aa5"
+    },
+    {
       "path": "tests/test_mutation_package.py",
       "sha256": "dbaebe9661185ec43843a19b9c69b2881f551bf3bf677013ef1ed3973672c998"
     },
     {
       "path": "tests/test_onboard.py",
       "sha256": "a581d445789686dddba69c89672cab3df33e28d8f205066d15b050dfd7583d9b"
+    },
+    {
+      "path": "tests/test_package_cache.py",
+      "sha256": "d9d86e642926bc88a124f6b67406f453e17c7d0b3aaf4983a0f4042ec32f67bb"
     },
     {
       "path": "tests/test_plan.py",
@@ -310,7 +318,7 @@
     },
     {
       "path": "tests/test_plugin_host.py",
-      "sha256": "7ebe6a84bd26d3e5ab8aa4d189ffbbf7c156c9476fd8e74431a968ff4962c972"
+      "sha256": "3e4733b89fce3e7d55457666aef7588cc064c07ed8c518c5b337b12732f2e9d9"
     },
     {
       "path": "tests/test_sdd_joint.py",
@@ -334,7 +342,7 @@
     },
     {
       "path": "docs/CI.md",
-      "sha256": "4248e18276365b4677f1a9f88c3b4ee2ff926c53709d3531cd2a3e212cb741bd"
+      "sha256": "4232e8a567083a6f2e7d44e1c272b128ce676646af3c17eee32caf4c45855927"
     },
     {
       "path": "docs/ESTIMATION.md",
@@ -346,7 +354,7 @@
     },
     {
       "path": "docs/GATE-PHASES.md",
-      "sha256": "d6584c8a9115621d9233ce587b791dd5b087074380f41eb1ceecd5fb03df0cbb"
+      "sha256": "589b0cc46d9b0febe0921acf58d342481cad696b6043a53dcced51e5465aec88"
     },
     {
       "path": "docs/GATE-POLICY.md",
@@ -386,7 +394,7 @@
     },
     {
       "path": "docs/PLUGIN-ARCHITECTURE.md",
-      "sha256": "b4b20b12529f36012f42e5044f26c34fb302a1faaf815bc9b07e9ee41ddc6420"
+      "sha256": "c1391a9712b1acf5924a9bd599e1d576a415d9ba7b94a4deb03555ef62f46071"
     },
     {
       "path": "docs/SPEC-KIT-ADOPTION.md",
@@ -434,7 +442,7 @@
     },
     {
       "path": "config/plugins.json",
-      "sha256": "8d7a9f40d1dce44b69b0c839e9de8fc4b7faab36f9cff4931c47c8ac21835b31"
+      "sha256": "e413f960fe82613bed651cb381b3dd1e4c975a675840c48f2834445e97f4b827"
     },
     {
       "path": "config/policy.json",
@@ -654,23 +662,23 @@
     },
     {
       "path": "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx",
-      "sha256": "88f42df537c6b33ca8d1346a9158ab8ec5c27e52b5d0d9622474ef136c2f3c26"
+      "sha256": "0d346768113601e363fe8406b88f61855a09efa258c8026ada2b98f9c8507a43"
     },
     {
       "path": "README.md",
-      "sha256": "c91282e4aa953c8d6f81bb926cbaf09eed12372f7ba830d424d4e492fb2c4993"
+      "sha256": "2b5ed613ab30e1c0de21c6a0ec5dd7c2752fa5ac977621aa8796679c242f0a21"
     },
     {
       "path": "AGENTS.md",
-      "sha256": "cb7b33b67166f91eb972efc8952acacd9cf9ecdf875b09ad024d3df9b80cb11b"
+      "sha256": "a0d4eda4088012e1848e14fa256af6cba1be15a57c2c18f988f75dc7b88d841f"
     },
     {
       "path": "CHECKLIST.md",
-      "sha256": "41d2106af0d7dbe6f172e16aeace364644111dbcb8cb0edbaf29c778b5a502be"
+      "sha256": "ad535fc3164feab31d972a9d99c80e16121b85c09768099ad713566066cd5a9b"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "3da640c003897fe90dc6bde8708859d8b57df0a5635cd053297a551da3188247"
+      "sha256": "9d23310155befad48883464a42115d2a875150d57c27fbe4debe5c4c1dba9df4"
     },
     {
       "path": "SECURITY.md",
@@ -678,27 +686,27 @@
     },
     {
       "path": "REPORT.md",
-      "sha256": "95c6e5fc31db6ad4e1ac2a039cba94188cc6e4ddd4ddeea4661cc0327b7955c4"
+      "sha256": "7bc933063d3386bcf347ac5d48e8630bacadef54d46625af7cd731b03fde4551"
     },
     {
       "path": "STATUS.json",
-      "sha256": "331add0fddc92ab0305cd935c7bd161c1d100628c31c84955a0534d6ffdff6ff"
+      "sha256": "76be4c08a0df0e1e2e6736051dda527147fec95b0b44605f22601214cf02c0ee"
     },
     {
       "path": "dashboard.html",
-      "sha256": "7ed2dac1c7bff06d6c77236cc3534c1a053e4ccc8cb63e4e20a759712056873a"
+      "sha256": "d9c2b47aacd1b7799e50abc25a9078cd73598cee84a5e1108968d6bb6d98ed54"
     },
     {
       "path": "dashboard.json",
-      "sha256": "97bae02b54ad6f225b1d719d837810e853e120af5d74b29d2761de46bfe9add9"
+      "sha256": "15ac19f34b1211d21fa882b53ecd3dc1190f56a4ab156e40ee8f00e5d7df3d9c"
     },
     {
       "path": "pyproject.toml",
-      "sha256": "a71ef5d1238ca6fe6551447e2b478a3e62fbcb1dea862b4c00838a766a1ea6de"
+      "sha256": "f5e08ea6d518b8a5a7a06b502bd42deb4fdafd794c6709fd2b5b0192c5fc66ce"
     },
     {
       "path": ".gitignore",
-      "sha256": "8d032425ba50c1cf4f3db6ef6fa075decde807f8baae1c03bc6e934e061227fa"
+      "sha256": "503fae55fe3d45ce670166fa082478288c99cde8c833fca22125f786b1ea8a75"
     },
     {
       "path": "data/source/vibecoding-method-stack.md",

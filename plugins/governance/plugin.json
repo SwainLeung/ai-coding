@@ -1,0 +1,15 @@
+{
+  "id": "governance",
+  "name": "Governance Checkpoint",
+  "version": "1.0.0",
+  "api_version": 1,
+  "description": "Phase checkpoint tool: spec/test/verify gates with compact findings and short TTL dedupe.",
+  "entry": "plugin.py",
+  "requires": [],
+  "provides": [
+    "governance"
+  ],
+  "tools": [
+    "gate_checkpoint"
+  ]
+}
