@@ -1,0 +1,8 @@
+{
+  "schema_version": "vibe-delivery-plugins@1.0.0",
+  "enabled": [
+    "estimator",
+    "context-index",
+    "planner"
+  ]
+}

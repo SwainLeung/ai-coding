@@ -1,0 +1,16 @@
+{
+  "id": "estimator",
+  "name": "Estimator",
+  "version": "1.0.0",
+  "api_version": 1,
+  "description": "Delivery estimates and backlog planning from pilot baselines.",
+  "entry": "plugin.py",
+  "requires": [],
+  "provides": [
+    "estimate"
+  ],
+  "tools": [
+    "estimate_change",
+    "plan_changes"
+  ]
+}
