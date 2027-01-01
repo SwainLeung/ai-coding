@@ -1,9 +1,9 @@
 # Agent-facing Text Inventory
 
 - Root: `D:\AI coding\vibe-delivery`
-- Files: 35 · Bytes: 182944 · Statements: 1676
+- Files: 35 · Bytes: 183791 · Statements: 1682
 - Roles: {'agent_instruction': 1, 'historical_or_reference': 3, 'reference': 31}
-- Heuristic classes: {'irreducible_judgment': 1084, 'enforceable_by_mechanism': 152, 'duplicate_of_code_or_type': 2, 'historical_or_reference': 438}
+- Heuristic classes: {'irreducible_judgment': 1084, 'enforceable_by_mechanism': 152, 'duplicate_of_code_or_type': 2, 'historical_or_reference': 444}
 - Policy: Read-only heuristic inventory. No document is deleted or rewritten. Human review + preregistered blind ablation are required before pruning.
 
 ## Files
@@ -11,8 +11,8 @@
 | File | Bytes | Role | Statements | Classification counts |
 |---|---:|---|---:|---|
 | `AGENTS.md` | 5099 | agent_instruction | 56 | {'irreducible_judgment': 43, 'enforceable_by_mechanism': 12, 'duplicate_of_code_or_type': 1} |
-| `CHANGELOG.md` | 33196 | historical_or_reference | 272 | {'historical_or_reference': 272} |
-| `CHECKLIST.md` | 20549 | historical_or_reference | 97 | {'historical_or_reference': 97} |
+| `CHANGELOG.md` | 33783 | historical_or_reference | 277 | {'historical_or_reference': 277} |
+| `CHECKLIST.md` | 20809 | historical_or_reference | 98 | {'historical_or_reference': 98} |
 | `README.md` | 10271 | reference | 43 | {'irreducible_judgment': 37, 'enforceable_by_mechanism': 6} |
 | `REPORT.md` | 6867 | historical_or_reference | 69 | {'historical_or_reference': 69} |
 | `SECURITY.md` | 803 | reference | 7 | {'irreducible_judgment': 4, 'enforceable_by_mechanism': 3} |

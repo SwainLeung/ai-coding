@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-19 · v2.24.0 · T1 ablation pilot result
+
+- 执行 T1 的 3×3 隔离运行：9 个工作副本均通过全部自动化探针（70/70）；A/B/C 中位总分 100/99/99。
+- 按预注册 2 分阈值得到 `prefer_smaller_C`，但盲评是同模型独立上下文子 Agent，非独立 judge 模型；transcript 级泄露审计不可用，且仅执行 T1。
+- 因此记为 `pilot_scored`，**未据此删除 AGENTS 或文档**；证据落在 `reports/agent-text-audit/T1-ablation/`。
+- 建议下一步：T2 和/或真正独立 judge 模型确认后再决定裁剪。
+
+
 ## 2026-12-19 · v2.23.0 · P2 ablation matrix + scorecard tooling
 
 - `agent_text_ablation.py` 新增 `prepare_all`：一次生成 A/B/C × 3 个隔离工作副本及 `ablations-workspaces.json`。
