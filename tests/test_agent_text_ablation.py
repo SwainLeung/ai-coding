@@ -12,7 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from vibe_delivery.agent_text_ablation import materialize  # noqa: E402
+from vibe_delivery.agent_text_ablation import materialize, prepare_all, score_conditions  # noqa: E402
 
 
 class AblationMaterializeTests(unittest.TestCase):
@@ -51,6 +51,17 @@ class AblationMaterializeTests(unittest.TestCase):
         materialize(self.source, self.base / "A", "A")
         with self.assertRaises(FileExistsError):
             materialize(self.source, self.base / "A", "B")
+
+    def test_prepare_all_and_preregistered_score_rule(self):
+        manifest = prepare_all(self.source, self.base / "matrix", runs=3)
+        self.assertEqual(len(manifest["workspaces"]), 9)
+        self.assertEqual({w["condition"] for w in manifest["workspaces"]}, {"A", "B", "C"})
+        scorecard = score_conditions({"runs_per_condition": 3, "keep_rule": {"threshold_points": 2}}, {"T1": {"A": [82, 84, 83], "B": [80, 81, 80], "C": [78, 79, 78]}})
+        self.assertEqual(scorecard["status"], "scored")
+        self.assertEqual(scorecard["tasks"]["T1"]["recommendation"], "keep_A")
+        invalid = score_conditions({"runs_per_condition": 3, "keep_rule": {"threshold_points": 2}}, {"T1": {"A": [82], "B": [80, 81, 80], "C": [78, 79, 78]}})
+        self.assertEqual(invalid["status"], "invalid")
+        self.assertTrue(any(e.startswith("run_count_invalid") for e in invalid["errors"]))
 
 
 if __name__ == "__main__":

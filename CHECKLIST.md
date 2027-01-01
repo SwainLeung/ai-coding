@@ -105,3 +105,5 @@
 | VD-081 | P1 root Agent text reference check | delivery-lead | done | VD-080 | `check_agent_text_refs.py` 接入 check_project + CI；移除手写测试数量；P2 未运行 | `scripts/check_agent_text_refs.py`, `.github/workflows/ci.yml` | 盲法消融尚未执行 |
 
 | VD-082 | P2 ablation condition materializer | delivery-lead | done | VD-081 | A/B/C 新目录复制；源不变；B 领域文档、C minimal AGENTS；test 覆盖 | `src/vibe_delivery/agent_text_ablation.py`, `scripts/agent_text_ablation.py`, `docs/AGENT-TEXT-ABLATION.md` | 3×3 运行与独立 judge |
+
+| VD-083 | P2 ablation matrix + scorecard | delivery-lead | done | VD-082 | prepare-all 9 copies + score validator/median/keep rule；不伪造分数 | `scripts/agent_text_ablation.py`, `docs/AGENT-TEXT-ABLATION.md` | 实际模型运行 + 独立 judge |

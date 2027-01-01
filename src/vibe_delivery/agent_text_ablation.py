@@ -9,6 +9,7 @@ intentionally external to this module.
 from __future__ import annotations
 
 import json
+import statistics
 import shutil
 from pathlib import Path
 from typing import Any
@@ -97,3 +98,70 @@ def materialize(source: str | Path, out: str | Path, condition: str, *, domain_d
     }
     (out_path / "ablation-condition.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return report
+
+
+def prepare_all(source: str | Path, out_base: str | Path, *, runs: int = 3, conditions: tuple[str, ...] = ("A", "B", "C"), domain_docs: list[str] | None = None) -> dict[str, Any]:
+    base = Path(out_base).expanduser().resolve()
+    if base.exists() and any(base.iterdir()):
+        raise FileExistsError(f"out-base must be absent or empty: {base}")
+    workspaces = []
+    for condition in conditions:
+        for index in range(1, max(1, int(runs)) + 1):
+            report = materialize(source, base / condition / f"run-{index}", condition, domain_docs=domain_docs)
+            workspaces.append({"condition": condition, "run": index, "workspace": report["workspace"]})
+    manifest = {"schema_version": "vibe-delivery-agent-text-ablation-workspaces@1.0.0", "source": str(Path(source).expanduser().resolve()), "runs_per_condition": int(runs), "conditions": list(conditions), "workspaces": workspaces}
+    base.mkdir(parents=True, exist_ok=True)
+    (base / "ablations-workspaces.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    return manifest
+
+
+def score_conditions(preregistration: dict[str, Any], scores: dict[str, Any]) -> dict[str, Any]:
+    """Aggregate externally recorded scores using the preregistered keep rule.
+
+    Expected scores shape: {"T1": {"A": [s1, s2, s3], "B": [...], "C": [...]}}.
+    Missing/incorrect run counts are errors, not silently padded.
+    """
+    expected_runs = int(preregistration.get("runs_per_condition") or 3)
+    threshold = int((preregistration.get("keep_rule") or {}).get("threshold_points") or 2)
+    tasks = {}
+    errors: list[str] = []
+    for task_id, conditions in scores.items():
+        if not isinstance(conditions, dict):
+            errors.append(f"task_invalid:{task_id}")
+            continue
+        stats = {}
+        for condition in ("A", "B", "C"):
+            values = conditions.get(condition)
+            if not isinstance(values, list) or len(values) != expected_runs:
+                errors.append(f"run_count_invalid:{task_id}:{condition}:expected_{expected_runs}")
+                continue
+            try:
+                numeric = [float(v) for v in values]
+            except (TypeError, ValueError):
+                errors.append(f"score_invalid:{task_id}:{condition}")
+                continue
+            stats[condition] = {"median": round(statistics.median(numeric), 2), "min": min(numeric), "max": max(numeric), "runs": len(numeric)}
+        if set(stats) == {"A", "B", "C"}:
+            a, b, c = stats["A"]["median"], stats["B"]["median"], stats["C"]["median"]
+            if a >= max(b, c) + threshold:
+                recommendation = "keep_A"
+            elif b >= c + threshold:
+                recommendation = "keep_B"
+            else:
+                recommendation = "prefer_smaller_C"
+            tasks[task_id] = {"conditions": stats, "recommendation": recommendation, "rule": f"keep A if A>=max(B,C)+{threshold}; else keep B if B>=C+{threshold}; else prefer C"}
+    return {"schema_version": "vibe-delivery-agent-text-ablation-scorecard@1.0.0", "preregistration_hash": preregistration.get("preregistration_hash"), "status": "invalid" if errors else "scored", "threshold_points": threshold, "expected_runs_per_condition": expected_runs, "tasks": tasks, "errors": sorted(set(errors)), "policy": "Scores must be entered manually from blind runs; this tool does not invent runs or decide edits automatically."}
+
+
+def render_scorecard_markdown(report: dict[str, Any]) -> str:
+    lines = ["# Agent Text Ablation Scorecard", "", f"- Status: **{report.get('status')}**", f"- Preregistration hash: `{report.get('preregistration_hash')}`", f"- Threshold: {report.get('threshold_points')} points · expected runs/condition: {report.get('expected_runs_per_condition')}", f"- Policy: {report.get('policy')}", ""]
+    for task_id, data in report.get("tasks", {}).items():
+        lines.append(f"## {task_id} — recommendation: `{data['recommendation']}`")
+        lines.append(f"- Rule: {data['rule']}")
+        for condition, stats in data["conditions"].items():
+            lines.append(f"- {condition}: median={stats['median']} range=[{stats['min']}, {stats['max']}] runs={stats['runs']}")
+        lines.append("")
+    if report.get("errors"):
+        lines.append("## Errors")
+        lines.extend(f"- {e}" for e in report["errors"])
+    return "\n".join(lines).rstrip() + "\n"

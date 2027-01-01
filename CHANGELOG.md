@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-19 · v2.23.0 · P2 ablation matrix + scorecard tooling
+
+- `agent_text_ablation.py` 新增 `prepare_all`：一次生成 A/B/C × 3 个隔离工作副本及 `ablations-workspaces.json`。
+- 新增 `score_conditions` + `score` CLI：校验每条件 run 数、计算 median/range、应用预注册 2 分保留规则；不伪造运行/分数，不自动改文本。
+- 新增 `docs/AGENT-TEXT-ABLATION.md` 使用说明与测试。
+- P2 实际 3×3 模型运行与独立 judge 仍未执行（status 保持 preregistered_not_run）。
+
+
 ## 2026-12-19 · v2.22.0 · P2 ablation condition materializer
 
 - 新增 `agent_text_ablation.py` + `scripts/agent_text_ablation.py`：生成 A/B/C 隔离条件目录；源 repo 不改；C 使用 minimal AGENTS（仅 irreducible judgment），B 仅保留领域文档；每个条件写 `ablation-condition.json`。

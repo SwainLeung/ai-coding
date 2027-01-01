@@ -28,6 +28,33 @@ Each copy writes `ablation-condition.json` outside the agent text with the remov
 
 The source directory is compared by hash in tests and remains unchanged.
 
+## Prepare the full 3×3 matrix
+
+```powershell
+python scripts\agent_text_ablation.py prepare-all `
+  --source "D:\AI coding\vibe-delivery" `
+  --out-base "D:\ablation\T1" --runs 3
+```
+
+This creates `A/run-1..3`, `B/run-1..3`, `C/run-1..3` and `ablations-workspaces.json` without touching the source.
+
+## Aggregate blind scores
+
+After the external runner and independent judge produce numeric scores in the preregistered 0–100 scale:
+
+```json
+{"T1":{"A":[82,84,83],"B":[80,81,80],"C":[78,79,78]}}
+```
+
+```powershell
+python scripts\agent_text_ablation.py score `
+  --prereg reports\agent-text-audit\ablation-preregistration.json `
+  --scores scores.json `
+  --out reports\agent-text-audit\scorecard
+```
+
+It validates exactly 3 runs per condition, computes median/range, applies the preregistered 2-point rule, and writes `ablation-scorecard.json/md`. It never invents scores and never edits agent text.
+
 ## What this does not do
 
 - It does not run an Agent task.
