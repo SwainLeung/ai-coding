@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-19 · v2.21.0 · P1 agent text reference mechanism
+
+- P1: 新增 `scripts/check_agent_text_refs.py`，校验根级 Agent 指令引用的 `scripts/*.py` 路径存在；接入 `check_project.py` 与 CI。
+- P1: 移除 AGENTS/README/REPORT/CHECKLIST 中会漂移的手写测试数量，保留“全部测试必须通过”的可执行事实。
+- P0/A1/A2/A3/A5 保持：inventory/preregistration 只读；failure→rule 仍 proposal-only；无自动合并。
+- 新增 `test_agent_text_refs.py`；测试数量由测试发现结果决定。
+
+
 ## 2026-12-17 · v2.20.0 · Failure→Rule / Pattern Registry / Verification Adapter / Autonomy Matrix
 
 - A1: 新增 `failure_to_rule.py`：重复失败生成 proposal-only 规则建议；`auto_apply=false`、`requires_human_approval=true`，不改 gate/test/lint/skill/docs。

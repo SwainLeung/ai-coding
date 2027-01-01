@@ -90,7 +90,7 @@
 - **试点已关闭**：AI novel 采纳包 9/9、两次真实 TDD（GAP-001/REQ-004）、8 测试/7 变异、CI + Ruleset、回滚演练；历史 6 项 retrofit 已接受为例外。
 - **分支保护已生效**：Ruleset `main-protection`（PR + `candidate-archive / governance` + 禁强推/删除，无绕过角色）。
 - 历史：首轮 MUT-06 存活导致 `blocked`（0.833 < 0.90），已通过补测试关闭；完整记录见 `CHANGELOG.md` 与历史 run 账本。
-- 工具链：870 项结构检查 0 失败，118 个测试全绿，治理契约自检 15/15。
+- 工具链：870 项结构检查 0 失败，全部测试全绿，治理契约自检 15/15。
 
 ## 下一动作
 
@@ -101,3 +101,5 @@
 | VD-079 | Host pipeline + hash-bound change policy | delivery-lead | done | VD-078 | DAG sync/async/cache/artifact refs/gate；source map→self-review→approval→apply→verify；execution contract + approval hash | `src/vibe_delivery/pipeline.py`, `src/vibe_delivery/change_policy.py`, `docs/PIPELINE-ORCHESTRATOR.md`, `docs/CHANGE-POLICY.md` | 领域 verification adapter |
 
 | VD-080 | Failure→Rule / pattern registry / verification adapter / autonomy matrix | delivery-lead | done | VD-079 | 仅提案不改 gate；registry observed→candidate；通用 command adapter；one-way 矩阵 human_required；auto_merge=false；9 tests | `src/vibe_delivery/failure_to_rule.py`, `pattern_registry.py`, `verification.py`, `autonomy.py`, `docs/FAILURE-TO-RULE.md`, `docs/VERIFICATION-ADAPTERS.md`, `docs/AUTONOMY-POLICY.md` | A6/A7/A8 暂缓；无自动合并 |
+
+| VD-081 | P1 root Agent text reference check | delivery-lead | done | VD-080 | `check_agent_text_refs.py` 接入 check_project + CI；移除手写测试数量；P2 未运行 | `scripts/check_agent_text_refs.py`, `.github/workflows/ci.yml` | 盲法消融尚未执行 |

@@ -1,20 +1,20 @@
 # Agent-facing Text Inventory
 
 - Root: `D:\AI coding\vibe-delivery`
-- Files: 34 · Bytes: 177790 · Statements: 1641
+- Files: 34 · Bytes: 178651 · Statements: 1647
 - Roles: {'agent_instruction': 1, 'historical_or_reference': 3, 'reference': 30}
-- Heuristic classes: {'irreducible_judgment': 1066, 'enforceable_by_mechanism': 152, 'duplicate_of_code_or_type': 2, 'historical_or_reference': 421}
+- Heuristic classes: {'irreducible_judgment': 1066, 'enforceable_by_mechanism': 152, 'duplicate_of_code_or_type': 2, 'historical_or_reference': 427}
 - Policy: Read-only heuristic inventory. No document is deleted or rewritten. Human review + preregistered blind ablation are required before pruning.
 
 ## Files
 
 | File | Bytes | Role | Statements | Classification counts |
 |---|---:|---|---:|---|
-| `AGENTS.md` | 5055 | agent_instruction | 56 | {'irreducible_judgment': 43, 'enforceable_by_mechanism': 12, 'duplicate_of_code_or_type': 1} |
-| `CHANGELOG.md` | 31592 | historical_or_reference | 258 | {'historical_or_reference': 258} |
-| `CHECKLIST.md` | 19713 | historical_or_reference | 94 | {'historical_or_reference': 94} |
-| `README.md` | 10270 | reference | 43 | {'irreducible_judgment': 37, 'enforceable_by_mechanism': 6} |
-| `REPORT.md` | 6879 | historical_or_reference | 69 | {'historical_or_reference': 69} |
+| `AGENTS.md` | 5099 | agent_instruction | 56 | {'irreducible_judgment': 43, 'enforceable_by_mechanism': 12, 'duplicate_of_code_or_type': 1} |
+| `CHANGELOG.md` | 32149 | historical_or_reference | 263 | {'historical_or_reference': 263} |
+| `CHECKLIST.md` | 19984 | historical_or_reference | 95 | {'historical_or_reference': 95} |
+| `README.md` | 10271 | reference | 43 | {'irreducible_judgment': 37, 'enforceable_by_mechanism': 6} |
+| `REPORT.md` | 6867 | historical_or_reference | 69 | {'historical_or_reference': 69} |
 | `SECURITY.md` | 803 | reference | 7 | {'irreducible_judgment': 4, 'enforceable_by_mechanism': 3} |
 | `docs/ADOPTION-ROADMAP.md` | 4389 | reference | 54 | {'irreducible_judgment': 47, 'enforceable_by_mechanism': 7} |
 | `docs/AGENT-TEXT-AUDIT.md` | 1797 | reference | 23 | {'irreducible_judgment': 22, 'enforceable_by_mechanism': 1} |
@@ -59,7 +59,7 @@
 - L48 [enforceable_by_mechanism/medium]: - 改 `src/`、`scripts/`、`tests/`、`docs/`、`config/`（非 `.local`）、`examples/`（除 `oracle/`）。
 - L50 [enforceable_by_mechanism/medium]: - 用 `scripts/register_project.py --write` 更新治理私有 registry（先 dry-run，自动备份）。
 - L54 [enforceable_by_mechanism/medium]: - 提交 `config/*.local.json`、`.agent-manager/`、凭据、真实用户数据、生产日志。
-- L71 [enforceable_by_mechanism/medium]: - 118 个测试必须通过；新增门禁/工作表规则需同时补测试。
+- L71 [enforceable_by_mechanism/medium]: - 全部单元测试必须通过（数量由测试发现结果决定）；新增门禁/工作表规则需同时补测试。
 - … 1 more in JSON
 
 ### README.md
