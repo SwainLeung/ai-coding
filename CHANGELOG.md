@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-19 · v2.22.0 · P2 ablation condition materializer
+
+- 新增 `agent_text_ablation.py` + `scripts/agent_text_ablation.py`：生成 A/B/C 隔离条件目录；源 repo 不改；C 使用 minimal AGENTS（仅 irreducible judgment），B 仅保留领域文档；每个条件写 `ablation-condition.json`。
+- 新增 `docs/AGENT-TEXT-ABLATION.md` 与测试；不运行模型/不评分/不宣称消融完成。
+- P2 3×3 运行仍待独立隔离 runner + 独立 judge 条件执行。
+
+
 ## 2026-12-19 · v2.21.0 · P1 agent text reference mechanism
 
 - P1: 新增 `scripts/check_agent_text_refs.py`，校验根级 Agent 指令引用的 `scripts/*.py` 路径存在；接入 `check_project.py` 与 CI。

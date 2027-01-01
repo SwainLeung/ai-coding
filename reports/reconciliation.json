@@ -1,9 +1,9 @@
 {
   "schema_version": "vibe-delivery-reconciliation@1.0.0",
-  "generated_at": "2027-01-01T16:41:40Z",
-  "run_id": "20270101T164140Z-bf4466",
+  "generated_at": "2027-01-01T16:43:55Z",
+  "run_id": "20270101T164355Z-85ff2f",
   "status": "matched",
-  "workbook_sha256": "04ca22c4879f625f824f99ab76baca8e67c5e1c6fe874e3089d7f0f545e60e47",
-  "ledger_ref": "reports/audit/20270101T164140Z-bf4466/ledger.json",
-  "checked_at": "2027-01-01T16:41:40Z"
+  "workbook_sha256": "7561c874e9c4daf4051e61365d143842a72ca12746a19186b0cf325c651783db",
+  "ledger_ref": "reports/audit/20270101T164355Z-85ff2f/ledger.json",
+  "checked_at": "2027-01-01T16:43:55Z"
 }

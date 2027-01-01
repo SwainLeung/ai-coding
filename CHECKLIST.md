@@ -103,3 +103,5 @@
 | VD-080 | Failure→Rule / pattern registry / verification adapter / autonomy matrix | delivery-lead | done | VD-079 | 仅提案不改 gate；registry observed→candidate；通用 command adapter；one-way 矩阵 human_required；auto_merge=false；9 tests | `src/vibe_delivery/failure_to_rule.py`, `pattern_registry.py`, `verification.py`, `autonomy.py`, `docs/FAILURE-TO-RULE.md`, `docs/VERIFICATION-ADAPTERS.md`, `docs/AUTONOMY-POLICY.md` | A6/A7/A8 暂缓；无自动合并 |
 
 | VD-081 | P1 root Agent text reference check | delivery-lead | done | VD-080 | `check_agent_text_refs.py` 接入 check_project + CI；移除手写测试数量；P2 未运行 | `scripts/check_agent_text_refs.py`, `.github/workflows/ci.yml` | 盲法消融尚未执行 |
+
+| VD-082 | P2 ablation condition materializer | delivery-lead | done | VD-081 | A/B/C 新目录复制；源不变；B 领域文档、C minimal AGENTS；test 覆盖 | `src/vibe_delivery/agent_text_ablation.py`, `scripts/agent_text_ablation.py`, `docs/AGENT-TEXT-ABLATION.md` | 3×3 运行与独立 judge |

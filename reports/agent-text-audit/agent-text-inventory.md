@@ -1,9 +1,9 @@
 # Agent-facing Text Inventory
 
 - Root: `D:\AI coding\vibe-delivery`
-- Files: 34 · Bytes: 178651 · Statements: 1647
-- Roles: {'agent_instruction': 1, 'historical_or_reference': 3, 'reference': 30}
-- Heuristic classes: {'irreducible_judgment': 1066, 'enforceable_by_mechanism': 152, 'duplicate_of_code_or_type': 2, 'historical_or_reference': 427}
+- Files: 35 · Bytes: 181170 · Statements: 1665
+- Roles: {'agent_instruction': 1, 'historical_or_reference': 3, 'reference': 31}
+- Heuristic classes: {'irreducible_judgment': 1079, 'enforceable_by_mechanism': 152, 'duplicate_of_code_or_type': 2, 'historical_or_reference': 432}
 - Policy: Read-only heuristic inventory. No document is deleted or rewritten. Human review + preregistered blind ablation are required before pruning.
 
 ## Files
@@ -11,12 +11,13 @@
 | File | Bytes | Role | Statements | Classification counts |
 |---|---:|---|---:|---|
 | `AGENTS.md` | 5099 | agent_instruction | 56 | {'irreducible_judgment': 43, 'enforceable_by_mechanism': 12, 'duplicate_of_code_or_type': 1} |
-| `CHANGELOG.md` | 32149 | historical_or_reference | 263 | {'historical_or_reference': 263} |
-| `CHECKLIST.md` | 19984 | historical_or_reference | 95 | {'historical_or_reference': 95} |
+| `CHANGELOG.md` | 32647 | historical_or_reference | 267 | {'historical_or_reference': 267} |
+| `CHECKLIST.md` | 20292 | historical_or_reference | 96 | {'historical_or_reference': 96} |
 | `README.md` | 10271 | reference | 43 | {'irreducible_judgment': 37, 'enforceable_by_mechanism': 6} |
 | `REPORT.md` | 6867 | historical_or_reference | 69 | {'historical_or_reference': 69} |
 | `SECURITY.md` | 803 | reference | 7 | {'irreducible_judgment': 4, 'enforceable_by_mechanism': 3} |
 | `docs/ADOPTION-ROADMAP.md` | 4389 | reference | 54 | {'irreducible_judgment': 47, 'enforceable_by_mechanism': 7} |
+| `docs/AGENT-TEXT-ABLATION.md` | 1713 | reference | 13 | {'irreducible_judgment': 13} |
 | `docs/AGENT-TEXT-AUDIT.md` | 1797 | reference | 23 | {'irreducible_judgment': 22, 'enforceable_by_mechanism': 1} |
 | `docs/ARCHITECTURE.md` | 4914 | reference | 33 | {'irreducible_judgment': 28, 'enforceable_by_mechanism': 5} |
 | `docs/AUTONOMY-POLICY.md` | 1441 | reference | 22 | {'irreducible_judgment': 20, 'enforceable_by_mechanism': 2} |
