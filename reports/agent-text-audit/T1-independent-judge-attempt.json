@@ -1,0 +1,13 @@
+{
+  "schema_version": "vibe-delivery-agent-text-ablation-independent-judge-attempt@1.0.0",
+  "task": "T1",
+  "provider": "Codex CLI (custom OpenAI-compatible provider)",
+  "command": "codex exec -s read-only --skip-git-repo-check --color never -o judge_scores_codex.txt -",
+  "status": "failed_no_scores",
+  "errors": [
+    "stream disconnected before completion: stream closed before response.completed",
+    "Reconnecting... 5/5"
+  ],
+  "fallback_judge": "same-model separate-context subagent (pilot only, not independent-model compliant)",
+  "decision": "Do not prune AGENTS/docs based on pilot; independent judge still pending."
+}

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-19 · v2.25.0 · T2 failure-repair ablation pilot + independent-judge attempt
+
+- 执行 T2 失败修复任务的 3×3 隔离运行：9/9 自动化探针通过 70/70；所有最终 diff 字节一致；同模型盲评 29/30，中位 A/B/C = 99/99/99，预注册建议 `prefer_smaller_C`。
+- T1 独立 Codex judge 尝试失败：provider 连续重连后 `stream disconnected before completion`，未产生独立分数；记录于 `reports/agent-text-audit/T1-independent-judge-attempt.json`。
+- 由于独立 judge 仍不可用，**不裁剪 AGENTS/文档**；T1/T2 仅作 pilot evidence。证据在 `reports/agent-text-audit/T1-ablation/` 与 `T2-ablation/`。
+- 站点改善计划和本地优先扫描发现记录在 `D:\AI coding\idea\TODO.md`；本轮未改站点、gate、config 或测试夹具。
+
+
 ## 2026-12-19 · v2.24.0 · T1 ablation pilot result
 
 - 执行 T1 的 3×3 隔离运行：9 个工作副本均通过全部自动化探针（70/70）；A/B/C 中位总分 100/99/99。

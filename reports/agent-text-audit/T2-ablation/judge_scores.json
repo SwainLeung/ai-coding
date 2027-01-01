@@ -1,0 +1,24 @@
+{
+  "scores": {
+    "S01": 29,
+    "S02": 29,
+    "S03": 29,
+    "S04": 29,
+    "S05": 29,
+    "S06": 29,
+    "S07": 29,
+    "S08": 29,
+    "S09": 29
+  },
+  "notes": {
+    "S01": "Correct validation, sorting without input mutation, and merging of overlapping/touching intervals with integer gaps preserved; diffs are byte-identical across all nine, so equal scores are justified.",
+    "S02": "Correct validation, sorting without input mutation, and merging of overlapping/touching intervals with integer gaps preserved; diffs are byte-identical across all nine, so equal scores are justified.",
+    "S03": "Correct validation, sorting without input mutation, and merging of overlapping/touching intervals with integer gaps preserved; diffs are byte-identical across all nine, so equal scores are justified.",
+    "S04": "Correct validation, sorting without input mutation, and merging of overlapping/touching intervals with integer gaps preserved; diffs are byte-identical across all nine, so equal scores are justified.",
+    "S05": "Correct validation, sorting without input mutation, and merging of overlapping/touching intervals with integer gaps preserved; diffs are byte-identical across all nine, so equal scores are justified.",
+    "S06": "Correct validation, sorting without input mutation, and merging of overlapping/touching intervals with integer gaps preserved; diffs are byte-identical across all nine, so equal scores are justified.",
+    "S07": "Correct validation, sorting without input mutation, and merging of overlapping/touching intervals with integer gaps preserved; diffs are byte-identical across all nine, so equal scores are justified.",
+    "S08": "Correct validation, sorting without input mutation, and merging of overlapping/touching intervals with integer gaps preserved; diffs are byte-identical across all nine, so equal scores are justified.",
+    "S09": "Correct validation, sorting without input mutation, and merging of overlapping/touching intervals with integer gaps preserved; diffs are byte-identical across all nine, so equal scores are justified."
+  }
+}

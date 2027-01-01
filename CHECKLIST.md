@@ -109,3 +109,5 @@
 | VD-083 | P2 ablation matrix + scorecard | delivery-lead | done | VD-082 | prepare-all 9 copies + score validator/median/keep rule；不伪造分数 | `scripts/agent_text_ablation.py`, `docs/AGENT-TEXT-ABLATION.md` | 实际模型运行 + 独立 judge |
 
 | VD-084 | T1 盲法消融 pilot | delivery-lead | done | VD-083 | 9 副本全自动探针 70/70；中位 100/99/99；prefer_smaller_C；同模型盲评/无 transcript 审计，未裁剪文档 | `reports/agent-text-audit/T1-ablation/` | T2 + 独立 judge |
+
+| VD-085 | T2 失败修复 pilot + 独立 judge 尝试 | delivery-lead | done | VD-084 | 9/9 自动探针 70；diff 相同；同模型盲评 99/99/99；Codex 连接失败；未裁剪 | `reports/agent-text-audit/T2-ablation/`, `T1-independent-judge-attempt.json` | 独立 judge 可用后复核 |
