@@ -82,13 +82,15 @@
 | VD-076 | 进程内上下文缓存 | delivery-lead | done | VD-075 | load_context_cached 文件哈希+深拷贝；不缓存门禁结果；2 项测试 | `src/vibe_delivery/package.py` | 大仓库再评估磁盘缓存 |
 | VD-077 | 插件准入 lint + policy | delivery-lead | done | VD-076 | 红线/manifest/工具≤3/来源签名/运行时一致性；CI 接入；5 项测试 | `plugins/plugin-policy.json`, `scripts/plugin_admission.py`, `docs/PLUGIN-ADMISSION.md` | 第三方市场/沙箱 |
 
+| VD-078 | 本地 CLI 插件模板/生成器/检查器 | delivery-lead | done | VD-077 | `kind=local-cli`；output_contract；SDD/DDD/BDD/TDD 质量门禁；+4 tests | `templates/local-plugin/`, `scripts/new_plugin.py`, `scripts/local_plugin_check.py`, `docs/LOCAL-PLUGINS.md` | 更多 AI SEO 插件按模板生成 |
+
 ## 当前阻断/风险
 
 - **无阻断**：14/14 门禁通过，`STATUS.status=pass`，`stage=verify`；最新 CI 成功。
 - **试点已关闭**：AI novel 采纳包 9/9、两次真实 TDD（GAP-001/REQ-004）、8 测试/7 变异、CI + Ruleset、回滚演练；历史 6 项 retrofit 已接受为例外。
 - **分支保护已生效**：Ruleset `main-protection`（PR + `candidate-archive / governance` + 禁强推/删除，无绕过角色）。
 - 历史：首轮 MUT-06 存活导致 `blocked`（0.833 < 0.90），已通过补测试关闭；完整记录见 `CHANGELOG.md` 与历史 run 账本。
-- 工具链：800+ 项结构检查 0 失败，93 个测试全绿，治理契约自检 15/15。
+- 工具链：870 项结构检查 0 失败，97 个测试全绿，治理契约自检 15/15。
 
 ## 下一动作
 

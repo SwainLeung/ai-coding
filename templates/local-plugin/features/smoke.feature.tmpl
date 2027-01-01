@@ -1,0 +1,6 @@
+Feature: {{plugin_name}} local plugin
+  Scenario: Deterministic artifact
+    Given input "hello"
+    When I render the plugin
+    Then the artifact is deterministic
+    And the artifact contains "{{plugin_id}}"

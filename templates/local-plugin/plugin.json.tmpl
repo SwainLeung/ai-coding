@@ -1,0 +1,37 @@
+{
+  "id": "{{plugin_id}}",
+  "name": "{{plugin_name}}",
+  "version": "0.1.0",
+  "api_version": 1,
+  "kind": "local-cli",
+  "runtime": "python3",
+  "description": "{{description}}",
+  "entry": "cli.py",
+  "quality_gates": {
+    "sdd": "spec/spec.md",
+    "ddd": "DOMAIN.md",
+    "bdd": "bdd.py --features features",
+    "tdd": "python -m unittest discover -s tests"
+  },
+  "output_contract": {
+    "kind": "static-artifact",
+    "deterministic": true,
+    "site_plugin_required": false,
+    "runtime_calls_host": false
+  },
+  "tools": [
+    {
+      "name": "{{tool_name}}",
+      "description": "Render a deterministic static artifact from a local input file.",
+      "command": "python plugins/{{plugin_id}}/cli.py render --input <input-file> --out <output-file>",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "input": {"type": "string"},
+          "out": {"type": "string"}
+        },
+        "required": ["input"]
+      }
+    }
+  ]
+}

@@ -2,6 +2,15 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-17 · v2.18.0 · 本地 CLI 插件脚手架与质量门禁
+
+- 新增 `templates/local-plugin/`：本地 CLI 插件模板，内置 `kind=local-cli`、`output_contract`、`quality_gates`、`spec/spec.md`、`DOMAIN.md`、`features/*.feature`、`bdd.py`、`tests/test_plugin.py`。
+- 新增 `scripts/new_plugin.py`：dry-run 默认，`--write` 生成插件；id 校验、重复目录拒绝、占位符替换。
+- 新增 `scripts/local_plugin_check.py`：校验 manifest/tools/output contract/质量门禁路径，`--run` 执行 BDD/TDD。
+- `PluginHost.discover()` 识别并跳过 `kind=local-cli`；本地插件不会误入运行时 host；未知 kind 报错。
+- 新增 `docs/LOCAL-PLUGINS.md`，记录 AI SEO Woo Product Modules 实践：本地源、确定性静态片段、DESIGN.md token、SDD/DDD/BDD/TDD、站点不装插件。
+- 测试 93 → **97**（本地插件脚手架、检查器、host 跳过、缺质量门禁拒绝）。
+
 ## 2026-12-17 · v2.17.0 · 插件准入 lint（policy + admission）
 
 - 新增 `plugins/plugin-policy.json`：红线（核心 ids/禁止 provides/工具前缀）、manifest 规则（semver/id/工具上限 3）、来源与签名要求、评分卡（阈值 6）、当前板块判定。

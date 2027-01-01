@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Agent-facing CLI for the {{plugin_name}} local plugin."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import json
+from pathlib import Path
+
+PLUGIN_ID = "{{plugin_id}}"
+
+
+def build_artifact(text: str) -> str:
+    """Replace this with deterministic domain rendering. Keep it pure."""
+    return f'<section data-plugin="{PLUGIN_ID}"><pre>{html.escape(text)}</pre></section>'
+
+
+def _summary(artifact: str, out: str | None) -> dict:
+    payload = {"ok": True, "plugin": PLUGIN_ID, "bytes": len(artifact.encode("utf-8")), "sha256": hashlib.sha256(artifact.encode("utf-8")).hexdigest()}
+    if out:
+        path = Path(out)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(artifact, encoding="utf-8")
+        payload["out"] = str(path)
+    return payload
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(prog=PLUGIN_ID)
+    sub = parser.add_subparsers(dest="command", required=True)
+    status = sub.add_parser("status", help="Report plugin metadata")
+    status.set_defaults(func=lambda a: print(json.dumps({"plugin": PLUGIN_ID, "status": "ready"}, indent=2)))
+    render = sub.add_parser("render", help="Render a deterministic static artifact")
+    render.add_argument("--input", required=True)
+    render.add_argument("--out", default=None)
+    def run_render(args):
+        text = Path(args.input).read_text(encoding="utf-8")
+        print(json.dumps(_summary(build_artifact(text), args.out), ensure_ascii=False, indent=2))
+    render.set_defaults(func=run_render)
+    args = parser.parse_args(argv)
+    args.func(args)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

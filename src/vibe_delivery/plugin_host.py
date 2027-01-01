@@ -139,6 +139,13 @@ class PluginHost:
                     raise PluginError(f"{manifest_path}: missing {key}")
             if int(manifest["api_version"]) != API_VERSION:
                 raise PluginError(f"{manifest['id']}: unsupported api_version {manifest['api_version']}")
+            kind = str(manifest.get("kind") or "runtime")
+            if kind == "local-cli":
+                # Local CLI plugins are Agent-invoked tools with their own quality gates;
+                # they do not participate in the runtime host lifecycle.
+                continue
+            if kind != "runtime":
+                raise PluginError(f"{manifest['id']}: unsupported plugin kind {kind}")
             if manifest["id"] in self.manifests:
                 raise PluginError(f"duplicate plugin id: {manifest['id']}")
             entry = directory / manifest["entry"]
