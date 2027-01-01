@@ -1,10 +1,10 @@
 {
   "schema_version": "vibe-delivery-rollback@1.0.0",
   "project_id": "vibe-delivery",
-  "created_at": "2026-12-31T12:26:06Z",
-  "baseline": "VIBE_DELIVERY-baseline-20261231.zip",
-  "baseline_sha256": "9707d3a1e6515196d74da1bcdd71457695c232dd86d648050372d37e2fe3c1dd",
-  "file_count": 175,
+  "created_at": "2027-01-01T06:23:54Z",
+  "baseline": "VIBE_DELIVERY-baseline-20270101.zip",
+  "baseline_sha256": "87b52fb9c16b92ae9c0d1a8610733129175121ccd8eb4d8eea25bdf3b30facba",
+  "file_count": 178,
   "excluded": [
     "config/*.local.json",
     "reports/audit/**",
@@ -122,7 +122,7 @@
     },
     {
       "path": "src/vibe_delivery/package.py",
-      "sha256": "a4259a1166a0a188cf6bfdd8da37a079e0d16b924bc855401a73180ca22d731e"
+      "sha256": "bc7736a5ab98a3de1347cf435e12fbd60c4d0e18ab68bbe8f2733735c853427b"
     },
     {
       "path": "src/vibe_delivery/plan.py",
@@ -221,6 +221,10 @@
       "sha256": "63193fa1d2af046a4755699f1a3057bf810e679d05e4dd3a5e71f07b66b1c184"
     },
     {
+      "path": "scripts/plugin_admission.py",
+      "sha256": "af359e557b049d364679a3b07614d01f9a593da4f0afd3dc51064fa9f492b8e7"
+    },
+    {
       "path": "scripts/plugin_cli.py",
       "sha256": "f650b0bdf4c6d8dce27d6f59b532dea2824dfac82a29c640cec8177a7c413ea4"
     },
@@ -313,12 +317,16 @@
       "sha256": "1d241dd91f5cc6057cbd94b775c3fc4a4b461be8afc2bfe41b158f6fc20183aa"
     },
     {
+      "path": "tests/test_plugin_admission.py",
+      "sha256": "3911aba8a35e82724986ba0829a22ae2c59ab6cd989cfd79c69ab4ccd387b03b"
+    },
+    {
       "path": "tests/test_plugin_advanced.py",
       "sha256": "79b83984efcf991003d1fb09957b780e32e022d676db21b7f3966acba316646b"
     },
     {
       "path": "tests/test_plugin_host.py",
-      "sha256": "3e4733b89fce3e7d55457666aef7588cc064c07ed8c518c5b337b12732f2e9d9"
+      "sha256": "d9f2e2bcb2f11b71c029fde46b46584a17d7e80af279c6325d41be49a44ee5a1"
     },
     {
       "path": "tests/test_sdd_joint.py",
@@ -342,7 +350,7 @@
     },
     {
       "path": "docs/CI.md",
-      "sha256": "4232e8a567083a6f2e7d44e1c272b128ce676646af3c17eee32caf4c45855927"
+      "sha256": "0012d6d31ec37e14675d77b3f04fb8c8965798dd55fed81295c328b199af2866"
     },
     {
       "path": "docs/ESTIMATION.md",
@@ -354,7 +362,7 @@
     },
     {
       "path": "docs/GATE-PHASES.md",
-      "sha256": "589b0cc46d9b0febe0921acf58d342481cad696b6043a53dcced51e5465aec88"
+      "sha256": "2a41fad45d562043ca2b3a3590c440b557dd90703fc4545a3677d8d99042089a"
     },
     {
       "path": "docs/GATE-POLICY.md",
@@ -393,8 +401,12 @@
       "sha256": "37dc2c94c7bb1a6c4e4466878d7267cedb0eafbf2c707761f30401cf1b805566"
     },
     {
+      "path": "docs/PLUGIN-ADMISSION.md",
+      "sha256": "87028e512fe721d9d8f7b38636ccdf1bfddf3f72a2eafa28a0aafe6b6c0dd82e"
+    },
+    {
       "path": "docs/PLUGIN-ARCHITECTURE.md",
-      "sha256": "c1391a9712b1acf5924a9bd599e1d576a415d9ba7b94a4deb03555ef62f46071"
+      "sha256": "809177be8d173be772390d789f78ed20220fc49baf9f579daed9586b810629eb"
     },
     {
       "path": "docs/SPEC-KIT-ADOPTION.md",
@@ -442,7 +454,7 @@
     },
     {
       "path": "config/plugins.json",
-      "sha256": "e413f960fe82613bed651cb381b3dd1e4c975a675840c48f2834445e97f4b827"
+      "sha256": "630739af4dbc41b880691b87ba2824be8f8ff9dd0b1ad160e984a5a1549cba0d"
     },
     {
       "path": "config/policy.json",
@@ -662,23 +674,23 @@
     },
     {
       "path": "artifacts/VIBE_DELIVERY_方法栈门禁盘点.xlsx",
-      "sha256": "0d346768113601e363fe8406b88f61855a09efa258c8026ada2b98f9c8507a43"
+      "sha256": "461b860931f826028e21d2f5ef16f356faf0f656f1ebdfba50294e0d1a4f2d7a"
     },
     {
       "path": "README.md",
-      "sha256": "2b5ed613ab30e1c0de21c6a0ec5dd7c2752fa5ac977621aa8796679c242f0a21"
+      "sha256": "fcb18b993b66f06f023962b17f2c9cab9ce1c71590066c4e5499c8728588ff3d"
     },
     {
       "path": "AGENTS.md",
-      "sha256": "a0d4eda4088012e1848e14fa256af6cba1be15a57c2c18f988f75dc7b88d841f"
+      "sha256": "8b0e19c5331df8dc88ed96d993eb58097739570a3e0ec67586dacdde3ab7a76d"
     },
     {
       "path": "CHECKLIST.md",
-      "sha256": "ad535fc3164feab31d972a9d99c80e16121b85c09768099ad713566066cd5a9b"
+      "sha256": "970d651215c280ea29ae5e03da7a6f7c269201eeb38e333ba590d79c4ff081da"
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "9d23310155befad48883464a42115d2a875150d57c27fbe4debe5c4c1dba9df4"
+      "sha256": "2c106f01e6b34f345661fffcf2318313b8b486eca6365a9dd513fbf3c3dabfa5"
     },
     {
       "path": "SECURITY.md",
@@ -686,19 +698,19 @@
     },
     {
       "path": "REPORT.md",
-      "sha256": "7bc933063d3386bcf347ac5d48e8630bacadef54d46625af7cd731b03fde4551"
+      "sha256": "3a5cad78a1f75dd02945abd7c2985ff4e0154f867b3723c0704d5b888a73bd39"
     },
     {
       "path": "STATUS.json",
-      "sha256": "76be4c08a0df0e1e2e6736051dda527147fec95b0b44605f22601214cf02c0ee"
+      "sha256": "d6c30acc65aadbd4d40aad2d07b2239a4b4b9815671b44236568a6ad4bc113fc"
     },
     {
       "path": "dashboard.html",
-      "sha256": "d9c2b47aacd1b7799e50abc25a9078cd73598cee84a5e1108968d6bb6d98ed54"
+      "sha256": "f2d4ea7907078f7ff0780abd0ceafedba3035e3b5f71e7f75311f6e7ab441b5f"
     },
     {
       "path": "dashboard.json",
-      "sha256": "15ac19f34b1211d21fa882b53ecd3dc1190f56a4ab156e40ee8f00e5d7df3d9c"
+      "sha256": "71cc4a01c6521696281f1007eaebd046da4a35394fc1731d3ffd92bf9ec11269"
     },
     {
       "path": "pyproject.toml",
@@ -706,14 +718,14 @@
     },
     {
       "path": ".gitignore",
-      "sha256": "503fae55fe3d45ce670166fa082478288c99cde8c833fca22125f786b1ea8a75"
+      "sha256": "b8bd83ac5134a51299cff98c37ae50fca2a3bb180dcbe03b0529b5cf156e028c"
     },
     {
       "path": "data/source/vibecoding-method-stack.md",
       "sha256": "50b90f2a61c6898965e354eed9a83eda039e8e23b2ef697107f538400db70ff3"
     }
   ],
-  "restore": "Expand-Archive rollback/VIBE_DELIVERY-baseline-20261231.zip -DestinationPath . -Force",
+  "restore": "Expand-Archive rollback/VIBE_DELIVERY-baseline-20270101.zip -DestinationPath . -Force",
   "verified": true,
   "note": "恢复后重跑 python scripts/check_project.py 校验账本与工作簿一致。"
 }
