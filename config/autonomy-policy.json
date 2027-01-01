@@ -1,0 +1,10 @@
+{
+  "schema_version": "vibe-delivery-autonomy@1.0.0",
+  "one_way_signals": ["one_way", "one_way_door", "irreversible", "irreversible_change", "destructive", "data_loss", "hard_to_reverse"],
+  "levels": {
+    "human_required": {"human_approval_required": true, "auto_merge_allowed": false, "description": "T2, protected path/signal, or one-way/irreversible change; human approval required."},
+    "gated_assistance": {"human_approval_required": false, "auto_merge_allowed": false, "description": "T1 reversible change: normal gates + independent verification; no automatic merge."},
+    "routine_verified": {"human_approval_required": false, "auto_merge_allowed": false, "description": "T0 reversible docs/format change: routine verification and audit; no automatic merge in this policy."}
+  },
+  "merge_policy": "No automatic merge is granted by this policy. Existing tier/PR/CI rules remain authoritative."
+}

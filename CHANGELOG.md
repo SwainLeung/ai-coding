@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-17 · v2.20.0 · Failure→Rule / Pattern Registry / Verification Adapter / Autonomy Matrix
+
+- A1: 新增 `failure_to_rule.py`：重复失败生成 proposal-only 规则建议；`auto_apply=false`、`requires_human_approval=true`，不改 gate/test/lint/skill/docs。
+- A2: 新增 `pattern_registry.py`：确定性的 pattern registry（observed→candidate）；只观察，不采纳规则。
+- A3: 新增 `verification.py` + `scripts/verify_adapter.py`：通用 command verification adapter，checks/runtime_errors/compare；不硬编码 Playwright 或外部仓库。
+- A5: 新增 `autonomy.py` + `config/autonomy-policy.json` + `scripts/autonomy_check.py`：one-way/irreversible signal 与 autonomy matrix；`auto_merge_allowed=false`，T2/受保护/单向门要求人工审批。
+- 明确未实施 A6/A7/A8，也未启用 dark-factory 自动合并、抽样替代 gate、自动改 gate、自动吸收 transcript、外部 SaaS 核心依赖。
+- 测试 109 → **118**；新增 3 组测试。
+- 文档：`docs/FAILURE-TO-RULE.md`、`docs/VERIFICATION-ADAPTERS.md`、`docs/AUTONOMY-POLICY.md`。
+
+
 ## 2026-12-17 · v2.19.0 · Host-level pipeline 与 hash-bound change policy
 
 - 新增 `src/vibe_delivery/pipeline.py` 与 `scripts/pipeline_cli.py`：DAG、sync/async、线程池、依赖失败 skip、内容哈希缓存、artifact refs/sha256、compact summary、run manifest。

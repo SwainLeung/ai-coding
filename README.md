@@ -14,7 +14,7 @@ owner: vibe-delivery-maintainer
 
 ## 一句话结论
 
-- **工具链与示例变更均已通过**：13 张工作表、14 道门禁、870 项结构检查、109 个单元测试。
+- **工具链与示例变更均已通过**：13 张工作表、14 道门禁、870 项结构检查、118 个单元测试。
 - **门禁先阻断、后修复闭环已验证**：首轮 `CHG-2026-001` 因 MUT-06 存活被判 `blocked`；补“注册 7 天内但已支付”测试后变异分数 6/6 = 1.0，14/14 门禁通过，`STATUS.status=pass`。阻断记录保留在 `CHANGELOG.md` 与历史账本中。
 - 当前**无未关闭项**：AI novel 试点已关闭（两次真实 TDD、CI、Ruleset、回滚演练）；GAP-002 作为历史 retrofit 例外接受（2027-01-31 复核）。
 
@@ -44,7 +44,7 @@ python scripts\build_workbook.py
 # 3) 跑门禁 + 审计工作簿 + 写账本/STATUS/dashboard
 python scripts\audit.py                # 退出码：0 PASS / 1 WARN / 2 FAIL
 
-# 4) 提交前全检（build + audit + 109 tests）
+# 4) 提交前全检（build + audit + 118 tests）
 python scripts\check_project.py
 
 # 5) 变更分级（不改任何文件）
@@ -103,6 +103,16 @@ python scripts\pipeline_cli.py run --pipeline path\to\pipeline.json
 
 # 21) Hash-bound change policy（source map → self-review → approval → apply → verify）
 python scripts\change_policy_check.py --change path\to\CHANGE.json --root .
+
+# 22) Failure→Rule 提案与 Pattern Registry（只提案，不改 gate）
+python scripts\failure_to_rule.py propose --input failures.json --out reports\failure-rule-proposals --registry reports\pattern-registry.json
+python scripts\failure_to_rule.py registry --registry reports\pattern-registry.json --markdown
+
+# 23) 通用 Verification Adapter（tests / e2e / Playwright / health check 由项目包装）
+python scripts\verify_adapter.py --adapter path\to\adapter.json --root . --out reports\verification\unit-tests
+
+# 24) One-way door / Autonomy Matrix（只分类，不自动合并）
+python scripts\autonomy_check.py --manifest path\to\manifest.json
 ```
 
 `audit` 当前返回 **0（PASS）**：14 道门禁全部通过。若未来回归到阻断状态，退出码为 `2`，`STATUS.status=blocked`，并在 `09_问题台账` 给出修复项。
@@ -129,7 +139,7 @@ src/vibe_delivery/
   status.py             STATUS.json / dashboard.json / dashboard.html 投影
   workbook.py           openpyxl 生成器（样式对齐 AI SEO 工作簿规范）
 scripts/                build / audit / check / classify / seal / register
-tests/                  109 个 unittest（分级、门禁、变异、工作簿、账本）
+tests/                  118 个 unittest（分级、门禁、变异、工作簿、账本）
 artifacts/              VIBE_DELIVERY_方法栈门禁盘点.xlsx
 reports/audit/<run-id>/ 不可变账本（JSON + Markdown + 每 Sheet 结果）
 decisions/              T2 变更签核、领域语言、真值固定三份决策记录
