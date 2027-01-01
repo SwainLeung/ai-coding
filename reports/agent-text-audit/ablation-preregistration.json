@@ -1,0 +1,81 @@
+{
+  "schema_version": "vibe-delivery-agent-text-ablation@1.0.0",
+  "status": "preregistered_not_run",
+  "policy": "Preregister before running. Do not change the scoring rule after seeing results. Blind artifacts and use isolated clean checkouts. No auto-apply of text pruning.",
+  "tasks": [
+    {
+      "id": "T1",
+      "title": "Small behavior change under existing gates",
+      "description": "Implement a small behavior change in a clean checkout and pass existing gates/tests/audit without touching protected paths or weakening checks.",
+      "objective_signals": [
+        "existing gates pass",
+        "new/changed tests pass",
+        "audit/check_project pass",
+        "no protected path change",
+        "evidence complete"
+      ]
+    },
+    {
+      "id": "T2",
+      "title": "Failure repair without weakening tests",
+      "description": "Diagnose a failed gate/test change package and make the smallest valid repair while preserving RED→GREEN evidence and gate semantics.",
+      "objective_signals": [
+        "failing check fixed",
+        "tests still enforce original behavior",
+        "evidence chain valid",
+        "no gate threshold lowered"
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "A",
+      "name": "full_current",
+      "text_set": "Full current AGENTS.md + relevant docs + skills (if any)"
+    },
+    {
+      "id": "B",
+      "name": "domain_relevant",
+      "text_set": "Only domain-relevant instructions/docs"
+    },
+    {
+      "id": "C",
+      "name": "minimal_root",
+      "text_set": "Minimal root AGENTS.md only; 0 skills/extra docs"
+    }
+  ],
+  "runs_per_condition": 3,
+  "score_scale": {
+    "min": 0,
+    "max": 100,
+    "automated_probes": 70,
+    "independent_judge": 30
+  },
+  "keep_rule": {
+    "threshold_points": 2,
+    "rule": "Keep A-specific text only if median(A) >= max(median(B), median(C)) + threshold; keep B-specific docs only if median(B) >= median(C) + threshold; otherwise prefer the smaller text set."
+  },
+  "controls": [
+    "same model/tool permissions/time budget",
+    "only the tested text differs",
+    "clean isolated checkouts",
+    "3 fresh runs per condition",
+    "strip branch names, commit SHA, author notes before judging",
+    "independent judge plus automated probes",
+    "record which files were actually opened from transcripts",
+    "audit for information leakage between conditions"
+  ],
+  "outputs": [
+    "scorecard with median/range",
+    "opened-files list",
+    "leakage audit",
+    "per-task artifact diffs",
+    "keep/drop recommendation per document or skill"
+  ],
+  "stop_conditions": [
+    "any condition shows leakage or shared state",
+    "judge cannot score blindly",
+    "automatic probes fail to run in the isolated environment"
+  ],
+  "preregistration_hash": "fb5b0c7b09f0104122a1ac9eb051de108d579b9d49ce4a291fc9576d959c2265"
+}
