@@ -1,0 +1,39 @@
+# -*- coding: utf-8 -*-
+"""TDD tests for {{plugin_name}}."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+import cli  # noqa: E402
+
+
+class PluginTests(unittest.TestCase):
+    def test_build_is_deterministic(self):
+        a = cli.build_artifact("hello")
+        b = cli.build_artifact("hello")
+        self.assertEqual(a, b)
+        self.assertIn("{{plugin_id}}", a)
+        self.assertEqual(hashlib.sha256(a.encode()).hexdigest(), hashlib.sha256(b.encode()).hexdigest())
+
+    def test_cli_render_writes_out(self):
+        with tempfile.TemporaryDirectory() as td:
+            src = Path(td) / "input.txt"; src.write_text("hello", encoding="utf-8")
+            out = Path(td) / "out.html"
+            result = subprocess.run([sys.executable, str(ROOT / "cli.py"), "render", "--input", str(src), "--out", str(out)], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            data = json.loads(result.stdout)
+            self.assertTrue(out.is_file())
+            self.assertEqual(data["sha256"], hashlib.sha256(out.read_bytes()).hexdigest())
+
+
+if __name__ == "__main__":
+    unittest.main()

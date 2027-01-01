@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Minimal executable BDD runner for the {{plugin_name}} local plugin."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT))
+import cli as plugin  # noqa: E402
+
+STEP_DEFS = []
+def step(pattern):
+    def wrap(func):
+        STEP_DEFS.append((re.compile("^" + pattern + "$"), func))
+        return func
+    return wrap
+
+@step(r'input "(.+)"')
+def _(ctx, m):
+    ctx["input"] = m.group(1)
+
+@step(r"I render the plugin")
+def _(ctx, m):
+    ctx["artifact"] = plugin.build_artifact(ctx["input"])
+
+@step(r"the artifact is deterministic")
+def _(ctx, m):
+    assert plugin.build_artifact(ctx["input"]) == ctx["artifact"]
+
+@step(r'the artifact contains "(.+)"')
+def _(ctx, m):
+    assert m.group(1) in ctx["artifact"]
+
+def parse_feature(text):
+    scenarios=[]; current=None
+    for raw in text.splitlines():
+        line=raw.strip()
+        if line.startswith("Scenario:"):
+            current={"name":line.split(":",1)[1].strip(),"steps":[]}; scenarios.append(current)
+        elif current is not None:
+            m=re.match(r"^(Given|When|Then|And)\s+(.+)$", line)
+            if m: current["steps"].append((m.group(1),m.group(2).strip()))
+    return scenarios
+
+def run(paths):
+    results=[]; failures=[]
+    for path in paths:
+        for scenario in parse_feature(path.read_text(encoding="utf-8")):
+            ctx={}; bad=[]
+            for kw,text in scenario["steps"]:
+                for pattern,func in STEP_DEFS:
+                    m=pattern.match(text)
+                    if m:
+                        try: func(ctx,m)
+                        except AssertionError: bad.append(f"{kw} {text}")
+                        break
+                else: bad.append(f"undefined step: {kw} {text}")
+            results.append({"scenario":scenario["name"],"ok":not bad,"failures":bad})
+            failures.extend(bad)
+    return {"scenarios":results,"passed":sum(1 for r in results if r["ok"]),"failed":sum(1 for r in results if not r["ok"]),"status":"pass" if not failures else "fail"}
+
+def main(argv=None):
+    parser=argparse.ArgumentParser(); parser.add_argument("--features", default=str(ROOT/"features")); parser.add_argument("--out", default=str(ROOT/"reports"/"bdd-results.json")); args=parser.parse_args(argv)
+    report=run(sorted(Path(args.features).glob("*.feature")))
+    out=Path(args.out); out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({"passed":report["passed"],"failed":report["failed"],"status":report["status"],"out":str(out)},indent=2))
+    return 0 if report["status"]=="pass" else 1
+
+if __name__ == "__main__":
+    raise SystemExit(main())

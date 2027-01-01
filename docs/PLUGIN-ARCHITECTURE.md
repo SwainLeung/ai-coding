@@ -247,3 +247,14 @@ python scripts\sign_plugin.py --dir plugins\estimator --key-file .\keys\plugin.k
 ## 9. 模型侧检查点工具
 
 `governance` 插件提供 `gate_checkpoint`（`phase=spec|test|verify`，可选 `change`），输出精简 gates/findings，替代模型直接跑全量 `audit`。5 秒内相同 package/config 哈希的重复调用返回 `deduplicated: true`。工具说明与 `AGENTS.md` 共同规定触发时机；真正的 DSH hook 自动触发暂未实现。
+
+## 10. 本地 CLI 插件（local-cli）
+
+除了 `apply(ctx)` 运行时插件，仓库新增了第二种明确类型：**本地 CLI 插件**。它不进入 `PluginHost` 生命周期，由 Agent 直接调用 `cli.py`，适合生成确定性静态产物（例如 AI SEO 页面模块）。
+
+- manifest 使用 `kind: "local-cli"`；`PluginHost.discover()` 会跳过它们，`config/plugins.json` 不应列出它们。
+- 必须有 `output_contract`：`deterministic=true`、`site_plugin_required=false`。
+- 必须声明并可执行 `quality_gates`：SDD / DDD / BDD / TDD。
+- 脚手架：`python scripts\new_plugin.py --id <id> --write`
+- 检查：`python scripts\local_plugin_check.py --plugin plugins\<id> --run`
+- 完整说明与 AI SEO 实践教训见 `docs/LOCAL-PLUGINS.md`。

@@ -82,16 +82,32 @@
 | VD-076 | 进程内上下文缓存 | delivery-lead | done | VD-075 | load_context_cached 文件哈希+深拷贝；不缓存门禁结果；2 项测试 | `src/vibe_delivery/package.py` | 大仓库再评估磁盘缓存 |
 | VD-077 | 插件准入 lint + policy | delivery-lead | done | VD-076 | 红线/manifest/工具≤3/来源签名/运行时一致性；CI 接入；5 项测试 | `plugins/plugin-policy.json`, `scripts/plugin_admission.py`, `docs/PLUGIN-ADMISSION.md` | 第三方市场/沙箱 |
 
+| VD-078 | 本地 CLI 插件模板/生成器/检查器 | delivery-lead | done | VD-077 | `kind=local-cli`；output_contract；SDD/DDD/BDD/TDD 质量门禁；+4 tests | `templates/local-plugin/`, `scripts/new_plugin.py`, `scripts/local_plugin_check.py`, `docs/LOCAL-PLUGINS.md` | 更多 AI SEO 插件按模板生成 |
+
 ## 当前阻断/风险
 
 - **无阻断**：14/14 门禁通过，`STATUS.status=pass`，`stage=verify`；最新 CI 成功。
 - **试点已关闭**：AI novel 采纳包 9/9、两次真实 TDD（GAP-001/REQ-004）、8 测试/7 变异、CI + Ruleset、回滚演练；历史 6 项 retrofit 已接受为例外。
 - **分支保护已生效**：Ruleset `main-protection`（PR + `candidate-archive / governance` + 禁强推/删除，无绕过角色）。
 - 历史：首轮 MUT-06 存活导致 `blocked`（0.833 < 0.90），已通过补测试关闭；完整记录见 `CHANGELOG.md` 与历史 run 账本。
-- 工具链：800+ 项结构检查 0 失败，93 个测试全绿，治理契约自检 15/15。
+- 工具链：870 项结构检查 0 失败，全部测试全绿，治理契约自检 15/15。
 
 ## 下一动作
 
 1. 按需扩面到第二个真实项目：复制 `PILOT-PLAN.md` 流程，目标是与资金/权限相关的 T1/T2 变更。
 2. 所有后续改动走分支 + PR；`main` 直推会被 Ruleset 拒绝。
 3. 治理状态超过 24h 后重跑 `python scripts\check_project.py` 与 `python scripts\governance_check.py`。
+
+| VD-079 | Host pipeline + hash-bound change policy | delivery-lead | done | VD-078 | DAG sync/async/cache/artifact refs/gate；source map→self-review→approval→apply→verify；execution contract + approval hash | `src/vibe_delivery/pipeline.py`, `src/vibe_delivery/change_policy.py`, `docs/PIPELINE-ORCHESTRATOR.md`, `docs/CHANGE-POLICY.md` | 领域 verification adapter |
+
+| VD-080 | Failure→Rule / pattern registry / verification adapter / autonomy matrix | delivery-lead | done | VD-079 | 仅提案不改 gate；registry observed→candidate；通用 command adapter；one-way 矩阵 human_required；auto_merge=false；9 tests | `src/vibe_delivery/failure_to_rule.py`, `pattern_registry.py`, `verification.py`, `autonomy.py`, `docs/FAILURE-TO-RULE.md`, `docs/VERIFICATION-ADAPTERS.md`, `docs/AUTONOMY-POLICY.md` | A6/A7/A8 暂缓；无自动合并 |
+
+| VD-081 | P1 root Agent text reference check | delivery-lead | done | VD-080 | `check_agent_text_refs.py` 接入 check_project + CI；移除手写测试数量；P2 未运行 | `scripts/check_agent_text_refs.py`, `.github/workflows/ci.yml` | 盲法消融尚未执行 |
+
+| VD-082 | P2 ablation condition materializer | delivery-lead | done | VD-081 | A/B/C 新目录复制；源不变；B 领域文档、C minimal AGENTS；test 覆盖 | `src/vibe_delivery/agent_text_ablation.py`, `scripts/agent_text_ablation.py`, `docs/AGENT-TEXT-ABLATION.md` | 3×3 运行与独立 judge |
+
+| VD-083 | P2 ablation matrix + scorecard | delivery-lead | done | VD-082 | prepare-all 9 copies + score validator/median/keep rule；不伪造分数 | `scripts/agent_text_ablation.py`, `docs/AGENT-TEXT-ABLATION.md` | 实际模型运行 + 独立 judge |
+
+| VD-084 | T1 盲法消融 pilot | delivery-lead | done | VD-083 | 9 副本全自动探针 70/70；中位 100/99/99；prefer_smaller_C；同模型盲评/无 transcript 审计，未裁剪文档 | `reports/agent-text-audit/T1-ablation/` | T2 + 独立 judge |
+
+| VD-085 | T2 失败修复 pilot + 独立 judge 尝试 | delivery-lead | done | VD-084 | 9/9 自动探针 70；diff 相同；同模型盲评 99/99/99；Codex 连接失败；未裁剪 | `reports/agent-text-audit/T2-ablation/`, `T1-independent-judge-attempt.json` | 独立 judge 可用后复核 |

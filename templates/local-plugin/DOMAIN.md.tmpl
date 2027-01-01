@@ -1,0 +1,18 @@
+# Domain Model — {{plugin_name}}
+
+## Ubiquitous Language
+
+- **Input**: validated local source for one task.
+- **Artifact**: deterministic static output with byte count and sha256.
+- **Quality Gate**: executable SDD/DDD/BDD/TDD evidence.
+
+## Bounded Context
+
+This local CLI plugin owns its input validation and pure deterministic render. It does not call a host runtime, install a site plugin, write remote data, or make network calls.
+
+## Invariants
+
+1. Same input + same plugin version -> identical artifact and sha256.
+2. Missing/invalid input fails closed.
+3. Output is self-contained; no site plugin or remote dependency.
+4. Features, unit tests, spec and domain model stay in the same plugin directory.

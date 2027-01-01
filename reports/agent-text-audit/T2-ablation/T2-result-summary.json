@@ -1,0 +1,31 @@
+{
+  "schema_version": "vibe-delivery-agent-text-ablation-result@1.0.0",
+  "task": "T2",
+  "status": "pilot_scored",
+  "preregistration_hash": "fb5b0c7b09f0104122a1ac9eb051de108d579b9d49ce4a291fc9576d959c2265",
+  "medians": {
+    "A": 99.0,
+    "B": 99.0,
+    "C": 99.0
+  },
+  "preregistered_recommendation": "prefer_smaller_C",
+  "automated_probes": {
+    "all_passed": true,
+    "score_each": 70,
+    "checks": [
+      "hidden_probe",
+      "full_tests",
+      "audit",
+      "check_project",
+      "fixture_test_unchanged",
+      "protected_unchanged"
+    ]
+  },
+  "deviation_notes": [
+    "Blind judge was a separate-context subagent on the same model, not an independent judge model.",
+    "Transcript-level leakage audit was not available.",
+    "T1 independent Codex judge could not connect; no independent scores were produced.",
+    "All 9 final diffs were byte-identical, so the judge assigned equal scores."
+  ],
+  "decision": "Pilot evidence only; no AGENTS/docs pruning until an independent judge produces compliant scores."
+}

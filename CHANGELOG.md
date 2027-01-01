@@ -1,6 +1,75 @@
 # Changelog
 
+## 2026-12-19 · v2.25.0 · T2 failure-repair ablation pilot + independent-judge attempt
+
+- 执行 T2 失败修复任务的 3×3 隔离运行：9/9 自动化探针通过 70/70；所有最终 diff 字节一致；同模型盲评 29/30，中位 A/B/C = 99/99/99，预注册建议 `prefer_smaller_C`。
+- T1 独立 Codex judge 尝试失败：provider 连续重连后 `stream disconnected before completion`，未产生独立分数；记录于 `reports/agent-text-audit/T1-independent-judge-attempt.json`。
+- 由于独立 judge 仍不可用，**不裁剪 AGENTS/文档**；T1/T2 仅作 pilot evidence。证据在 `reports/agent-text-audit/T1-ablation/` 与 `T2-ablation/`。
+- 站点改善计划和本地优先扫描发现记录在 `D:\AI coding\idea\TODO.md`；本轮未改站点、gate、config 或测试夹具。
+
+
+## 2026-12-19 · v2.24.0 · T1 ablation pilot result
+
+- 执行 T1 的 3×3 隔离运行：9 个工作副本均通过全部自动化探针（70/70）；A/B/C 中位总分 100/99/99。
+- 按预注册 2 分阈值得到 `prefer_smaller_C`，但盲评是同模型独立上下文子 Agent，非独立 judge 模型；transcript 级泄露审计不可用，且仅执行 T1。
+- 因此记为 `pilot_scored`，**未据此删除 AGENTS 或文档**；证据落在 `reports/agent-text-audit/T1-ablation/`。
+- 建议下一步：T2 和/或真正独立 judge 模型确认后再决定裁剪。
+
+
+## 2026-12-19 · v2.23.0 · P2 ablation matrix + scorecard tooling
+
+- `agent_text_ablation.py` 新增 `prepare_all`：一次生成 A/B/C × 3 个隔离工作副本及 `ablations-workspaces.json`。
+- 新增 `score_conditions` + `score` CLI：校验每条件 run 数、计算 median/range、应用预注册 2 分保留规则；不伪造运行/分数，不自动改文本。
+- 新增 `docs/AGENT-TEXT-ABLATION.md` 使用说明与测试。
+- P2 实际 3×3 模型运行与独立 judge 仍未执行（status 保持 preregistered_not_run）。
+
+
+## 2026-12-19 · v2.22.0 · P2 ablation condition materializer
+
+- 新增 `agent_text_ablation.py` + `scripts/agent_text_ablation.py`：生成 A/B/C 隔离条件目录；源 repo 不改；C 使用 minimal AGENTS（仅 irreducible judgment），B 仅保留领域文档；每个条件写 `ablation-condition.json`。
+- 新增 `docs/AGENT-TEXT-ABLATION.md` 与测试；不运行模型/不评分/不宣称消融完成。
+- P2 3×3 运行仍待独立隔离 runner + 独立 judge 条件执行。
+
+
+## 2026-12-19 · v2.21.0 · P1 agent text reference mechanism
+
+- P1: 新增 `scripts/check_agent_text_refs.py`，校验根级 Agent 指令引用的 `scripts/*.py` 路径存在；接入 `check_project.py` 与 CI。
+- P1: 移除 AGENTS/README/REPORT/CHECKLIST 中会漂移的手写测试数量，保留“全部测试必须通过”的可执行事实。
+- P0/A1/A2/A3/A5 保持：inventory/preregistration 只读；failure→rule 仍 proposal-only；无自动合并。
+- 新增 `test_agent_text_refs.py`；测试数量由测试发现结果决定。
+
+
+## 2026-12-17 · v2.20.0 · Failure→Rule / Pattern Registry / Verification Adapter / Autonomy Matrix
+
+- A1: 新增 `failure_to_rule.py`：重复失败生成 proposal-only 规则建议；`auto_apply=false`、`requires_human_approval=true`，不改 gate/test/lint/skill/docs。
+- A2: 新增 `pattern_registry.py`：确定性的 pattern registry（observed→candidate）；只观察，不采纳规则。
+- A3: 新增 `verification.py` + `scripts/verify_adapter.py`：通用 command verification adapter，checks/runtime_errors/compare；不硬编码 Playwright 或外部仓库。
+- A5: 新增 `autonomy.py` + `config/autonomy-policy.json` + `scripts/autonomy_check.py`：one-way/irreversible signal 与 autonomy matrix；`auto_merge_allowed=false`，T2/受保护/单向门要求人工审批。
+- 明确未实施 A6/A7/A8，也未启用 dark-factory 自动合并、抽样替代 gate、自动改 gate、自动吸收 transcript、外部 SaaS 核心依赖。
+- 测试 109 → **118**；新增 3 组测试。
+- 文档：`docs/FAILURE-TO-RULE.md`、`docs/VERIFICATION-ADAPTERS.md`、`docs/AUTONOMY-POLICY.md`。
+
+
+## 2026-12-17 · v2.19.0 · Host-level pipeline 与 hash-bound change policy
+
+- 新增 `src/vibe_delivery/pipeline.py` 与 `scripts/pipeline_cli.py`：DAG、sync/async、线程池、依赖失败 skip、内容哈希缓存、artifact refs/sha256、compact summary、run manifest。
+- 新增 `src/vibe_delivery/change_policy.py` 与 `scripts/change_policy_check.py`：source map → self-review → hash-bound approval → apply/readback → verify 的状态机与证据校验。
+- 本地 CLI 模板新增 `execution` 契约；`local_plugin_check.py` 校验 mode/timeout/approval/mutation 字段并兼容 legacy。
+- `PluginHost` 写工具审批支持 `args_sha256`/`approved_args_sha256` 绑定与可选过期时间，ledger 记录 approval_id 与 review bundle hash。
+- 新增 pipeline/change-policy/approval 测试；独立实现，不依赖其他仓库。
+- 文档：`docs/PIPELINE-ORCHESTRATOR.md`、`docs/CHANGE-POLICY.md`。
+
+
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
+
+## 2026-12-17 · v2.18.0 · 本地 CLI 插件脚手架与质量门禁
+
+- 新增 `templates/local-plugin/`：本地 CLI 插件模板，内置 `kind=local-cli`、`output_contract`、`quality_gates`、`spec/spec.md`、`DOMAIN.md`、`features/*.feature`、`bdd.py`、`tests/test_plugin.py`。
+- 新增 `scripts/new_plugin.py`：dry-run 默认，`--write` 生成插件；id 校验、重复目录拒绝、占位符替换。
+- 新增 `scripts/local_plugin_check.py`：校验 manifest/tools/output contract/质量门禁路径，`--run` 执行 BDD/TDD。
+- `PluginHost.discover()` 识别并跳过 `kind=local-cli`；本地插件不会误入运行时 host；未知 kind 报错。
+- 新增 `docs/LOCAL-PLUGINS.md`，记录 AI SEO Woo Product Modules 实践：本地源、确定性静态片段、DESIGN.md token、SDD/DDD/BDD/TDD、站点不装插件。
+- 测试 93 → **97**（本地插件脚手架、检查器、host 跳过、缺质量门禁拒绝）。
 
 ## 2026-12-17 · v2.17.0 · 插件准入 lint（policy + admission）
 

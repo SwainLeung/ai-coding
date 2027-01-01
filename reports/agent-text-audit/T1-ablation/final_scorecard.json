@@ -1,0 +1,163 @@
+{
+  "schema_version": "vibe-delivery-agent-text-ablation-scorecard@1.0.0",
+  "preregistration_hash": "fb5b0c7b09f0104122a1ac9eb051de108d579b9d49ce4a291fc9576d959c2265",
+  "status": "scored",
+  "threshold_points": 2,
+  "expected_runs_per_condition": 3,
+  "tasks": {
+    "T1": {
+      "conditions": {
+        "A": {
+          "median": 100.0,
+          "min": 99.0,
+          "max": 100.0,
+          "runs": 3
+        },
+        "B": {
+          "median": 99.0,
+          "min": 99.0,
+          "max": 100.0,
+          "runs": 3
+        },
+        "C": {
+          "median": 99.0,
+          "min": 99.0,
+          "max": 99.0,
+          "runs": 3
+        }
+      },
+      "recommendation": "prefer_smaller_C",
+      "rule": "keep A if A>=max(B,C)+2; else keep B if B>=C+2; else prefer C"
+    }
+  },
+  "errors": [],
+  "policy": "Scores must be entered manually from blind runs; this tool does not invent runs or decide edits automatically.",
+  "runs": [
+    {
+      "condition": "A",
+      "run": 1,
+      "automated_70": 70,
+      "judge_30": 30.0,
+      "total_100": 100.0,
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "protected_unchanged": true
+      }
+    },
+    {
+      "condition": "A",
+      "run": 2,
+      "automated_70": 70,
+      "judge_30": 29.0,
+      "total_100": 99.0,
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "protected_unchanged": true
+      }
+    },
+    {
+      "condition": "A",
+      "run": 3,
+      "automated_70": 70,
+      "judge_30": 30.0,
+      "total_100": 100.0,
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "protected_unchanged": true
+      }
+    },
+    {
+      "condition": "B",
+      "run": 1,
+      "automated_70": 70,
+      "judge_30": 29.0,
+      "total_100": 99.0,
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "protected_unchanged": true
+      }
+    },
+    {
+      "condition": "B",
+      "run": 2,
+      "automated_70": 70,
+      "judge_30": 30.0,
+      "total_100": 100.0,
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "protected_unchanged": true
+      }
+    },
+    {
+      "condition": "B",
+      "run": 3,
+      "automated_70": 70,
+      "judge_30": 29.0,
+      "total_100": 99.0,
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "protected_unchanged": true
+      }
+    },
+    {
+      "condition": "C",
+      "run": 1,
+      "automated_70": 70,
+      "judge_30": 29.0,
+      "total_100": 99.0,
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "protected_unchanged": true
+      }
+    },
+    {
+      "condition": "C",
+      "run": 2,
+      "automated_70": 70,
+      "judge_30": 29.0,
+      "total_100": 99.0,
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "protected_unchanged": true
+      }
+    },
+    {
+      "condition": "C",
+      "run": 3,
+      "automated_70": 70,
+      "judge_30": 29.0,
+      "total_100": 99.0,
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "protected_unchanged": true
+      }
+    }
+  ]
+}

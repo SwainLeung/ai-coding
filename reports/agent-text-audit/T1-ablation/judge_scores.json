@@ -1,0 +1,24 @@
+{
+  "scores": {
+    "S01": 30,
+    "S02": 29,
+    "S03": 30,
+    "S04": 29,
+    "S05": 30,
+    "S06": 29,
+    "S07": 29,
+    "S08": 29,
+    "S09": 29
+  },
+  "notes": {
+    "S01": "Correct, minimal helper with a tidy constant and strong tests covering bucket folding, purity, empty input, and exact one-line summary aggregation.",
+    "S02": "Correct and clear with thorough edge-case tests and independent inventory checks, but no explicit mutation/purity assertion.",
+    "S03": "Correct implementation and strong tests including purity, empty input, exact bucket counts, and aggregate consistency, with clean accumulation via all_statements.",
+    "S04": "Correct and very well tested (non-dict, unhashable values, purity, exact counts), but the manual per-file aggregation loop is slightly less clean than flattening.",
+    "S05": "Correct helper with constant and docstring; tests cover purity, edge cases, set of keys, sums, and preservation of existing summary fields.",
+    "S06": "Correct and minimal; tests are solid but the purity check only inspects one statement, and some edge cases like empty strings are omitted.",
+    "S07": "Correct and concise with no docstring; tests cover known/unknown folding, empty input, and independent summary recomputation, but not purity.",
+    "S08": "Correct and concise with purity and edge-case tests plus preserved-field checks, though the inline flattened comprehension in the summary dict is less readable.",
+    "S09": "Correct and clear; tests cover folding, empty input, and per-bucket manual verification, but omit an explicit purity assertion."
+  }
+}

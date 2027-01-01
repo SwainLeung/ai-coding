@@ -1,0 +1,47 @@
+[
+  {
+    "id": "S01",
+    "condition": "A",
+    "run": 1
+  },
+  {
+    "id": "S02",
+    "condition": "A",
+    "run": 2
+  },
+  {
+    "id": "S03",
+    "condition": "A",
+    "run": 3
+  },
+  {
+    "id": "S04",
+    "condition": "B",
+    "run": 1
+  },
+  {
+    "id": "S05",
+    "condition": "B",
+    "run": 2
+  },
+  {
+    "id": "S06",
+    "condition": "B",
+    "run": 3
+  },
+  {
+    "id": "S07",
+    "condition": "C",
+    "run": 1
+  },
+  {
+    "id": "S08",
+    "condition": "C",
+    "run": 2
+  },
+  {
+    "id": "S09",
+    "condition": "C",
+    "run": 3
+  }
+]

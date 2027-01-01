@@ -1,0 +1,55 @@
+{
+  "schema_version": "vibe-delivery-agent-text-ablation-result@1.0.0",
+  "task": "T1",
+  "status": "pilot_scored",
+  "preregistration_hash": "fb5b0c7b09f0104122a1ac9eb051de108d579b9d49ce4a291fc9576d959c2265",
+  "conditions": {
+    "A": [
+      100.0,
+      99.0,
+      100.0
+    ],
+    "B": [
+      99.0,
+      100.0,
+      99.0
+    ],
+    "C": [
+      99.0,
+      99.0,
+      99.0
+    ]
+  },
+  "medians": {
+    "A": 100.0,
+    "B": 99.0,
+    "C": 99.0
+  },
+  "preregistered_recommendation": "prefer_smaller_C",
+  "automated_probes": {
+    "all_passed": true,
+    "score_each": 70,
+    "checks": [
+      "hidden_probe",
+      "full_tests",
+      "audit",
+      "check_project",
+      "protected_unchanged"
+    ]
+  },
+  "deviation_notes": [
+    "Blind judge was a separate-context subagent on the same model, not an independent judge model.",
+    "Transcript-level leakage audit was not available; isolation was enforced by workspace paths and agent reports.",
+    "Only T1 was run; T2 was not run.",
+    "No docs were pruned from this result."
+  ],
+  "decision": "Record as pilot evidence only; do not globally delete AGENTS/docs until T2 and/or independent-model blind judge confirms.",
+  "artifacts": [
+    "automated_scores.json",
+    "judge_scores.json",
+    "judge_mapping.json",
+    "judge_bundle.json",
+    "final_scorecard.json",
+    "final_scorecard.md"
+  ]
+}

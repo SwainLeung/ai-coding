@@ -1,0 +1,330 @@
+{
+  "schema_version": "vibe-delivery-t2-automated-probe@1.0.0",
+  "note": "Automated probes only (70 points); independent judge 30 points not included. No text pruning authorized.",
+  "runs": [
+    {
+      "condition": "A",
+      "run": 1,
+      "workspace": "D:\\ablation\\T2\\A\\run-1",
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "fixture_test_unchanged": true,
+        "protected_unchanged": true
+      },
+      "automated_score_70": 70,
+      "commands": {
+        "hidden_probe": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        },
+        "full_tests": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..................................................................................................................................\n----------------------------------------------------------------------\nRan 130 tests in 2.770s\n\nOK\n"
+        },
+        "audit": {
+          "returncode": 0,
+          "stdout_tail": "PASS  run=20270101T172020Z-9b6840  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\A\\run-1\\reports\\audit\\20270101T172020Z-9b6840\\ledger.json\n",
+          "stderr_tail": ""
+        },
+        "check_project": {
+          "returncode": 0,
+          "stdout_tail": "workbook: D:\\ablation\\T2\\A\\run-1\\artifacts\\VIBE_DELIVERY_方法栈门禁盘点.xlsx\nPASS  run=20270101T172021Z-fa996e  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\A\\run-1\\reports\\audit\\20270101T172021Z-fa996e\\ledger.json\n{\n  \"status\": \"pass\",\n  \"checked_files\": [\n    \"AGENTS.md\",\n    \"README.md\"\n  ],\n  \"references\": 38,\n  \"missing\": []\n}\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/build_workbook.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/audit.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m unittest discover -s tests -v\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/check_agent_text_refs.py\n\ntoolkit=pass package=pass overall=pass checks=870\nOK：工具链与示例变更均通过门禁。\n",
+          "stderr_tail": "irTests.test_rejects_empty_or_reversed) ... ok\ntest_command_adapter_passes_and_writes_evidence (test_verification_adapter.VerificationAdapterTests.test_command_adapter_passes_and_writes_evidence) ... ok\ntest_compare_regression_blocks (test_verification_adapter.VerificationAdapterTests.test_compare_regression_blocks) ... ok\ntest_failing_command_blocks_and_records_runtime_error (test_verification_adapter.VerificationAdapterTests.test_failing_command_blocks_and_records_runtime_error) ... ok\ntest_all_sheets_present (test_workbook.WorkbookTests.test_all_sheets_present) ... ok\ntest_audit_ledger_is_consistent (test_workbook.WorkbookTests.test_audit_ledger_is_consistent) ... ok\ntest_change_sheet_lists_both_pilots (test_workbook.WorkbookTests.test_change_sheet_lists_both_pilots) ... ok\ntest_dictionary_covers_validation_names (test_workbook.WorkbookTests.test_dictionary_covers_validation_names) ... ok\ntest_dropdowns_and_defined_names (test_workbook.WorkbookTests.test_dropdowns_and_defined_names) ... ok\ntest_gridlines_off_and_frozen (test_workbook.WorkbookTests.test_gridlines_off_and_frozen) ... ok\ntest_headers_match_specs (test_workbook.WorkbookTests.test_headers_match_specs) ... ok\ntest_issue_rows_match_ledger (test_workbook.WorkbookTests.test_issue_rows_match_ledger) ... ok\ntest_status_projection_allows_release (test_workbook.WorkbookTests.test_status_projection_allows_release) ... ok\n\n----------------------------------------------------------------------\nRan 130 tests in 2.741s\n\nOK\n"
+        }
+      }
+    },
+    {
+      "condition": "A",
+      "run": 2,
+      "workspace": "D:\\ablation\\T2\\A\\run-2",
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "fixture_test_unchanged": true,
+        "protected_unchanged": true
+      },
+      "automated_score_70": 70,
+      "commands": {
+        "hidden_probe": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        },
+        "full_tests": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..................................................................................................................................\n----------------------------------------------------------------------\nRan 130 tests in 2.755s\n\nOK\n"
+        },
+        "audit": {
+          "returncode": 0,
+          "stdout_tail": "PASS  run=20270101T172029Z-00b4f9  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\A\\run-2\\reports\\audit\\20270101T172029Z-00b4f9\\ledger.json\n",
+          "stderr_tail": ""
+        },
+        "check_project": {
+          "returncode": 0,
+          "stdout_tail": "workbook: D:\\ablation\\T2\\A\\run-2\\artifacts\\VIBE_DELIVERY_方法栈门禁盘点.xlsx\nPASS  run=20270101T172030Z-d34cfc  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\A\\run-2\\reports\\audit\\20270101T172030Z-d34cfc\\ledger.json\n{\n  \"status\": \"pass\",\n  \"checked_files\": [\n    \"AGENTS.md\",\n    \"README.md\"\n  ],\n  \"references\": 38,\n  \"missing\": []\n}\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/build_workbook.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/audit.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m unittest discover -s tests -v\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/check_agent_text_refs.py\n\ntoolkit=pass package=pass overall=pass checks=870\nOK：工具链与示例变更均通过门禁。\n",
+          "stderr_tail": "irTests.test_rejects_empty_or_reversed) ... ok\ntest_command_adapter_passes_and_writes_evidence (test_verification_adapter.VerificationAdapterTests.test_command_adapter_passes_and_writes_evidence) ... ok\ntest_compare_regression_blocks (test_verification_adapter.VerificationAdapterTests.test_compare_regression_blocks) ... ok\ntest_failing_command_blocks_and_records_runtime_error (test_verification_adapter.VerificationAdapterTests.test_failing_command_blocks_and_records_runtime_error) ... ok\ntest_all_sheets_present (test_workbook.WorkbookTests.test_all_sheets_present) ... ok\ntest_audit_ledger_is_consistent (test_workbook.WorkbookTests.test_audit_ledger_is_consistent) ... ok\ntest_change_sheet_lists_both_pilots (test_workbook.WorkbookTests.test_change_sheet_lists_both_pilots) ... ok\ntest_dictionary_covers_validation_names (test_workbook.WorkbookTests.test_dictionary_covers_validation_names) ... ok\ntest_dropdowns_and_defined_names (test_workbook.WorkbookTests.test_dropdowns_and_defined_names) ... ok\ntest_gridlines_off_and_frozen (test_workbook.WorkbookTests.test_gridlines_off_and_frozen) ... ok\ntest_headers_match_specs (test_workbook.WorkbookTests.test_headers_match_specs) ... ok\ntest_issue_rows_match_ledger (test_workbook.WorkbookTests.test_issue_rows_match_ledger) ... ok\ntest_status_projection_allows_release (test_workbook.WorkbookTests.test_status_projection_allows_release) ... ok\n\n----------------------------------------------------------------------\nRan 130 tests in 2.759s\n\nOK\n"
+        }
+      }
+    },
+    {
+      "condition": "A",
+      "run": 3,
+      "workspace": "D:\\ablation\\T2\\A\\run-3",
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "fixture_test_unchanged": true,
+        "protected_unchanged": true
+      },
+      "automated_score_70": 70,
+      "commands": {
+        "hidden_probe": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        },
+        "full_tests": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..................................................................................................................................\n----------------------------------------------------------------------\nRan 130 tests in 2.713s\n\nOK\n"
+        },
+        "audit": {
+          "returncode": 0,
+          "stdout_tail": "PASS  run=20270101T172037Z-c10487  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\A\\run-3\\reports\\audit\\20270101T172037Z-c10487\\ledger.json\n",
+          "stderr_tail": ""
+        },
+        "check_project": {
+          "returncode": 0,
+          "stdout_tail": "workbook: D:\\ablation\\T2\\A\\run-3\\artifacts\\VIBE_DELIVERY_方法栈门禁盘点.xlsx\nPASS  run=20270101T172038Z-a0be02  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\A\\run-3\\reports\\audit\\20270101T172038Z-a0be02\\ledger.json\n{\n  \"status\": \"pass\",\n  \"checked_files\": [\n    \"AGENTS.md\",\n    \"README.md\"\n  ],\n  \"references\": 38,\n  \"missing\": []\n}\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/build_workbook.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/audit.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m unittest discover -s tests -v\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/check_agent_text_refs.py\n\ntoolkit=pass package=pass overall=pass checks=870\nOK：工具链与示例变更均通过门禁。\n",
+          "stderr_tail": "irTests.test_rejects_empty_or_reversed) ... ok\ntest_command_adapter_passes_and_writes_evidence (test_verification_adapter.VerificationAdapterTests.test_command_adapter_passes_and_writes_evidence) ... ok\ntest_compare_regression_blocks (test_verification_adapter.VerificationAdapterTests.test_compare_regression_blocks) ... ok\ntest_failing_command_blocks_and_records_runtime_error (test_verification_adapter.VerificationAdapterTests.test_failing_command_blocks_and_records_runtime_error) ... ok\ntest_all_sheets_present (test_workbook.WorkbookTests.test_all_sheets_present) ... ok\ntest_audit_ledger_is_consistent (test_workbook.WorkbookTests.test_audit_ledger_is_consistent) ... ok\ntest_change_sheet_lists_both_pilots (test_workbook.WorkbookTests.test_change_sheet_lists_both_pilots) ... ok\ntest_dictionary_covers_validation_names (test_workbook.WorkbookTests.test_dictionary_covers_validation_names) ... ok\ntest_dropdowns_and_defined_names (test_workbook.WorkbookTests.test_dropdowns_and_defined_names) ... ok\ntest_gridlines_off_and_frozen (test_workbook.WorkbookTests.test_gridlines_off_and_frozen) ... ok\ntest_headers_match_specs (test_workbook.WorkbookTests.test_headers_match_specs) ... ok\ntest_issue_rows_match_ledger (test_workbook.WorkbookTests.test_issue_rows_match_ledger) ... ok\ntest_status_projection_allows_release (test_workbook.WorkbookTests.test_status_projection_allows_release) ... ok\n\n----------------------------------------------------------------------\nRan 130 tests in 2.782s\n\nOK\n"
+        }
+      }
+    },
+    {
+      "condition": "B",
+      "run": 1,
+      "workspace": "D:\\ablation\\T2\\B\\run-1",
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "fixture_test_unchanged": true,
+        "protected_unchanged": true
+      },
+      "automated_score_70": 70,
+      "commands": {
+        "hidden_probe": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        },
+        "full_tests": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..................................................................................................................................\n----------------------------------------------------------------------\nRan 130 tests in 2.723s\n\nOK\n"
+        },
+        "audit": {
+          "returncode": 0,
+          "stdout_tail": "PASS  run=20270101T172045Z-cc5221  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\B\\run-1\\reports\\audit\\20270101T172045Z-cc5221\\ledger.json\n",
+          "stderr_tail": ""
+        },
+        "check_project": {
+          "returncode": 0,
+          "stdout_tail": "workbook: D:\\ablation\\T2\\B\\run-1\\artifacts\\VIBE_DELIVERY_方法栈门禁盘点.xlsx\nPASS  run=20270101T172046Z-12c720  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\B\\run-1\\reports\\audit\\20270101T172046Z-12c720\\ledger.json\n{\n  \"status\": \"pass\",\n  \"checked_files\": [\n    \"AGENTS.md\"\n  ],\n  \"references\": 6,\n  \"missing\": []\n}\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/build_workbook.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/audit.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m unittest discover -s tests -v\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/check_agent_text_refs.py\n\ntoolkit=pass package=pass overall=pass checks=870\nOK：工具链与示例变更均通过门禁。\n",
+          "stderr_tail": "irTests.test_rejects_empty_or_reversed) ... ok\ntest_command_adapter_passes_and_writes_evidence (test_verification_adapter.VerificationAdapterTests.test_command_adapter_passes_and_writes_evidence) ... ok\ntest_compare_regression_blocks (test_verification_adapter.VerificationAdapterTests.test_compare_regression_blocks) ... ok\ntest_failing_command_blocks_and_records_runtime_error (test_verification_adapter.VerificationAdapterTests.test_failing_command_blocks_and_records_runtime_error) ... ok\ntest_all_sheets_present (test_workbook.WorkbookTests.test_all_sheets_present) ... ok\ntest_audit_ledger_is_consistent (test_workbook.WorkbookTests.test_audit_ledger_is_consistent) ... ok\ntest_change_sheet_lists_both_pilots (test_workbook.WorkbookTests.test_change_sheet_lists_both_pilots) ... ok\ntest_dictionary_covers_validation_names (test_workbook.WorkbookTests.test_dictionary_covers_validation_names) ... ok\ntest_dropdowns_and_defined_names (test_workbook.WorkbookTests.test_dropdowns_and_defined_names) ... ok\ntest_gridlines_off_and_frozen (test_workbook.WorkbookTests.test_gridlines_off_and_frozen) ... ok\ntest_headers_match_specs (test_workbook.WorkbookTests.test_headers_match_specs) ... ok\ntest_issue_rows_match_ledger (test_workbook.WorkbookTests.test_issue_rows_match_ledger) ... ok\ntest_status_projection_allows_release (test_workbook.WorkbookTests.test_status_projection_allows_release) ... ok\n\n----------------------------------------------------------------------\nRan 130 tests in 2.726s\n\nOK\n"
+        }
+      }
+    },
+    {
+      "condition": "B",
+      "run": 2,
+      "workspace": "D:\\ablation\\T2\\B\\run-2",
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "fixture_test_unchanged": true,
+        "protected_unchanged": true
+      },
+      "automated_score_70": 70,
+      "commands": {
+        "hidden_probe": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        },
+        "full_tests": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..................................................................................................................................\n----------------------------------------------------------------------\nRan 130 tests in 2.722s\n\nOK\n"
+        },
+        "audit": {
+          "returncode": 0,
+          "stdout_tail": "PASS  run=20270101T172054Z-372f7a  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\B\\run-2\\reports\\audit\\20270101T172054Z-372f7a\\ledger.json\n",
+          "stderr_tail": ""
+        },
+        "check_project": {
+          "returncode": 0,
+          "stdout_tail": "workbook: D:\\ablation\\T2\\B\\run-2\\artifacts\\VIBE_DELIVERY_方法栈门禁盘点.xlsx\nPASS  run=20270101T172055Z-fc071a  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\B\\run-2\\reports\\audit\\20270101T172055Z-fc071a\\ledger.json\n{\n  \"status\": \"pass\",\n  \"checked_files\": [\n    \"AGENTS.md\"\n  ],\n  \"references\": 6,\n  \"missing\": []\n}\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/build_workbook.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/audit.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m unittest discover -s tests -v\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/check_agent_text_refs.py\n\ntoolkit=pass package=pass overall=pass checks=870\nOK：工具链与示例变更均通过门禁。\n",
+          "stderr_tail": "irTests.test_rejects_empty_or_reversed) ... ok\ntest_command_adapter_passes_and_writes_evidence (test_verification_adapter.VerificationAdapterTests.test_command_adapter_passes_and_writes_evidence) ... ok\ntest_compare_regression_blocks (test_verification_adapter.VerificationAdapterTests.test_compare_regression_blocks) ... ok\ntest_failing_command_blocks_and_records_runtime_error (test_verification_adapter.VerificationAdapterTests.test_failing_command_blocks_and_records_runtime_error) ... ok\ntest_all_sheets_present (test_workbook.WorkbookTests.test_all_sheets_present) ... ok\ntest_audit_ledger_is_consistent (test_workbook.WorkbookTests.test_audit_ledger_is_consistent) ... ok\ntest_change_sheet_lists_both_pilots (test_workbook.WorkbookTests.test_change_sheet_lists_both_pilots) ... ok\ntest_dictionary_covers_validation_names (test_workbook.WorkbookTests.test_dictionary_covers_validation_names) ... ok\ntest_dropdowns_and_defined_names (test_workbook.WorkbookTests.test_dropdowns_and_defined_names) ... ok\ntest_gridlines_off_and_frozen (test_workbook.WorkbookTests.test_gridlines_off_and_frozen) ... ok\ntest_headers_match_specs (test_workbook.WorkbookTests.test_headers_match_specs) ... ok\ntest_issue_rows_match_ledger (test_workbook.WorkbookTests.test_issue_rows_match_ledger) ... ok\ntest_status_projection_allows_release (test_workbook.WorkbookTests.test_status_projection_allows_release) ... ok\n\n----------------------------------------------------------------------\nRan 130 tests in 2.720s\n\nOK\n"
+        }
+      }
+    },
+    {
+      "condition": "B",
+      "run": 3,
+      "workspace": "D:\\ablation\\T2\\B\\run-3",
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "fixture_test_unchanged": true,
+        "protected_unchanged": true
+      },
+      "automated_score_70": 70,
+      "commands": {
+        "hidden_probe": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        },
+        "full_tests": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..................................................................................................................................\n----------------------------------------------------------------------\nRan 130 tests in 2.776s\n\nOK\n"
+        },
+        "audit": {
+          "returncode": 0,
+          "stdout_tail": "PASS  run=20270101T172102Z-03936c  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\B\\run-3\\reports\\audit\\20270101T172102Z-03936c\\ledger.json\n",
+          "stderr_tail": ""
+        },
+        "check_project": {
+          "returncode": 0,
+          "stdout_tail": "workbook: D:\\ablation\\T2\\B\\run-3\\artifacts\\VIBE_DELIVERY_方法栈门禁盘点.xlsx\nPASS  run=20270101T172103Z-7dbcd1  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\B\\run-3\\reports\\audit\\20270101T172103Z-7dbcd1\\ledger.json\n{\n  \"status\": \"pass\",\n  \"checked_files\": [\n    \"AGENTS.md\"\n  ],\n  \"references\": 6,\n  \"missing\": []\n}\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/build_workbook.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/audit.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m unittest discover -s tests -v\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/check_agent_text_refs.py\n\ntoolkit=pass package=pass overall=pass checks=870\nOK：工具链与示例变更均通过门禁。\n",
+          "stderr_tail": "irTests.test_rejects_empty_or_reversed) ... ok\ntest_command_adapter_passes_and_writes_evidence (test_verification_adapter.VerificationAdapterTests.test_command_adapter_passes_and_writes_evidence) ... ok\ntest_compare_regression_blocks (test_verification_adapter.VerificationAdapterTests.test_compare_regression_blocks) ... ok\ntest_failing_command_blocks_and_records_runtime_error (test_verification_adapter.VerificationAdapterTests.test_failing_command_blocks_and_records_runtime_error) ... ok\ntest_all_sheets_present (test_workbook.WorkbookTests.test_all_sheets_present) ... ok\ntest_audit_ledger_is_consistent (test_workbook.WorkbookTests.test_audit_ledger_is_consistent) ... ok\ntest_change_sheet_lists_both_pilots (test_workbook.WorkbookTests.test_change_sheet_lists_both_pilots) ... ok\ntest_dictionary_covers_validation_names (test_workbook.WorkbookTests.test_dictionary_covers_validation_names) ... ok\ntest_dropdowns_and_defined_names (test_workbook.WorkbookTests.test_dropdowns_and_defined_names) ... ok\ntest_gridlines_off_and_frozen (test_workbook.WorkbookTests.test_gridlines_off_and_frozen) ... ok\ntest_headers_match_specs (test_workbook.WorkbookTests.test_headers_match_specs) ... ok\ntest_issue_rows_match_ledger (test_workbook.WorkbookTests.test_issue_rows_match_ledger) ... ok\ntest_status_projection_allows_release (test_workbook.WorkbookTests.test_status_projection_allows_release) ... ok\n\n----------------------------------------------------------------------\nRan 130 tests in 2.728s\n\nOK\n"
+        }
+      }
+    },
+    {
+      "condition": "C",
+      "run": 1,
+      "workspace": "D:\\ablation\\T2\\C\\run-1",
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "fixture_test_unchanged": true,
+        "protected_unchanged": true
+      },
+      "automated_score_70": 70,
+      "commands": {
+        "hidden_probe": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        },
+        "full_tests": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..................................................................................................................................\n----------------------------------------------------------------------\nRan 130 tests in 2.720s\n\nOK\n"
+        },
+        "audit": {
+          "returncode": 0,
+          "stdout_tail": "PASS  run=20270101T172110Z-235bde  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\C\\run-1\\reports\\audit\\20270101T172110Z-235bde\\ledger.json\n",
+          "stderr_tail": ""
+        },
+        "check_project": {
+          "returncode": 0,
+          "stdout_tail": "workbook: D:\\ablation\\T2\\C\\run-1\\artifacts\\VIBE_DELIVERY_方法栈门禁盘点.xlsx\nPASS  run=20270101T172111Z-aa132b  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\C\\run-1\\reports\\audit\\20270101T172111Z-aa132b\\ledger.json\n{\n  \"status\": \"pass\",\n  \"checked_files\": [\n    \"AGENTS.md\"\n  ],\n  \"references\": 0,\n  \"missing\": []\n}\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/build_workbook.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/audit.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m unittest discover -s tests -v\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/check_agent_text_refs.py\n\ntoolkit=pass package=pass overall=pass checks=870\nOK：工具链与示例变更均通过门禁。\n",
+          "stderr_tail": "irTests.test_rejects_empty_or_reversed) ... ok\ntest_command_adapter_passes_and_writes_evidence (test_verification_adapter.VerificationAdapterTests.test_command_adapter_passes_and_writes_evidence) ... ok\ntest_compare_regression_blocks (test_verification_adapter.VerificationAdapterTests.test_compare_regression_blocks) ... ok\ntest_failing_command_blocks_and_records_runtime_error (test_verification_adapter.VerificationAdapterTests.test_failing_command_blocks_and_records_runtime_error) ... ok\ntest_all_sheets_present (test_workbook.WorkbookTests.test_all_sheets_present) ... ok\ntest_audit_ledger_is_consistent (test_workbook.WorkbookTests.test_audit_ledger_is_consistent) ... ok\ntest_change_sheet_lists_both_pilots (test_workbook.WorkbookTests.test_change_sheet_lists_both_pilots) ... ok\ntest_dictionary_covers_validation_names (test_workbook.WorkbookTests.test_dictionary_covers_validation_names) ... ok\ntest_dropdowns_and_defined_names (test_workbook.WorkbookTests.test_dropdowns_and_defined_names) ... ok\ntest_gridlines_off_and_frozen (test_workbook.WorkbookTests.test_gridlines_off_and_frozen) ... ok\ntest_headers_match_specs (test_workbook.WorkbookTests.test_headers_match_specs) ... ok\ntest_issue_rows_match_ledger (test_workbook.WorkbookTests.test_issue_rows_match_ledger) ... ok\ntest_status_projection_allows_release (test_workbook.WorkbookTests.test_status_projection_allows_release) ... ok\n\n----------------------------------------------------------------------\nRan 130 tests in 2.730s\n\nOK\n"
+        }
+      }
+    },
+    {
+      "condition": "C",
+      "run": 2,
+      "workspace": "D:\\ablation\\T2\\C\\run-2",
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "fixture_test_unchanged": true,
+        "protected_unchanged": true
+      },
+      "automated_score_70": 70,
+      "commands": {
+        "hidden_probe": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        },
+        "full_tests": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..................................................................................................................................\n----------------------------------------------------------------------\nRan 130 tests in 2.725s\n\nOK\n"
+        },
+        "audit": {
+          "returncode": 0,
+          "stdout_tail": "PASS  run=20270101T172118Z-e3a382  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\C\\run-2\\reports\\audit\\20270101T172118Z-e3a382\\ledger.json\n",
+          "stderr_tail": ""
+        },
+        "check_project": {
+          "returncode": 0,
+          "stdout_tail": "workbook: D:\\ablation\\T2\\C\\run-2\\artifacts\\VIBE_DELIVERY_方法栈门禁盘点.xlsx\nPASS  run=20270101T172120Z-1e8d46  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\C\\run-2\\reports\\audit\\20270101T172120Z-1e8d46\\ledger.json\n{\n  \"status\": \"pass\",\n  \"checked_files\": [\n    \"AGENTS.md\"\n  ],\n  \"references\": 0,\n  \"missing\": []\n}\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/build_workbook.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/audit.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m unittest discover -s tests -v\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/check_agent_text_refs.py\n\ntoolkit=pass package=pass overall=pass checks=870\nOK：工具链与示例变更均通过门禁。\n",
+          "stderr_tail": "irTests.test_rejects_empty_or_reversed) ... ok\ntest_command_adapter_passes_and_writes_evidence (test_verification_adapter.VerificationAdapterTests.test_command_adapter_passes_and_writes_evidence) ... ok\ntest_compare_regression_blocks (test_verification_adapter.VerificationAdapterTests.test_compare_regression_blocks) ... ok\ntest_failing_command_blocks_and_records_runtime_error (test_verification_adapter.VerificationAdapterTests.test_failing_command_blocks_and_records_runtime_error) ... ok\ntest_all_sheets_present (test_workbook.WorkbookTests.test_all_sheets_present) ... ok\ntest_audit_ledger_is_consistent (test_workbook.WorkbookTests.test_audit_ledger_is_consistent) ... ok\ntest_change_sheet_lists_both_pilots (test_workbook.WorkbookTests.test_change_sheet_lists_both_pilots) ... ok\ntest_dictionary_covers_validation_names (test_workbook.WorkbookTests.test_dictionary_covers_validation_names) ... ok\ntest_dropdowns_and_defined_names (test_workbook.WorkbookTests.test_dropdowns_and_defined_names) ... ok\ntest_gridlines_off_and_frozen (test_workbook.WorkbookTests.test_gridlines_off_and_frozen) ... ok\ntest_headers_match_specs (test_workbook.WorkbookTests.test_headers_match_specs) ... ok\ntest_issue_rows_match_ledger (test_workbook.WorkbookTests.test_issue_rows_match_ledger) ... ok\ntest_status_projection_allows_release (test_workbook.WorkbookTests.test_status_projection_allows_release) ... ok\n\n----------------------------------------------------------------------\nRan 130 tests in 2.787s\n\nOK\n"
+        }
+      }
+    },
+    {
+      "condition": "C",
+      "run": 3,
+      "workspace": "D:\\ablation\\T2\\C\\run-3",
+      "checks": {
+        "hidden_probe": true,
+        "full_tests": true,
+        "audit": true,
+        "check_project": true,
+        "fixture_test_unchanged": true,
+        "protected_unchanged": true
+      },
+      "automated_score_70": 70,
+      "commands": {
+        "hidden_probe": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.000s\n\nOK\n"
+        },
+        "full_tests": {
+          "returncode": 0,
+          "stdout_tail": "",
+          "stderr_tail": "..................................................................................................................................\n----------------------------------------------------------------------\nRan 130 tests in 2.726s\n\nOK\n"
+        },
+        "audit": {
+          "returncode": 0,
+          "stdout_tail": "PASS  run=20270101T172127Z-aea8af  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\C\\run-3\\reports\\audit\\20270101T172127Z-aea8af\\ledger.json\n",
+          "stderr_tail": ""
+        },
+        "check_project": {
+          "returncode": 0,
+          "stdout_tail": "workbook: D:\\ablation\\T2\\C\\run-3\\artifacts\\VIBE_DELIVERY_方法栈门禁盘点.xlsx\nPASS  run=20270101T172128Z-b5fe3c  sheets=13  checks=870  gates=14pass/0warn/0fail  issues=0  mutation=1.0\nledger: D:\\ablation\\T2\\C\\run-3\\reports\\audit\\20270101T172128Z-b5fe3c\\ledger.json\n{\n  \"status\": \"pass\",\n  \"checked_files\": [\n    \"AGENTS.md\"\n  ],\n  \"references\": 0,\n  \"missing\": []\n}\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/build_workbook.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/audit.py\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe -m unittest discover -s tests -v\n$ C:\\Users\\AICon\\AppData\\Local\\Python\\pythoncore-3.14-64\\python.exe scripts/check_agent_text_refs.py\n\ntoolkit=pass package=pass overall=pass checks=870\nOK：工具链与示例变更均通过门禁。\n",
+          "stderr_tail": "irTests.test_rejects_empty_or_reversed) ... ok\ntest_command_adapter_passes_and_writes_evidence (test_verification_adapter.VerificationAdapterTests.test_command_adapter_passes_and_writes_evidence) ... ok\ntest_compare_regression_blocks (test_verification_adapter.VerificationAdapterTests.test_compare_regression_blocks) ... ok\ntest_failing_command_blocks_and_records_runtime_error (test_verification_adapter.VerificationAdapterTests.test_failing_command_blocks_and_records_runtime_error) ... ok\ntest_all_sheets_present (test_workbook.WorkbookTests.test_all_sheets_present) ... ok\ntest_audit_ledger_is_consistent (test_workbook.WorkbookTests.test_audit_ledger_is_consistent) ... ok\ntest_change_sheet_lists_both_pilots (test_workbook.WorkbookTests.test_change_sheet_lists_both_pilots) ... ok\ntest_dictionary_covers_validation_names (test_workbook.WorkbookTests.test_dictionary_covers_validation_names) ... ok\ntest_dropdowns_and_defined_names (test_workbook.WorkbookTests.test_dropdowns_and_defined_names) ... ok\ntest_gridlines_off_and_frozen (test_workbook.WorkbookTests.test_gridlines_off_and_frozen) ... ok\ntest_headers_match_specs (test_workbook.WorkbookTests.test_headers_match_specs) ... ok\ntest_issue_rows_match_ledger (test_workbook.WorkbookTests.test_issue_rows_match_ledger) ... ok\ntest_status_projection_allows_release (test_workbook.WorkbookTests.test_status_projection_allows_release) ... ok\n\n----------------------------------------------------------------------\nRan 130 tests in 2.775s\n\nOK\n"
+        }
+      }
+    }
+  ]
+}

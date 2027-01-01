@@ -139,6 +139,13 @@ class PluginHost:
                     raise PluginError(f"{manifest_path}: missing {key}")
             if int(manifest["api_version"]) != API_VERSION:
                 raise PluginError(f"{manifest['id']}: unsupported api_version {manifest['api_version']}")
+            kind = str(manifest.get("kind") or "runtime")
+            if kind == "local-cli":
+                # Local CLI plugins are Agent-invoked tools with their own quality gates;
+                # they do not participate in the runtime host lifecycle.
+                continue
+            if kind != "runtime":
+                raise PluginError(f"{manifest['id']}: unsupported plugin kind {kind}")
             if manifest["id"] in self.manifests:
                 raise PluginError(f"duplicate plugin id: {manifest['id']}")
             entry = directory / manifest["entry"]
@@ -402,10 +409,25 @@ class PluginHost:
             approved = isinstance(approval, dict) and approval.get("approved") is True
             approver = str((approval or {}).get("approver", "")).strip()
             reason = str((approval or {}).get("reason", "")).strip()
+            approval_id = str((approval or {}).get("approval_id", "")).strip()
+            approved_args_hash = str((approval or {}).get("args_sha256") or (approval or {}).get("approved_args_sha256") or "").strip()
+            expires_at = (approval or {}).get("expires_at")
             if not approved or not approver or not reason:
-                self._record_approval({**base_record, "decision": "denied", "approver": approver, "reason": reason})
+                self._record_approval({**base_record, "decision": "denied", "approver": approver, "reason": reason, "approval_id": approval_id})
                 raise ApprovalRequired(f"{name} is a write tool; approval with approver and reason is required")
-            self._record_approval({**base_record, "decision": "approved", "approver": approver, "reason": reason})
+            if approved_args_hash and approved_args_hash != base_record["args_sha256"]:
+                self._record_approval({**base_record, "decision": "denied", "approver": approver, "reason": "approval_args_hash_mismatch", "approval_id": approval_id, "approved_args_sha256": approved_args_hash})
+                raise ApprovalRequired(f"{name} approval args hash does not match the current arguments")
+            if expires_at:
+                try:
+                    expiry = datetime.fromisoformat(str(expires_at).replace("Z", "+00:00"))
+                    if expiry < datetime.now(timezone.utc):
+                        self._record_approval({**base_record, "decision": "denied", "approver": approver, "reason": "approval_expired", "approval_id": approval_id})
+                        raise ApprovalRequired(f"{name} approval has expired")
+                except ValueError:
+                    self._record_approval({**base_record, "decision": "denied", "approver": approver, "reason": "approval_expiry_invalid", "approval_id": approval_id})
+                    raise ApprovalRequired(f"{name} approval expires_at is invalid")
+            self._record_approval({**base_record, "decision": "approved", "approver": approver, "reason": reason, "approval_id": approval_id, "approved_args_sha256": approved_args_hash or None, "review_bundle_hash": (approval or {}).get("review_bundle_hash")})
         try:
             result = tool.handler(args)
         except ToolError:

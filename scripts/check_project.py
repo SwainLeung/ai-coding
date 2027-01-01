@@ -31,6 +31,10 @@ def main() -> int:
         return code
     led = json.loads((ROOT / "reports" / "audit" / "latest.json").read_text(encoding="utf-8"))
     tests = run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"])
+    refs = run([sys.executable, "scripts/check_agent_text_refs.py"])
+    if refs:
+        print("FAIL: root Agent instruction script references are missing")
+        return refs
     toolkit = led["verdict"]["toolkit"]
     print(
         f"\ntoolkit={toolkit} package={led['verdict']['package']} overall={led['status']} "
