@@ -19,6 +19,16 @@
     "site_plugin_required": false,
     "runtime_calls_host": false
   },
+  "execution": {
+    "mode": "sync",
+    "timeout_seconds": 60,
+    "cacheable": true,
+    "parallel_safe": true,
+    "max_concurrency": 1,
+    "mutates_workspace": false,
+    "requires_approval": false,
+    "evidence_contract": true
+  },
   "tools": [
     {
       "name": "{{tool_name}}",

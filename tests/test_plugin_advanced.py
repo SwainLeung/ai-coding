@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import sys
 import tempfile
@@ -104,6 +105,17 @@ class PluginSecurityTests(unittest.TestCase):
         self.assertTrue(host.reload_if_changed())
         self.assertEqual(host.call_tool("hot_tool", {}), {"v": 2})
         self.assertEqual(host.watch(interval=0.01, duration=0.05), [])
+
+    def test_write_approval_can_bind_args_hash(self):
+        _write_plugin(self.root, "writer", handler_body="return {'wrote': True}", danger="write")
+        approvals = self.root / "approvals.jsonl"
+        host = PluginHost(self.root, approvals_path=approvals).load()
+        with self.assertRaises(ApprovalRequired):
+            host.call_tool("writer_tool", {}, approval={"approved": True, "approver": "tester", "reason": "unit test", "args_sha256": "wrong"})
+        lines = [json.loads(x) for x in approvals.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual(lines[-1]["reason"], "approval_args_hash_mismatch")
+        args_hash = hashlib.sha256(json.dumps({}, ensure_ascii=False, sort_keys=True).encode("utf-8")).hexdigest()
+        self.assertEqual(host.call_tool("writer_tool", {}, approval={"approved": True, "approver": "tester", "reason": "unit test", "args_sha256": args_hash}), {"wrote": True})
 
 
 if __name__ == "__main__":

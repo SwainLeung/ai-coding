@@ -88,6 +88,28 @@ def check_plugin(plugin_dir: Path, workspace: Path | None = None, *, run: bool =
         if tool.get("command") and str(manifest.get("entry") or "") not in str(tool.get("command")):
             warnings.append(f"tools[{index}] command does not mention entry {manifest.get('entry')}")
 
+    execution = manifest.get("execution")
+    if execution is None:
+        warnings.append("execution contract missing (legacy local plugin)")
+    elif not isinstance(execution, dict):
+        errors.append("execution must be an object")
+    else:
+        if execution.get("mode") not in ("sync", "async"):
+            errors.append("execution.mode must be sync or async")
+        try:
+            if int(execution.get("timeout_seconds", 0)) <= 0:
+                errors.append("execution.timeout_seconds must be positive")
+        except (TypeError, ValueError):
+            errors.append("execution.timeout_seconds must be an integer")
+        for key in ("cacheable", "parallel_safe", "requires_approval", "evidence_contract"):
+            if key in execution and not isinstance(execution.get(key), bool):
+                errors.append(f"execution.{key} must be boolean")
+        for key in ("mutates_workspace", "mutates_site"):
+            if key in execution and not isinstance(execution.get(key), bool):
+                errors.append(f"execution.{key} must be boolean")
+        if "mutates_workspace" not in execution and "mutates_site" not in execution:
+            warnings.append("execution.mutates_workspace is not declared; assuming false")
+
     contract = manifest.get("output_contract") if isinstance(manifest.get("output_contract"), dict) else {}
     if contract.get("deterministic") is not True:
         errors.append("output_contract.deterministic must be true")

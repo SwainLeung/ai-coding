@@ -90,10 +90,12 @@
 - **试点已关闭**：AI novel 采纳包 9/9、两次真实 TDD（GAP-001/REQ-004）、8 测试/7 变异、CI + Ruleset、回滚演练；历史 6 项 retrofit 已接受为例外。
 - **分支保护已生效**：Ruleset `main-protection`（PR + `candidate-archive / governance` + 禁强推/删除，无绕过角色）。
 - 历史：首轮 MUT-06 存活导致 `blocked`（0.833 < 0.90），已通过补测试关闭；完整记录见 `CHANGELOG.md` 与历史 run 账本。
-- 工具链：870 项结构检查 0 失败，97 个测试全绿，治理契约自检 15/15。
+- 工具链：870 项结构检查 0 失败，109 个测试全绿，治理契约自检 15/15。
 
 ## 下一动作
 
 1. 按需扩面到第二个真实项目：复制 `PILOT-PLAN.md` 流程，目标是与资金/权限相关的 T1/T2 变更。
 2. 所有后续改动走分支 + PR；`main` 直推会被 Ruleset 拒绝。
 3. 治理状态超过 24h 后重跑 `python scripts\check_project.py` 与 `python scripts\governance_check.py`。
+
+| VD-079 | Host pipeline + hash-bound change policy | delivery-lead | done | VD-078 | DAG sync/async/cache/artifact refs/gate；source map→self-review→approval→apply→verify；execution contract + approval hash | `src/vibe_delivery/pipeline.py`, `src/vibe_delivery/change_policy.py`, `docs/PIPELINE-ORCHESTRATOR.md`, `docs/CHANGE-POLICY.md` | 领域 verification adapter |

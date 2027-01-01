@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-17 · v2.19.0 · Host-level pipeline 与 hash-bound change policy
+
+- 新增 `src/vibe_delivery/pipeline.py` 与 `scripts/pipeline_cli.py`：DAG、sync/async、线程池、依赖失败 skip、内容哈希缓存、artifact refs/sha256、compact summary、run manifest。
+- 新增 `src/vibe_delivery/change_policy.py` 与 `scripts/change_policy_check.py`：source map → self-review → hash-bound approval → apply/readback → verify 的状态机与证据校验。
+- 本地 CLI 模板新增 `execution` 契约；`local_plugin_check.py` 校验 mode/timeout/approval/mutation 字段并兼容 legacy。
+- `PluginHost` 写工具审批支持 `args_sha256`/`approved_args_sha256` 绑定与可选过期时间，ledger 记录 approval_id 与 review bundle hash。
+- 新增 pipeline/change-policy/approval 测试；独立实现，不依赖其他仓库。
+- 文档：`docs/PIPELINE-ORCHESTRATOR.md`、`docs/CHANGE-POLICY.md`。
+
+
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
 ## 2026-12-17 · v2.18.0 · 本地 CLI 插件脚手架与质量门禁
