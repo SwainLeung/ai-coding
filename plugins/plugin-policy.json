@@ -1,0 +1,39 @@
+{
+  "schema_version": "vibe-delivery-plugin-policy@1.0.0",
+  "red_lines": {
+    "core_ids": ["gates", "audit", "ledger", "status", "tiers", "truth-oracle", "approvals", "plugin-host", "signing"],
+    "forbidden_provides": ["gates", "audit", "ledger", "status", "oracle", "approvals", "trust"],
+    "forbidden_tool_prefixes": ["audit_", "ledger_", "status_", "oracle_", "approve_", "run_gates"]
+  },
+  "manifest": {
+    "required_fields": ["id", "version", "api_version", "entry", "description"],
+    "id_pattern": "^[a-z][a-z0-9-]*$",
+    "semver_pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+    "max_tools_per_plugin": 3
+  },
+  "security": {
+    "default_source": "plugins",
+    "allowed_sources": ["plugins"],
+    "external_source_requires_signature": true
+  },
+  "scorecard": {
+    "threshold": 6,
+    "red_line_overrides": true,
+    "items": [
+      {"id": "optional", "question": "禁用后核心仍完整工作？", "weight": 1},
+      {"id": "stable_contract", "question": "能用服务名/版本 + 工具 Schema 描述？", "weight": 1},
+      {"id": "independent_lifecycle", "question": "需要独立启用/停用/重载/升级？", "weight": 1},
+      {"id": "failure_isolation", "question": "失败可回滚且不污染核心？", "weight": 1},
+      {"id": "testable", "question": "有契约测试与参数校验？", "weight": 1},
+      {"id": "dependency_external", "question": "依赖可外置，不压进核心？", "weight": 1},
+      {"id": "independent_owner", "question": "不同 owner / 发布节奏？", "weight": 1},
+      {"id": "reuse_value", "question": "有复用或第三方扩展价值？", "weight": 1}
+    ]
+  },
+  "current_decisions": {
+    "gates": "core", "auditors": "core", "ledger": "core", "status": "core", "tiers": "core", "truth_oracle": "core",
+    "approvals": "core", "plugin_host": "core",
+    "estimator": "plugin", "context-index": "plugin", "planner": "plugin", "maintenance": "plugin",
+    "governance": "plugin (tool surface only; gates remain core)"
+  }
+}

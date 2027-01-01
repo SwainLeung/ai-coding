@@ -2,6 +2,13 @@
 
 只记录真实变更（门禁、规则、契约、结构），不记录例行 audit。
 
+## 2026-12-17 · v2.17.0 · 插件准入 lint（policy + admission）
+
+- 新增 `plugins/plugin-policy.json`：红线（核心 ids/禁止 provides/工具前缀）、manifest 规则（semver/id/工具上限 3）、来源与签名要求、评分卡（阈值 6）、当前板块判定。
+- 新增 `scripts/plugin_admission.py`：静态 + 运行时 lint（必填字段、红线、工具上限、外部来源需 plugin.sig、声明 tools 与实际注册一致、加载失败报错），`--report` 可输出 JSON；接入 CI `Plugin admission lint`。
+- 新增 `docs/PLUGIN-ADMISSION.md`：准入条件、评分卡、流程、现状与局限。
+- 测试 88 → **93**（准入 lint 5 项：仓库通过、红线 id、工具超限、外部未签名、声明/注册不一致）。
+
 ## 2026-12-17 · v2.16.0 · 检查点工具 + 去重 + 进程内上下文缓存
 
 - B1：新增 `governance` 插件与工具 `gate_checkpoint(phase, change?)`，返回精简的 status/gates/findings（spec 6 / test 9 / verify 14）。
